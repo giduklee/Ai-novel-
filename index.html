@@ -436,6 +436,27 @@ html[data-theme="dark"] .ai-human{background:#3a2c12; color:#f3c777}
 .comment-del:hover{color:var(--danger)}
 .comment-text-p{font-size:14px; color:var(--text-2); line-height:1.65; margin-top:4px; white-space:pre-wrap; overflow-wrap:anywhere}
 
+/* ---------- ☕ 창작자 직접 후원 ---------- */
+.support-tag{display:inline-flex; align-items:center; justify-content:center; font-size:11.5px; line-height:1; padding:3px 6px; border-radius:999px; background:#fff3d6; border:1px solid #ecd08c; color:#8a5a1e; font-weight:800}
+.support-card{max-width:760px; margin:18px auto 0; padding:16px 18px; display:flex; flex-direction:column; gap:10px; border-color:#ead7a8; background:linear-gradient(180deg,#fffaf0 0%, var(--surface) 100%)}
+.support-card[hidden]{display:none}
+.support-head{display:flex; align-items:center; gap:8px; font-size:15px; font-weight:800; color:var(--text); margin:0; line-height:1.4}
+.support-addr{margin:0; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size:12.5px; line-height:1.65; color:var(--text-2); background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:10px 12px; word-break:break-all; overflow-wrap:anywhere; white-space:pre-wrap}
+.support-actions{display:flex; flex-wrap:wrap; gap:8px}
+.support-btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:38px; padding:0 13px; border-radius:10px; border:1px solid var(--border-strong); background:var(--surface); color:var(--text); font-size:13px; font-weight:700; text-decoration:none; cursor:pointer; transition:background-color .14s, border-color .14s}
+.support-btn:hover{border-color:var(--accent); background:var(--accent-soft)}
+.support-btn.primary{background:#fff3d6; border-color:#e5c473; color:#7a4c12}
+.support-btn.primary:hover{background:#ffeab8; border-color:#d9b251}
+.support-note{margin:0; font-size:11.5px; line-height:1.55; color:var(--muted); word-break:keep-all; overflow-wrap:anywhere}
+html[data-theme="dark"] .support-tag{background:#3a2c12; border-color:#6b5320; color:#f3c777}
+html[data-theme="dark"] .support-card{border-color:#5a4a25; background:linear-gradient(180deg,#241f14 0%, var(--surface) 100%)}
+html[data-theme="dark"] .support-btn.primary{background:#3a2c12; border-color:#6b5320; color:#f3c777}
+@media (max-width:640px){
+  .support-card{margin-top:14px; padding:14px 13px}
+  .support-actions{width:100%}
+  .support-btn{flex:1 1 140px}
+}
+
 /* ---------- Footer ---------- */
 .site-footer{margin-top:auto; border-top:1px solid var(--border); background:var(--surface)}
 .footer-inner{width:min(100% - 32px, var(--maxw)); margin-inline:auto; padding:26px 0 30px; display:flex; flex-direction:column; gap:10px}
@@ -1166,6 +1187,7 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
           </div>
         </footer>
       </article>
+      <section class="support-card card" id="supportCard" hidden></section>
       <section class="comments card" aria-labelledby="commentsHead">
         <h2 class="comments-head" id="commentsHead"><span data-i18n="💬 댓글">💬 댓글</span> <span class="count-tag" id="commentCount">0</span></h2>
         <form id="commentForm" class="comment-form" novalidate>
@@ -1300,6 +1322,12 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
               <input type="text" id="fTags" class="input" maxlength="120" placeholder="쉼표로 구분 · 예: 환생, 경비원, 코믹" data-i18n-ph="쉼표로 구분 · 예: 환생, 경비원, 코믹" autocomplete="off">
               <div class="tag-preview" id="tagPreview"></div>
             </div>
+          </div>
+          <div class="field">
+            <label for="fSupportInfo"><span data-i18n="☕ 창작자 직접 후원 (선택)">☕ 창작자 직접 후원 (선택)</span></label>
+            <input type="text" id="fSupportInfo" class="input" maxlength="200" placeholder="BTC / ETH / SOL 지갑 주소 또는 Ko-fi · Buy Me a Coffee 링크" data-i18n-ph="BTC / ETH / SOL 지갑 주소 또는 Ko-fi · Buy Me a Coffee 링크" autocomplete="off" inputmode="url" spellcheck="false">
+            <div class="input-foot"><span id="fSupportInfoCount">0 / 200</span></div>
+            <p class="input-foot" id="fSupportInfoNote" style="margin:0; justify-content:flex-start; text-align:left" data-i18n="※ 사이트는 후원을 중개하지 않으며, 주소 확인 책임은 보내는 분께 있습니다. (공개 노출)">※ 사이트는 후원을 중개하지 않으며, 주소 확인 책임은 보내는 분께 있습니다. (공개 노출)</p>
           </div>
           <div class="field">
             <label for="fSummary"><span data-i18n="한 줄 소개">한 줄 소개</span> <span class="req">*</span></label>
@@ -1734,6 +1762,19 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
      방문자가 올린 소설 제목·본문·댓글·영상 제목은 번역하지 않고 원문 그대로 표시한다.
      ============================================================ */
   var EN = {
+    /* ☕ 창작자 직접 후원 */
+    '☕ 창작자 직접 후원 (선택)': '☕ Support the Creator Directly (optional)',
+    'BTC / ETH / SOL 지갑 주소 또는 Ko-fi · Buy Me a Coffee 링크': 'BTC / ETH / SOL wallet address or a Ko-fi · Buy Me a Coffee link',
+    '※ 사이트는 후원을 중개하지 않으며, 주소 확인 책임은 보내는 분께 있습니다. (공개 노출)': '※ This site does not mediate donations; checking the address is the sender\'s responsibility. (Publicly visible)',
+    '☕ 작가 직접 응원하기': '☕ Support the Author Directly',
+    '📋 주소 복사': '📋 Copy address',
+    '📋 링크 복사': '📋 Copy link',
+    '↗ 후원 페이지 열기': '↗ Open support page',
+    'AI 소설가든은 후원을 중개·보관하지 않습니다. 송금 전 주소·네트워크를 꼭 확인하세요.': 'AI Novel Garden does not mediate or hold donations. Please double-check the address and network before sending.',
+    '후원 주소를 클립보드에 복사했습니다.': 'Copied the support address to the clipboard.',
+    '후원 링크를 클립보드에 복사했습니다.': 'Copied the support link to the clipboard.',
+    '복사하지 못했습니다. 직접 길게 눌러 복사해 주세요.': 'Could not copy. Please press and hold the text to copy it manually.',
+    '작가 직접 후원': 'Direct creator support',
     /* 문서·브랜드 */
     'AI 소설가든 — AI와 함께 쓴 이야기, 숨기지 않고 나누는 곳': 'AI Novel Garden — Stories Written with AI, Shared Openly',
     'AI 소설가든': 'AI Novel Garden',
@@ -2232,6 +2273,19 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
 
   /* JA — 日本語 (한국어 원문 키 기준) */
   var JA = {
+    /* ☕ 作者への直接支援 */
+    '☕ 창작자 직접 후원 (선택)': '☕ 作者への直接支援（任意）',
+    'BTC / ETH / SOL 지갑 주소 또는 Ko-fi · Buy Me a Coffee 링크': 'BTC / ETH / SOL ウォレットアドレス、または Ko-fi · Buy Me a Coffee のリンク',
+    '※ 사이트는 후원을 중개하지 않으며, 주소 확인 책임은 보내는 분께 있습니다. (공개 노출)': '※ 当サイトは支援を仲介しません。アドレスの確認は送る方の責任となります。（公開表示）',
+    '☕ 작가 직접 응원하기': '☕ 作者を直接応援する',
+    '📋 주소 복사': '📋 アドレスをコピー',
+    '📋 링크 복사': '📋 リンクをコピー',
+    '↗ 후원 페이지 열기': '↗ 支援ページを開く',
+    'AI 소설가든은 후원을 중개·보관하지 않습니다. 송금 전 주소·네트워크를 꼭 확인하세요.': 'AIノベルガーデンは支援の仲介・保管を行いません。送金前にアドレスとネットワークを必ず確認してください。',
+    '후원 주소를 클립보드에 복사했습니다.': '支援アドレスをクリップボードにコピーしました。',
+    '후원 링크를 클립보드에 복사했습니다.': '支援リンクをクリップボードにコピーしました。',
+    '복사하지 못했습니다. 직접 길게 눌러 복사해 주세요.': 'コピーできませんでした。テキストを長押しして手動でコピーしてください。',
+    '작가 직접 후원': '作者への直接支援',
     'AI 소설가든 — AI와 함께 쓴 이야기, 숨기지 않고 나누는 곳': 'AIノベルガーデン — AIと書いた物語を、隠さず分かち合う場所',
     'AI 소설가든': 'AIノベルガーデン',
     'AI 소설가든 홈': 'AIノベルガーデン ホーム',
@@ -2705,6 +2759,19 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
 
   /* ZH — 中文（简体，한국어 원문 키 기준） */
   var ZH = {
+    /* ☕ 直接支持作者 */
+    '☕ 창작자 직접 후원 (선택)': '☕ 直接支持作者（可选）',
+    'BTC / ETH / SOL 지갑 주소 또는 Ko-fi · Buy Me a Coffee 링크': 'BTC / ETH / SOL 钱包地址，或 Ko-fi · Buy Me a Coffee 链接',
+    '※ 사이트는 후원을 중개하지 않으며, 주소 확인 책임은 보내는 분께 있습니다. (공개 노출)': '※ 本站不中介赞助，核实地址的责任由发送者自负。（公开显示）',
+    '☕ 작가 직접 응원하기': '☕ 直接支持作者',
+    '📋 주소 복사': '📋 复制地址',
+    '📋 링크 복사': '📋 复制链接',
+    '↗ 후원 페이지 열기': '↗ 打开赞助页面',
+    'AI 소설가든은 후원을 중개·보관하지 않습니다. 송금 전 주소·네트워크를 꼭 확인하세요.': 'AI小说花园不中介也不保管赞助。转账前请务必核对地址和网络。',
+    '후원 주소를 클립보드에 복사했습니다.': '已将赞助地址复制到剪贴板。',
+    '후원 링크를 클립보드에 복사했습니다.': '已将赞助链接复制到剪贴板。',
+    '복사하지 못했습니다. 직접 길게 눌러 복사해 주세요.': '复制失败。请长按文本手动复制。',
+    '작가 직접 후원': '直接支持作者',
     'AI 소설가든 — AI와 함께 쓴 이야기, 숨기지 않고 나누는 곳': 'AI小说花园 — 与AI共写的故事，毫不隐瞒地分享',
     'AI 소설가든': 'AI小说花园',
     'AI 소설가든 홈': 'AI小说花园首页',
@@ -3178,6 +3245,19 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
 
   /* ES — Español (claves en coreano) */
   var ES = {
+    /* ☕ Apoyo directo al creador */
+    '☕ 창작자 직접 후원 (선택)': '☕ Apoyar directamente al autor (opcional)',
+    'BTC / ETH / SOL 지갑 주소 또는 Ko-fi · Buy Me a Coffee 링크': 'Dirección de billetera BTC / ETH / SOL o enlace de Ko-fi · Buy Me a Coffee',
+    '※ 사이트는 후원을 중개하지 않으며, 주소 확인 책임은 보내는 분께 있습니다. (공개 노출)': '※ Este sitio no intermedia donaciones; verificar la dirección es responsabilidad de quien envía. (Visible públicamente)',
+    '☕ 작가 직접 응원하기': '☕ Apoyar directamente al autor',
+    '📋 주소 복사': '📋 Copiar dirección',
+    '📋 링크 복사': '📋 Copiar enlace',
+    '↗ 후원 페이지 열기': '↗ Abrir página de apoyo',
+    'AI 소설가든은 후원을 중개·보관하지 않습니다. 송금 전 주소·네트워크를 꼭 확인하세요.': 'AI Novel Garden no intermedia ni almacena donaciones. Verifica bien la dirección y la red antes de enviar.',
+    '후원 주소를 클립보드에 복사했습니다.': 'Dirección de apoyo copiada al portapapeles.',
+    '후원 링크를 클립보드에 복사했습니다.': 'Enlace de apoyo copiado al portapapeles.',
+    '복사하지 못했습니다. 직접 길게 눌러 복사해 주세요.': 'No se pudo copiar. Mantén pulsado el texto para copiarlo manualmente.',
+    '작가 직접 후원': 'Apoyo directo al creador',
     'AI 소설가든 — AI와 함께 쓴 이야기, 숨기지 않고 나누는 곳': 'AI Novel Garden — Historias escritas con IA, compartidas sin ocultar nada',
     'AI 소설가든': 'AI Novel Garden',
     'AI 소설가든 홈': 'Inicio de AI Novel Garden',
@@ -4710,6 +4790,7 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
       likes: Math.max(0, Number(n.likes || 0)),
       views: Math.max(0, Number(n.views || 0)),
       lang: normalizeLang(n.lang) || detectNovelLang(n),
+      supportInfo: normalizeSupportInfo(n.supportInfo),
       createdAt: n.createdAt || fallbackNow || new Date().toISOString(),
       updatedAt: new Date().toISOString(),
       authorUid: cloud.uid
@@ -4841,6 +4922,7 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
         updatedAt: x.updatedAt || x.createdAt || new Date().toISOString(),
         authorUid: x.authorUid || '',
         lang: normalizeLang(x.lang) || '',
+        supportInfo: normalizeSupportInfo(x.supportInfo),
         isSample: !!x.isSample,
         isMine: !!x.authorUid && x.authorUid === cloud.uid && !x.isSample
       });
@@ -4885,6 +4967,7 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
       var structural = prev.title !== cur.title || prev.author !== cur.author || prev.genre !== cur.genre ||
         prev.aiType !== cur.aiType || prev.aiTool !== cur.aiTool || prev.summary !== cur.summary ||
         prev.isMine !== cur.isMine ||
+        (prev.supportInfo || '') !== (cur.supportInfo || '') ||
         JSON.stringify(prev.tags) !== JSON.stringify(cur.tags) || JSON.stringify(prev.episodes) !== JSON.stringify(cur.episodes);
       if (structural) {
         renderReader(cur, Math.min(currentReader.epIdx, Math.max(0, cur.episodes.length - 1)));
@@ -5754,6 +5837,7 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
           '<span class="ai-badge ' + ai.cls + '">' + T(ai.label) + '</span>' +
           langFlagHTML(detectNovelLang(n)) +
           '<span class="genre-tag">' + esc(T(n.genre)) + '</span>' +
+          (normalizeSupportInfo(n.supportInfo) ? '<span class="support-tag" title="' + esc(T('작가 직접 후원')) + '" aria-label="' + esc(T('작가 직접 후원')) + '">☕</span>' : '') +
           (n.isMine ? '<span class="mine-tag">' + T('내 작품') + '</span>' : '') +
         '</div>' +
         '<h3 class="work-title"><a href="' + href + '">' + esc(n.title) + '</a></h3>' +
@@ -5918,6 +6002,69 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
      ============================================================ */
   function commentKey(novelId, epIdx) { return novelId + '::' + epIdx; }
 
+  /* ============================================================
+     ☕ CREATOR SUPPORT (창작자 직접 후원 — 비수탁·비중개)
+     ============================================================ */
+  function normalizeSupportInfo(v) {
+    return String(v == null ? '' : v)
+      .replace(/[\u0000-\u001F\u007F]+/g, ' ')
+      .replace(/\s{2,}/g, ' ')
+      .trim()
+      .slice(0, 200);
+  }
+  function isSafeSupportLink(s) {
+    var v = String(s || '').trim();
+    if (!/^https?:\/\//i.test(v)) return false;
+    try {
+      var u = new URL(v);
+      return (u.protocol === 'http:' || u.protocol === 'https:') && !!u.hostname;
+    } catch (e) { return false; }
+  }
+  function renderSupportCard(novel) {
+    var sec = $('#supportCard');
+    if (!sec) return;
+    var raw = normalizeSupportInfo(novel && novel.supportInfo);
+    if (!raw) { sec.hidden = true; sec.innerHTML = ''; return; }
+    var isLink = isSafeSupportLink(raw);
+    var valAttr = esc(raw);
+    var actions = '';
+    if (isLink) {
+      actions += '<a class="support-btn primary" href="' + valAttr + '" target="_blank" rel="noopener noreferrer">' + esc(T('↗ 후원 페이지 열기')) + '</a>';
+      actions += '<button type="button" class="support-btn" data-support-copy="1" data-support-kind="link" data-support-value="' + valAttr + '">' + esc(T('📋 링크 복사')) + '</button>';
+    } else {
+      actions += '<button type="button" class="support-btn primary" data-support-copy="1" data-support-kind="address" data-support-value="' + valAttr + '">' + esc(T('📋 주소 복사')) + '</button>';
+    }
+    sec.innerHTML =
+      '<h2 class="support-head" id="supportCardTitle">' + esc(T('☕ 작가 직접 응원하기')) + '</h2>' +
+      '<p class="support-addr" id="supportAddr">' + esc(raw) + '</p>' +
+      '<div class="support-actions">' + actions + '</div>' +
+      '<p class="support-note" id="supportNote">' + esc(T('AI 소설가든은 후원을 중개·보관하지 않습니다. 송금 전 주소·네트워크를 꼭 확인하세요.')) + '</p>';
+    sec.hidden = false;
+  }
+  function copySupportText(value, kind) {
+    var text = String(value || '');
+    if (!text) return;
+    var okToast = kind === 'link' ? T('후원 링크를 클립보드에 복사했습니다.') : T('후원 주소를 클립보드에 복사했습니다.');
+    var failToast = T('복사하지 못했습니다. 직접 길게 눌러 복사해 주세요.');
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) { toast(okToast, 'ok'); return; }
+      } catch (e) {}
+      toast(failToast, 'danger');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(okToast, 'ok'); }, fallback);
+    } else fallback();
+  }
+
   function renderReader(novel, epIdx) {
     currentReader = { novelId: novel.id, epIdx: epIdx };
     var ep = novel.episodes[epIdx];
@@ -5999,6 +6146,7 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
 
     applyReaderPrefs();
     updateReaderButtons();
+    renderSupportCard(novel);
 
     // Comments form
     $('#commentName').value = state.prefs.commentName || '';
@@ -6159,6 +6307,8 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
   function updateWriteCounters() {
     var s = $('#fSummary');
     if (s && $('#fSummaryCount')) $('#fSummaryCount').textContent = s.value.length + ' / 100';
+    var sup = $('#fSupportInfo');
+    if (sup && $('#fSupportInfoCount')) $('#fSupportInfoCount').textContent = sup.value.length + ' / 200';
   }
   function writeDraftText() {
     var t = $('#fTitle') ? $('#fTitle').value : '';
@@ -6219,6 +6369,7 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
       $('#fSummary').value = novel.summary || '';
       $('#fTags').value = (novel.tags || []).join(', ');
       $('#fLang').value = normalizeLang(novel.lang) || '';
+      $('#fSupportInfo').value = normalizeSupportInfo(novel.supportInfo);
       $('#fAgree').checked = true;
       (novel.episodes || []).forEach(function (ep, i) { addEpBlock(ep, i, false); });
       if (!novel.episodes || !novel.episodes.length) addEpBlock({ title: '', content: '' }, 0, false);
@@ -6245,6 +6396,7 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
       summary: $('#fSummary').value.trim(),
       lang: resolvedWriteLang(),
       tags: parseTags($('#fTags').value),
+      supportInfo: normalizeSupportInfo($('#fSupportInfo').value),
       episodes: $$('#episodesWrap .ep-block').map(function (b) {
         return {
           title: b.querySelector('.ep-title-input').value.trim(),
@@ -7109,6 +7261,7 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
       if (t.hasAttribute('data-post-comment-del')) { deletePostComment(t.getAttribute('data-post-comment-del')); return; }
       if (t.hasAttribute('data-translate-ep')) { translateCurrentEpisode(); return; }
       if (t.hasAttribute('data-translate-post')) { translatePostById(t.getAttribute('data-translate-post')); return; }
+      if (t.hasAttribute('data-support-copy')) { copySupportText(t.getAttribute('data-support-value'), t.getAttribute('data-support-kind')); return; }
       if (t.hasAttribute('data-vcat')) { uiVideo.cat = t.getAttribute('data-vcat'); renderVideos(); return; }
       if (t.hasAttribute('data-rank-kind')) { uiRank.kind = t.getAttribute('data-rank-kind'); renderRanking(); return; }
       if (t.hasAttribute('data-rank-metric')) { uiRank.metric = t.getAttribute('data-rank-metric'); renderRanking(); return; }
@@ -7262,7 +7415,7 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
       if (el.id === 'fAgree' || el.type === 'checkbox') {
         var ag = $('#errAgree'); if (ag) ag.hidden = true;
       }
-      if (el.id === 'fSummary') updateWriteCounters();
+      if (el.id === 'fSummary' || el.id === 'fSupportInfo') updateWriteCounters();
       if (el.id === 'fTags') renderTagPreview();
       if (el.id === 'fTitle' || el.id === 'fSummary' || el.id === 'fLang' || (el.classList && el.classList.contains('ep-content-input'))) updateWriteLangHint();
       if (el.classList && el.classList.contains('ep-content-input')) {
@@ -7300,7 +7453,7 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
         if (!novel) { toast(T('작품을 찾을 수 없어요.'), 'danger'); closeDialog($('#writeModal')); return; }
         novel.title = data.title; novel.author = data.author; novel.genre = data.genre;
         novel.aiType = data.aiType; novel.aiTool = data.aiTool; novel.summary = data.summary;
-        novel.tags = data.tags; novel.episodes = data.episodes; novel.lang = data.lang; novel.updatedAt = new Date().toISOString();
+        novel.tags = data.tags; novel.episodes = data.episodes; novel.lang = data.lang; novel.supportInfo = data.supportInfo; novel.updatedAt = new Date().toISOString();
         saveNovels();
         cloudUpdateNovel(novel);
         closeDialog($('#writeModal'));
@@ -7311,7 +7464,7 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
           id: 'u-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
           title: data.title, author: data.author, genre: data.genre, aiType: data.aiType,
           aiTool: data.aiTool, summary: data.summary, tags: data.tags, episodes: data.episodes,
-          lang: data.lang,
+          lang: data.lang, supportInfo: data.supportInfo,
           likes: 0, views: 0, createdAt: new Date().toISOString(), isMine: true
         };
         state.novels.unshift(newNovel);
