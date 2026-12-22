@@ -522,6 +522,28 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
   .footer-inner{padding:20px 0 24px}
   .policy-tabs{padding:8px 8px 0; gap:0}
   .policy-tab{padding:0 10px; font-size:12.5px}
+  .section-tab{font-size:12px; min-height:52px; gap:2px; padding:5px 2px; letter-spacing:-.01em}
+  .section-tab .st-ico{font-size:16px}
+  .vid-head{padding:13px}
+  .vid-head-top{flex-direction:column; align-items:stretch; gap:10px}
+  .vid-add-top{width:100%}
+  .vid-controls{padding:12px}
+  .vid-controls .controls-top .sort-wrap{flex:1}
+  .vid-controls .sort-select{width:100%}
+  .video-grid{gap:10px}
+  .video-play{width:48px; height:48px}
+  .rank-podium{gap:6px; margin-top:18px}
+  .rank-top-card{padding:13px 6px 9px; gap:6px}
+  .rank-title{font-size:12px}
+  .rank-badges .ai-badge, .rank-badges .genre-tag{font-size:9.5px; padding:1px 5px}
+  .rank-stat{font-size:10.5px; gap:1px 5px}
+  .rank-row{padding:9px 10px; gap:8px}
+  .rank-row-title{font-size:13.5px}
+  .rank-row-stats{font-size:11px}
+  .rank-switch-row .seg{width:100%}
+  .rank-switch-row .seg-btn{flex:1; padding:0 6px; font-size:12px}
+  .video-modal-title{font-size:16px}
+  .video-actions-spacer{display:none}
 }
 @media (max-width: 520px){
   .header-inner{gap:6px}
@@ -537,6 +559,118 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001ms !important; transition-duration:.001ms !important}
 }
+
+/* ---------- Main section tabs ---------- */
+.home-tabs{margin:0 0 14px}
+.section-tabs{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px; padding:6px; border-radius:16px; background:var(--surface); border:1px solid var(--border); box-shadow:var(--shadow-sm)}
+.section-tab{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:56px; padding:6px 4px; border-radius:11px; font-size:13.5px; font-weight:800; color:var(--text-2); line-height:1.25; text-align:center; word-break:keep-all; transition:background-color .14s, color .14s, box-shadow .14s}
+.section-tab:hover{background:var(--surface-2); color:var(--text)}
+.section-tab.is-active{background:var(--accent); color:var(--accent-contrast); box-shadow:0 6px 14px -6px color-mix(in srgb, var(--accent) 70%, transparent)}
+.section-tab .st-ico{font-size:18px; line-height:1}
+.section-tab .st-label{display:block; white-space:nowrap}
+
+/* ---------- AI 드라마 · 영화 (YouTube links) ---------- */
+.vid-head{padding:16px; margin-bottom:12px; display:flex; flex-direction:column; gap:10px}
+.vid-head-top{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap}
+.vid-head-txt{flex:1; min-width:0}
+.vid-kicker{font-size:12.5px; font-weight:800; color:var(--accent-strong); letter-spacing:.02em}
+.vid-head h2{font-size:clamp(17px, 2.4vw, 21px); font-weight:800; letter-spacing:-.02em; margin-top:3px; word-break:keep-all}
+.vid-desc{font-size:13.5px; color:var(--text-2); margin-top:5px; line-height:1.6; word-break:keep-all}
+.vid-notice{font-size:12px; color:var(--muted); background:var(--surface-2); border-radius:10px; padding:8px 11px; line-height:1.55; word-break:keep-all}
+.vid-add-top{flex:0 0 auto; height:42px}
+.vid-controls{padding:14px 16px; gap:12px}
+.vid-controls .controls-top{align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px}
+.vid-controls .sort-wrap{flex:0 0 auto}
+.vid-add-inline{height:44px}
+.video-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(270px, 1fr)); gap:14px}
+.video-card{padding:0; overflow:hidden; display:flex; flex-direction:column; position:relative; transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease}
+.video-card:hover{transform:translateY(-2px); box-shadow:var(--shadow-md); border-color:var(--border-strong)}
+.video-thumb-btn{position:relative; display:block; width:100%; aspect-ratio:16 / 9; background:#121a24; overflow:hidden; cursor:pointer; text-align:left}
+.video-thumb{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; transition:transform .25s ease}
+.video-card:hover .video-thumb{transform:scale(1.03)}
+.video-thumb-fallback{position:absolute; inset:0; display:none; align-items:center; justify-content:center; font-size:34px; background:linear-gradient(135deg,#22384f,#101a26); color:#fff}
+.video-thumb-btn.no-thumb .video-thumb-fallback{display:flex}
+.video-thumb-btn.no-thumb .video-thumb{display:none}
+.video-cat-badge{position:absolute; left:10px; top:10px; z-index:2; padding:2px 9px; border-radius:999px; background:rgba(10,14,22,.74); color:#fff; font-size:11.5px; font-weight:800; line-height:1.5; max-width:calc(100% - 20px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.video-play{position:absolute; left:50%; top:50%; z-index:2; transform:translate(-50%,-50%); width:56px; height:56px; border-radius:50%; background:rgba(14,18,26,.72); border:2px solid rgba(255,255,255,.9); color:#fff; display:flex; align-items:center; justify-content:center; transition:transform .15s ease, background-color .15s ease; box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.video-play svg{margin-left:3px}
+.video-thumb-btn:hover .video-play{transform:translate(-50%,-50%) scale(1.08); background:rgba(190,30,45,.92)}
+.video-body{padding:12px 14px 13px; display:flex; flex-direction:column; gap:4px; flex:1; min-width:0}
+.video-title{font-size:16px; font-weight:800; line-height:1.38; letter-spacing:-.01em; margin-top:2px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; word-break:keep-all}
+.video-title button{display:block; width:100%; text-align:left; font:inherit; color:inherit}
+.video-title button:hover{color:var(--accent-strong)}
+.video-meta-line{font-size:12.5px; color:var(--muted); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.video-summary{font-size:13.5px; color:var(--text-2); line-height:1.55; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; word-break:keep-all}
+.video-yt-mini{text-decoration:none; font-size:15px; font-weight:800}
+.video-modal-title{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; word-break:keep-all; font-size:18px; line-height:1.35}
+.video-player{position:relative; width:100%; aspect-ratio:16 / 9; background:#000; border-radius:12px; overflow:hidden; margin:14px 0 8px}
+.video-iframe{position:absolute; inset:0; width:100%; height:100%; border:0; display:block}
+.video-embed-note{font-size:12px; color:var(--muted); line-height:1.5; word-break:keep-all}
+.video-detail-head{margin-top:12px; display:flex; flex-direction:column; gap:6px}
+.video-detail-by{font-size:13.5px; color:var(--muted); font-weight:600}
+.video-detail-by strong{color:var(--text); font-weight:800}
+.video-detail-summary{font-size:14.5px; color:var(--text-2); line-height:1.65; word-break:keep-all}
+.video-detail-actions{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:14px; padding-top:14px; border-top:1px solid var(--border)}
+.video-yt-link{text-decoration:none}
+.video-actions-spacer{flex:1 1 auto}
+.video-modal-meta{padding:0 2px; font-size:12.5px}
+.vf-preview{display:flex; align-items:center; gap:10px; padding:9px; border-radius:12px; border:1px solid var(--border); background:var(--bg); margin-top:2px}
+.vf-preview.vf-preview-invalid{border-color:color-mix(in srgb, var(--danger) 45%, var(--border)); color:var(--danger); font-size:12.5px; font-weight:700; line-height:1.5; display:block}
+.vf-thumb{position:relative; flex:0 0 116px; width:116px; aspect-ratio:16 / 9; border-radius:8px; overflow:hidden; background:#121a24; display:block}
+.vf-thumb .yt-thumb{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.vf-thumb .video-thumb-fallback{display:none; font-size:22px}
+.vf-thumb.no-thumb .video-thumb-fallback{display:flex}
+.vf-thumb.no-thumb .yt-thumb{display:none}
+.vf-info{display:flex; flex-direction:column; gap:2px; min-width:0}
+.vf-info strong{font-size:13px; font-weight:800}
+.vf-info small{font-size:12px; color:var(--muted)}
+
+/* ---------- 인기 순위 ---------- */
+.rank-controls{padding:14px 16px; display:flex; flex-direction:column; gap:10px}
+.rank-switch-row{display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between}
+.rank-switch-row .seg-btn{height:34px}
+.rank-note{font-size:12.5px; color:var(--muted); font-weight:600; line-height:1.5; word-break:keep-all}
+.rank-note strong{color:var(--text)}
+.rank-podium{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; margin-top:18px; align-items:stretch}
+.rank-top-card{position:relative; display:flex; flex-direction:column; align-items:stretch; gap:8px; padding:13px 10px 11px; text-align:center; cursor:pointer; border-width:2px; transition:transform .15s ease, box-shadow .15s ease}
+.rank-top-card:hover{transform:translateY(-2px); box-shadow:var(--shadow-md)}
+.rank-top-card.rank-1{border-color:#e2b53c; background:linear-gradient(180deg, color-mix(in srgb, #f6c94c 22%, var(--surface)) 0%, var(--surface) 62%)}
+.rank-top-card.rank-2{border-color:#aab4c0; background:linear-gradient(180deg, color-mix(in srgb, #c5ced8 30%, var(--surface)) 0%, var(--surface) 62%)}
+.rank-top-card.rank-3{border-color:#c88a5a; background:linear-gradient(180deg, color-mix(in srgb, #d79a6b 24%, var(--surface)) 0%, var(--surface) 62%)}
+.rank-medal{position:absolute; top:-13px; left:50%; transform:translateX(-50%); font-size:24px; line-height:1; filter:drop-shadow(0 3px 5px rgba(0,0,0,.2)); pointer-events:none}
+.rank-thumb{display:block; width:100%; max-width:200px; margin:6px auto 0}
+.rank-cover-wrap{display:block}
+.rank-cover-wrap .cover{width:100%; flex:0 0 auto; aspect-ratio:3 / 4.05; border-radius:8px 10px 10px 8px}
+.rank-vthumb{position:relative; display:block; width:100%; aspect-ratio:16 / 9; border-radius:9px; overflow:hidden; background:#121a24}
+.rank-vthumb img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.rank-vthumb .video-thumb-fallback{display:none; font-size:24px}
+.rank-vthumb.no-thumb .video-thumb-fallback{display:flex}
+.rank-vthumb.no-thumb img{display:none}
+.rank-top-info{display:flex; flex-direction:column; align-items:center; gap:3px; min-width:0}
+.rank-pos{font-size:11px; font-weight:800; color:var(--muted); letter-spacing:.02em}
+.rank-top-card.rank-1 .rank-pos{color:#9a6c00}
+.rank-top-card.rank-2 .rank-pos{color:#5c6672}
+.rank-top-card.rank-3 .rank-pos{color:#8a5227}
+html[data-theme="dark"] .rank-top-card.rank-1 .rank-pos{color:#ffd873}
+html[data-theme="dark"] .rank-top-card.rank-2 .rank-pos{color:#d7dfe8}
+html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
+.rank-title{font-size:13.5px; font-weight:800; line-height:1.35; letter-spacing:-.01em; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; word-break:keep-all}
+.rank-by{font-size:11.5px; color:var(--muted); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%}
+.rank-badges{display:flex; flex-wrap:wrap; justify-content:center; gap:4px}
+.rank-badges .ai-badge, .rank-badges .genre-tag{font-size:10.5px; padding:1px 6px}
+.rank-stat{display:flex; flex-wrap:wrap; justify-content:center; gap:2px 8px; margin-top:2px; font-size:11.5px; color:var(--muted); font-weight:700}
+.rank-list{display:flex; flex-direction:column; gap:8px; margin-top:12px}
+.rank-row{width:100%; display:flex; align-items:center; gap:10px; padding:10px 12px; text-align:left; transition:border-color .14s, box-shadow .14s, transform .14s}
+.rank-row:hover{border-color:var(--border-strong); box-shadow:var(--shadow-md); transform:translateY(-1px)}
+.rank-row-num{flex:0 0 24px; width:24px; text-align:center; font-size:14px; font-weight:800; color:var(--muted)}
+.rank-mini-cover{flex:0 0 42px; width:42px; height:56px; border-radius:4px 7px 7px 4px; display:inline-flex; align-items:center; justify-content:center; font-family:var(--font-serif); font-weight:700; font-size:16px; color:#fff; text-shadow:0 1px 4px rgba(0,0,0,.4); background:radial-gradient(120% 90% at 95% -5%, var(--g3) -30%, transparent 48%), linear-gradient(160deg, var(--g1) 0%, var(--g2) 100%)}
+.rank-vthumb-sm{flex:0 0 64px; width:64px; border-radius:7px}
+.rank-row-info{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px}
+.rank-row-title{font-size:14.5px; font-weight:800; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.rank-row-sub{display:flex; flex-wrap:wrap; align-items:center; gap:4px; font-size:12px; color:var(--muted); font-weight:600}
+.rank-row-sub .ai-badge, .rank-row-sub .genre-tag{font-size:10.5px; padding:1px 6px}
+.rank-row-stats{flex:0 0 auto; display:flex; flex-direction:column; align-items:flex-end; gap:1px; font-size:12px; color:var(--muted); font-weight:700; white-space:nowrap}
+
 </style>
 </head>
 <body data-view="home">
@@ -565,7 +699,7 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
         <span class="lib-count" id="libCount" hidden>0</span>
       </a>
       <button type="button" class="icon-btn" id="themeToggle" aria-label="다크 모드로 전환"></button>
-      <button type="button" class="btn btn-primary header-write" id="writeBtn"><span id="writeBtnIcon"></span><span>글 올리기</span></button>
+      <button type="button" class="btn btn-primary header-write" id="writeBtn"><span id="writeBtnIcon"></span><span id="writeBtnLabel">글 올리기</span></button>
     </div>
   </div>
 </header>
@@ -576,14 +710,22 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
   <section id="viewHome" class="view">
     <div class="hero">
       <div class="hero-inner">
-        <p class="hero-kicker">✨ AI 웹소설 공유 · 열람 플랫폼</p>
+        <p class="hero-kicker" id="heroKicker">✨ AI 웹소설 공유 · 열람 플랫폼</p>
         <div class="cloud-row"><span class="cloud-badge" id="cloudBadge" data-state="connecting" role="status" aria-live="polite">☁️ 연결 중…</span></div>
-        <h1>AI와 함께 쓴 이야기,<br>숨기지 않고 나누는 곳</h1>
-        <p class="hero-sub">판타지부터 미스터리까지. AI로 쓰든, AI와 함께 쓰든, 당당하게 올리고 편안하게 읽으세요. 모든 작품에 AI 활용 방식을 투명하게 표기합니다.</p>
+        <h1 id="heroTitle">AI와 함께 쓴 이야기,<br>숨기지 않고 나누는 곳</h1>
+        <p class="hero-sub" id="heroSub">판타지부터 미스터리까지. AI로 쓰든, AI와 함께 쓰든, 당당하게 올리고 편안하게 읽으세요. 모든 작품에 AI 활용 방식을 투명하게 표기합니다.</p>
         <div class="hero-stats" id="heroStats"></div>
       </div>
     </div>
     <div class="container home-body">
+      <nav class="home-tabs" aria-label="메인 섹션">
+        <div class="section-tabs" role="tablist" aria-label="AI 소설 · AI 드라마·영화 · 인기 순위 전환">
+          <button type="button" class="section-tab is-active" id="tabNovels" data-main-tab="novels" role="tab" aria-selected="true" aria-controls="panelNovels"><span class="st-ico" aria-hidden="true">📖</span><span class="st-label">AI 소설</span></button>
+          <button type="button" class="section-tab" id="tabVideos" data-main-tab="videos" role="tab" aria-selected="false" aria-controls="panelVideos"><span class="st-ico" aria-hidden="true">🎬</span><span class="st-label">AI 드라마 · 영화</span></button>
+          <button type="button" class="section-tab" id="tabRanking" data-main-tab="ranking" role="tab" aria-selected="false" aria-controls="panelRanking"><span class="st-ico" aria-hidden="true">🏆</span><span class="st-label">인기 순위</span></button>
+        </div>
+      </nav>
+      <div id="panelNovels" class="home-panel" role="tabpanel" aria-labelledby="tabNovels">
       <div class="controls card">
         <div class="controls-top">
           <div class="search-box">
@@ -620,6 +762,70 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
         <div class="empty-actions">
           <button type="button" class="btn btn-outline" data-reset>필터 초기화</button>
           <button type="button" class="btn btn-primary" data-write-open>✍️ 글 올리기</button>
+        </div>
+      </div>
+      </div>
+      <div id="panelVideos" class="home-panel" role="tabpanel" aria-labelledby="tabVideos" hidden>
+        <div class="vid-head card">
+          <div class="vid-head-top">
+            <div class="vid-head-txt">
+              <p class="vid-kicker">🎬 AI 드라마 · 영화</p>
+              <h2>AI로 만든 영상, 유튜브 링크로 함께 봐요</h2>
+              <p class="vid-desc">유튜브 주소만 붙여 넣으면 끝! 영상 파일을 저장하지 않아 용량은 0 — 재생과 조회수·수익은 원작자의 유튜브 채널로 그대로 돌아갑니다.</p>
+            </div>
+            <button type="button" class="btn btn-primary vid-add-top" data-video-add>🎬 영상 올리기</button>
+          </div>
+          <p class="vid-notice">ℹ️ 원작자가 ‘외부 퍼가기 허용’을 끈 영상은 ‘유튜브에서 보기 ↗’로 바로 시청할 수 있어요.</p>
+        </div>
+        <div class="controls card vid-controls">
+          <div class="controls-top">
+            <div class="sort-wrap">
+              <select id="videoSortSelect" class="sort-select" aria-label="영상 정렬 방식">
+                <option value="latest">최신순</option>
+                <option value="popular">인기순 (좋아요)</option>
+                <option value="views">조회수순</option>
+              </select>
+            </div>
+          </div>
+          <div class="filter-row">
+            <span class="filter-label">분류</span>
+            <div class="chips" id="videoCatChips" role="group" aria-label="영상 분류 필터"></div>
+          </div>
+        </div>
+        <div class="results-bar">
+          <p class="result-count" id="videoResultCount"></p>
+        </div>
+        <div id="videoGrid" class="video-grid"></div>
+        <div id="videoEmpty" class="empty" hidden>
+          <span class="empty-emoji" aria-hidden="true">🎬</span>
+          <h3>아직 올라온 AI 드라마·영화가 없어요</h3>
+          <p>유튜브에 올린 AI 드라마·영화·뮤직비디오가 있다면 링크만 붙여 넣어 첫 번째로 공유해 보세요.</p>
+          <div class="empty-actions">
+            <button type="button" class="btn btn-primary" data-video-add>🎬 첫 영상 올리기</button>
+          </div>
+        </div>
+      </div>
+      <div id="panelRanking" class="home-panel" role="tabpanel" aria-labelledby="tabRanking" hidden>
+        <div class="rank-controls card">
+          <div class="rank-switch-row">
+            <div class="seg" role="group" aria-label="순위 대상 전환">
+              <button type="button" class="seg-btn is-active" data-rank-kind="novels" aria-pressed="true">📖 소설 순위</button>
+              <button type="button" class="seg-btn" data-rank-kind="videos" aria-pressed="false">🎬 영상 순위</button>
+            </div>
+            <div class="seg" role="group" aria-label="순위 기준 전환">
+              <button type="button" class="seg-btn is-active" data-rank-metric="likes" aria-pressed="true">좋아요 TOP</button>
+              <button type="button" class="seg-btn" data-rank-metric="views" aria-pressed="false">조회수 TOP</button>
+              <button type="button" class="seg-btn" data-rank-metric="score" aria-pressed="false">종합 인기</button>
+            </div>
+          </div>
+          <p class="rank-note" id="rankNote"></p>
+        </div>
+        <div id="rankPodium" class="rank-podium"></div>
+        <ol id="rankList" class="rank-list"></ol>
+        <div id="rankEmpty" class="empty" hidden>
+          <span class="empty-emoji" aria-hidden="true">🏆</span>
+          <h3>아직 순위가 비어 있어요</h3>
+          <p>첫 작품이나 영상을 올리면 여기에 실시간 순위로 올라와요.</p>
         </div>
       </div>
     </div>
@@ -752,7 +958,7 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
       </nav>
     </div>
     <p class="footer-slogan">"AI와 함께 쓴 이야기, 숨기지 않고 나누는 곳"</p>
-    <p class="footer-copy" id="footerCopy">© 2026 AI 소설가든 MVP v0.2 · ☁️ 공용 서재에 연결하는 중… · 북마크·읽기 설정은 이 기기에 저장됩니다.</p>
+    <p class="footer-copy" id="footerCopy">© 2026 AI 소설가든 MVP v0.3 · ☁️ 공용 서재에 연결하는 중… · 북마크·읽기 설정은 이 기기에 저장됩니다.</p>
   </div>
 </footer>
 
@@ -876,9 +1082,9 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
     <form id="reportForm" novalidate>
       <div class="modal-body">
         <div class="report-target">
-          <span>신고 대상 작품</span>
+          <span id="reportTargetLabel">신고 대상 작품</span>
           <strong id="reportTargetTitle"></strong>
-          <small>작가 · <span id="reportTargetAuthor"></span></small>
+          <small><span id="reportAuthorLabel">작가</span> · <span id="reportTargetAuthor"></span></small>
         </div>
         <fieldset class="field">
           <legend>신고 사유 <span class="req">*</span></legend>
@@ -964,7 +1170,7 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
       <div data-policy-panel="mvp" class="policy-list" hidden>
         <div class="pol-item">
           <span class="pol-num">1</span>
-          <div><strong>현재 저장 위치</strong><p>☁️ Firebase Firestore(서울 리전)에 작품·댓글·좋아요·조회수가 실시간으로 저장되며, 모든 방문자가 올린 글과 댓글을 함께 볼 수 있습니다. 방문자는 익명 로그인으로 자동 연결되어 본인 글과 댓글을 수정·삭제할 수 있습니다.</p></div>
+          <div><strong>현재 저장 위치</strong><p>☁️ Firebase Firestore(서울 리전)에 작품·댓글·좋아요·조회수가 실시간으로 저장되며, 모든 방문자가 올린 글과 댓글을 함께 볼 수 있습니다. 방문자는 익명 로그인으로 자동 연결되어 본인 글과 댓글을 수정·삭제할 수 있습니다. AI 드라마·영화 탭의 영상은 유튜브 링크(11자리 영상 ID)만 videos 컬렉션에 저장하고 영상 파일은 보관하지 않습니다.</p></div>
         </div>
         <div class="pol-item">
           <span class="pol-num">2</span>
@@ -975,10 +1181,111 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
           <div><strong>오프라인 동작</strong><p>인터넷 연결이 끊기면 자동으로 ‘오프라인 저장 모드’로 전환되어 이 기기에만 저장됩니다. 다시 연결되면 공용 서재와 자동으로 동기화됩니다.</p></div>
         </div>
         <p class="policy-note" style="font-weight:800; color:var(--accent-strong)">✅ Firebase Firestore 연동 완료 — 이제 모든 방문자가 올린 글과 댓글을 함께 볼 수 있습니다!</p>
-        <p class="policy-note">버전: MVP v0.2 · 2026.12 · Firebase Spark 무료 요금제 · 프로젝트 ai-novel-garden</p>
+        <p class="policy-note">버전: MVP v0.3 · 2026.12 · Firebase Spark 무료 요금제 · 프로젝트 ai-novel-garden</p>
       </div>
       <div data-policy-panel="reports" id="reportsPanel" hidden></div>
     </div>
+  </div>
+</dialog>
+
+<!-- ============ VIDEO WATCH MODAL ============ -->
+<dialog class="modal modal-lg video-modal" id="videoModal" aria-labelledby="videoModalTitle">
+  <div class="modal-card">
+    <header class="modal-head">
+      <div style="min-width:0">
+        <p class="modal-kicker">🎬 AI 드라마 · 영화</p>
+        <h2 id="videoModalTitle" class="video-modal-title">영상</h2>
+      </div>
+      <button type="button" class="icon-btn" data-close-dialog aria-label="닫기"></button>
+    </header>
+    <div class="modal-body">
+      <div class="video-player" id="videoPlayer"></div>
+      <p class="video-embed-note">원작자가 ‘외부 퍼가기 허용’을 끈 영상은 ‘유튜브에서 보기 ↗’로 바로 시청할 수 있어요.</p>
+      <div class="video-detail-head" id="videoDetailHead"></div>
+      <div class="video-detail-actions" id="videoDetailActions"></div>
+    </div>
+  </div>
+</dialog>
+
+<!-- ============ VIDEO WRITE / EDIT MODAL ============ -->
+<dialog class="modal modal-lg" id="videoWriteModal" aria-labelledby="videoWriteModalTitle">
+  <div class="modal-card">
+    <header class="modal-head">
+      <div>
+        <p class="modal-kicker">🎬 유튜브 링크로 공유</p>
+        <h2 id="videoWriteModalTitle">AI 드라마 · 영화 올리기</h2>
+      </div>
+      <button type="button" class="icon-btn" data-close-dialog aria-label="닫기"></button>
+    </header>
+    <form id="videoWriteForm" novalidate>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field">
+            <label for="vfUrl">유튜브 링크 <span class="req">*</span></label>
+            <input type="url" id="vfUrl" class="input" maxlength="300" placeholder="https://www.youtube.com/watch?v=… 또는 https://youtu.be/…" autocomplete="off" inputmode="url">
+            <p class="field-error" id="errVfUrl" hidden></p>
+            <div class="vf-preview" id="vfPreview" hidden></div>
+          </div>
+          <div class="field">
+            <label for="vfTitle">영상 제목 <span class="req">*</span></label>
+            <input type="text" id="vfTitle" class="input" maxlength="100" placeholder="예: AI로 만든 3분 단편영화 — 달의 편의점" autocomplete="off">
+            <p class="field-error" id="errVfTitle" hidden></p>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="vfCreator">제작자 필명 <span class="req">*</span></label>
+              <input type="text" id="vfCreator" class="input" maxlength="24" placeholder="예: 별꽃 스튜디오" autocomplete="off">
+              <p class="field-error" id="errVfCreator" hidden></p>
+            </div>
+            <div class="field">
+              <label for="vfCategory">분류 <span class="req">*</span></label>
+              <select id="vfCategory" class="select">
+                <option value="">분류 선택</option>
+                <option value="AI 드라마">AI 드라마</option>
+                <option value="AI 단편영화">AI 단편영화</option>
+                <option value="AI 뮤직비디오">AI 뮤직비디오</option>
+                <option value="AI 예고편">AI 예고편</option>
+                <option value="AI 애니">AI 애니</option>
+              </select>
+              <p class="field-error" id="errVfCategory" hidden></p>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="vfTool">사용한 AI 도구 <span class="opt">(선택)</span></label>
+              <select id="vfTool" class="select">
+                <option value="">선택 안 함</option>
+                <option value="Runway">Runway</option>
+                <option value="Kling">Kling</option>
+                <option value="Sora">Sora</option>
+                <option value="Veo">Veo</option>
+                <option value="기타">기타</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="vfSummary">한 줄 소개 <span class="req">*</span></label>
+              <input type="text" id="vfSummary" class="input" maxlength="100" placeholder="영상을 한 줄로 소개해 주세요" autocomplete="off">
+              <div class="input-foot"><span id="vfSummaryCount">0 / 100</span></div>
+              <p class="field-error" id="errVfSummary" hidden></p>
+            </div>
+          </div>
+          <div class="field agree-field">
+            <label class="agree-row" for="vfAgree">
+              <input type="checkbox" id="vfAgree">
+              <span><strong>본인 제작 또는 공개 영상 큐레이션 · 불법물 아님</strong>에 동의합니다. 유튜브 원작자의 퍼가기(임베드) 설정을 존중하며, 문제가 있으면 언제든 삭제할 수 있습니다. <span class="req">*</span></span>
+            </label>
+            <p class="field-error" id="errVfAgree" hidden></p>
+          </div>
+        </div>
+      </div>
+      <footer class="modal-foot">
+        <span class="form-required-note">* 표시는 필수 항목입니다 · 영상 파일은 저장하지 않고 유튜브 링크만 저장해요</span>
+        <div class="foot-actions">
+          <button type="button" class="btn btn-outline" data-close-dialog>취소</button>
+          <button type="submit" class="btn btn-primary" id="videoWriteSubmitBtn">등록하기</button>
+        </div>
+      </footer>
+    </form>
   </div>
 </dialog>
 
@@ -1884,11 +2191,15 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
     liked: loadJSON('liked', []),
     comments: loadJSON('comments', {}),
     reports: loadJSON('reports', []),
-    prefs: Object.assign({ siteTheme: 'light', readerTheme: 'white', fontSize: 1, commentName: '', lastAuthor: '' }, loadJSON('prefs', {}))
+    prefs: Object.assign({ siteTheme: 'light', readerTheme: 'white', fontSize: 1, commentName: '', lastAuthor: '' }, loadJSON('prefs', {})),
+    videos: loadJSON('videos', []),
+    likedVideos: loadJSON('likedVideos', [])
   };
   if (!Array.isArray(state.bookmarks)) state.bookmarks = [];
   if (!Array.isArray(state.liked)) state.liked = [];
   if (!Array.isArray(state.reports)) state.reports = [];
+  if (!Array.isArray(state.videos)) state.videos = [];
+  if (!Array.isArray(state.likedVideos)) state.likedVideos = [];
   if (!state.comments || typeof state.comments !== 'object') state.comments = {};
   if (![0, 1, 2, 3].indexOf ? true : false) {} // noop guard
   if ([0, 1, 2, 3].indexOf(Number(state.prefs.fontSize)) === -1) state.prefs.fontSize = 1; else state.prefs.fontSize = Number(state.prefs.fontSize);
@@ -1903,6 +2214,7 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
   var justCreatedId = null;
   var confirmCb = null;
   var reportTargetId = null;
+  var reportTarget = null;
   var writeMode = 'create';
   var editId = null;
 
@@ -1913,7 +2225,8 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
      ============================================================ */
   var cloud = {
     status: 'connecting', auth: null, db: null, api: null, uid: null,
-    unsubNovels: null, unsubComments: null, commentsNovelId: null, migrationDone: false, authUser: null
+    unsubNovels: null, unsubComments: null, commentsNovelId: null, migrationDone: false, authUser: null,
+    unsubVideos: null
   };
 
   function setCloudStatus(status) {
@@ -1926,9 +2239,9 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
     }
     var fc = $('#footerCopy');
     if (fc) {
-      if (status === 'online') fc.textContent = '© 2026 AI 소설가든 MVP v0.2 · ☁️ Firebase Firestore 실시간 공용 저장 중 · 북마크·읽기 설정은 이 기기에 저장됩니다.';
-      else if (status === 'offline') fc.textContent = '© 2026 AI 소설가든 MVP v0.2 · 📴 오프라인 저장 모드(이 기기 브라우저에만 저장) · 인터넷 연결 시 자동으로 공용 저장에 연결됩니다.';
-      else fc.textContent = '© 2026 AI 소설가든 MVP v0.2 · ☁️ 공용 서재에 연결하는 중… · 북마크·읽기 설정은 이 기기에 저장됩니다.';
+      if (status === 'online') fc.textContent = '© 2026 AI 소설가든 MVP v0.3 · ☁️ Firebase Firestore 실시간 공용 저장 중 · 북마크·읽기 설정은 이 기기에 저장됩니다.';
+      else if (status === 'offline') fc.textContent = '© 2026 AI 소설가든 MVP v0.3 · 📴 오프라인 저장 모드(이 기기 브라우저에만 저장) · 인터넷 연결 시 자동으로 공용 저장에 연결됩니다.';
+      else fc.textContent = '© 2026 AI 소설가든 MVP v0.3 · ☁️ 공용 서재에 연결하는 중… · 북마크·읽기 설정은 이 기기에 저장됩니다.';
     }
   }
   function isCloudOnline() { return cloud.status === 'online' && cloud.db && cloud.uid && cloud.api; }
@@ -2004,6 +2317,12 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
       }, function (err) {
         console.warn('[AI 소설가든] 작품 구독 오류:', err && err.code, err && (err.message || err));
         setCloudStatus('offline');
+      });
+      if (cloud.unsubVideos) { try { cloud.unsubVideos(); } catch (e) {} }
+      cloud.unsubVideos = api.onSnapshot(api.query(api.collection(db, 'videos')), function (qs) {
+        applyCloudVideos(qs);
+      }, function (err) {
+        console.warn('[AI 소설가든] 영상 구독 오류:', err && err.code, err && (err.message || err));
       });
     }).catch(function (err) {
       console.warn('[AI 소설가든] Firestore 연결 실패:', err && err.code, err && (err.message || err));
@@ -2086,7 +2405,7 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
     } else if (currentRoute && currentRoute.view === 'library') {
       renderLibrary();
     } else {
-      renderHome();
+      refreshActiveHomePanel();
     }
   }
 
@@ -2301,17 +2620,7 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
     if ($('#searchInput').value !== ui.query) $('#searchInput').value = ui.query;
     $('#searchClear').hidden = !ui.query;
 
-    var totalEp = 0, totalViews = 0, totalLikes = 0;
-    state.novels.forEach(function (n) {
-      totalEp += n.episodes.length;
-      totalViews += (n.views || 0);
-      totalLikes += likesOf(n);
-    });
-    $('#heroStats').innerHTML =
-      '<span class="stat-pill">작품 <strong>' + state.novels.length + '</strong>편</span>' +
-      '<span class="stat-pill">연재 회차 <strong>' + totalEp + '</strong>화</span>' +
-      '<span class="stat-pill">누적 조회 <strong>' + fmtNum(totalViews) + '</strong></span>' +
-      '<span class="stat-pill">독자 좋아요 <strong>' + fmtNum(totalLikes) + '</strong></span>';
+    updateHeroStats();
 
     var list = filteredNovels();
     var grid = $('#workGrid');
@@ -2604,7 +2913,7 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
     } else if (currentRoute && currentRoute.view === 'library') {
       renderLibrary();
     } else {
-      renderHome();
+      refreshActiveHomePanel();
     }
   }
 
@@ -2748,15 +3057,22 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
   /* ============================================================
      REPORT
      ============================================================ */
-  function openReportModal(novel) {
-    reportTargetId = novel.id;
-    $('#reportTargetTitle').textContent = novel.title;
-    $('#reportTargetAuthor').textContent = novel.author;
+  function fillReportModal(type, item) {
+    reportTarget = { type: type, id: item.id };
+    reportTargetId = item.id;
+    var isVideo = type === 'video';
+    $('#reportTitle').textContent = isVideo ? '영상 신고' : '작품 신고';
+    var rl = $('#reportTargetLabel'); if (rl) rl.textContent = isVideo ? '신고 대상 영상' : '신고 대상 작품';
+    var ra = $('#reportAuthorLabel'); if (ra) ra.textContent = isVideo ? '제작자' : '작가';
+    $('#reportTargetTitle').textContent = item.title;
+    $('#reportTargetAuthor').textContent = isVideo ? (item.creator || '') : (item.author || '');
     $('#reportForm').reset();
     $('#reportError').hidden = true;
     $('#reportError').textContent = '';
     openDialog($('#reportModal'));
   }
+  function openReportModal(novel) { fillReportModal('novel', novel); }
+  function openVideoReportModal(video) { fillReportModal('video', video); }
 
   /* ============================================================
      POLICY
@@ -2827,6 +3143,8 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
     if (!raw) return { view: 'home' };
     var parts = raw.split('/').filter(Boolean).map(decodeURIComponent);
     if (parts[0] === 'library') return { view: 'library' };
+    if (parts[0] === 'videos') return { view: 'videos' };
+    if (parts[0] === 'ranking') return { view: 'ranking' };
     if (parts[0] === 'read' && parts[1]) {
       var ep = parseInt(parts[2] || '0', 10);
       if (isNaN(ep) || ep < 0) ep = 0;
@@ -2842,16 +3160,18 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
     var r = parseRoute();
     var prev = currentRoute;
     currentRoute = r;
-    $('#viewHome').hidden = r.view !== 'home';
+    var isHomeView = r.view === 'home' || r.view === 'videos' || r.view === 'ranking';
+    $('#viewHome').hidden = !isHomeView;
     $('#viewLibrary').hidden = r.view !== 'library';
     $('#viewReader').hidden = r.view !== 'reader';
     document.body.dataset.view = r.view;
     $('#libraryLink').classList.toggle('is-active', r.view === 'library');
 
     if (r.view !== 'reader') cloudUnwatchComments();
-    if (r.view === 'home') {
+    if (isHomeView) {
       lastReaderNovelId = null;
-      renderHome();
+      mainTab = r.view === 'videos' ? 'videos' : (r.view === 'ranking' ? 'ranking' : 'novels');
+      applyMainTab();
       window.scrollTo(0, 0);
     } else if (r.view === 'library') {
       lastReaderNovelId = null;
@@ -2887,15 +3207,633 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
     }
   }
 
+
+  /* ============================================================
+     MAIN TABS · AI DRAMA & FILM (YouTube) · RANKING
+     ============================================================ */
+  var VIDEO_CATS = ['전체', 'AI 드라마', 'AI 단편영화', 'AI 뮤직비디오', 'AI 예고편', 'AI 애니'];
+  var HERO_COPY = {
+    novels: {
+      kicker: '✨ AI 웹소설 공유 · 열람 플랫폼',
+      title: 'AI와 함께 쓴 이야기,<br>숨기지 않고 나누는 곳',
+      sub: '판타지부터 미스터리까지. AI로 쓰든, AI와 함께 쓰든, 당당하게 올리고 편안하게 읽으세요. 모든 작품에 AI 활용 방식을 투명하게 표기합니다.'
+    },
+    videos: {
+      kicker: '🎬 AI 드라마 · 영화 공유',
+      title: 'AI로 만든 영상,<br>유튜브 링크로 함께 봐요',
+      sub: '유튜브 주소만 붙여 넣으면 끝! 영상 파일은 올리지 않아 용량은 0 — 재생과 조회수·수익은 원작자의 유튜브 채널로 그대로 돌아갑니다.'
+    },
+    ranking: {
+      kicker: '🏆 실시간 인기 순위',
+      title: '지금 가장 사랑받는<br>AI 이야기와 영상',
+      sub: '좋아요·조회수를 기준으로 AI 소설과 AI 영상의 실시간 인기 순위를 확인하세요. 1~3위는 금·은·동 카드로 강조합니다.'
+    }
+  };
+  var mainTab = 'novels';
+  var uiVideo = { cat: '전체', sort: 'latest' };
+  var uiRank = { kind: 'novels', metric: 'likes' };
+  var currentVideo = null;
+  var videoWriteMode = 'create';
+  var videoEditId = null;
+  var viewedVideoIds = {};
+  var videoMigrationDone = false;
+
+  function parseYouTubeId(input) {
+    var s = String(input || '').trim();
+    if (!s) return '';
+    if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+    var m = s.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/|v\/))([A-Za-z0-9_-]{11})/i);
+    if (m) return m[1];
+    try {
+      var u = new URL(s);
+      var host = (u.hostname || '').toLowerCase();
+      if (/(^|\.)youtube\.com$/.test(host) || /(^|\.)youtu\.be$/.test(host)) {
+        var v = u.searchParams.get('v');
+        if (v && /^[A-Za-z0-9_-]{11}$/.test(v)) return v;
+        var parts = u.pathname.split('/').filter(Boolean);
+        if (parts[0] === 'shorts' || parts[0] === 'embed' || parts[0] === 'live' || parts[0] === 'v') {
+          if (parts[1] && /^[A-Za-z0-9_-]{11}$/.test(parts[1])) return parts[1];
+        }
+        if (/(^|\.)youtu\.be$/.test(host) && parts[0] && /^[A-Za-z0-9_-]{11}$/.test(parts[0])) return parts[0];
+      }
+    } catch (e) {}
+    return '';
+  }
+  function videoThumbURL(vid) { return 'https://img.youtube.com/vi/' + encodeURIComponent(vid) + '/hqdefault.jpg'; }
+  function videoWatchURL(vid) { return 'https://www.youtube.com/watch?v=' + encodeURIComponent(vid); }
+  function videoEmbedURL(vid) { return 'https://www.youtube.com/embed/' + encodeURIComponent(vid) + '?rel=0'; }
+  function saveVideos() { saveJSON('videos', state.videos); }
+  function getVideo(id) { for (var i = 0; i < state.videos.length; i++) if (state.videos[i].id === id) return state.videos[i]; return null; }
+  function videoLikesOf(v) { return Number(v.likes || 0); }
+
+  /* ---------- Cloud sync (Firestore `videos` collection) ---------- */
+  function cloudVideoPayload(v) {
+    return {
+      videoId: String(v.videoId || ''),
+      title: String(v.title || '').slice(0, 120),
+      creator: String(v.creator || '').slice(0, 40),
+      category: String(v.category || 'AI 드라마').slice(0, 30),
+      aiTool: String(v.aiTool || '').slice(0, 40),
+      summary: String(v.summary || '').slice(0, 200),
+      likes: Math.max(0, Number(v.likes || 0)),
+      views: Math.max(0, Number(v.views || 0)),
+      createdAt: v.createdAt || new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+      authorUid: cloud.uid
+    };
+  }
+  function cloudCreateVideo(v) {
+    if (!isCloudOnline()) return;
+    cloud.api.setDoc(cloud.api.doc(cloud.db, 'videos', v.id), cloudVideoPayload(v)).catch(function (err) {
+      console.warn('[AI 소설가든] 영상 저장 실패:', err && err.code, err && (err.message || err));
+      toast('☁️ 영상 저장에 실패해 이 기기에만 저장했습니다. (' + ((err && err.code) || '오류') + ')', 'danger');
+    });
+  }
+  function cloudUpdateVideo(v) {
+    if (!isCloudOnline()) return;
+    cloud.api.updateDoc(cloud.api.doc(cloud.db, 'videos', v.id), cloudVideoPayload(v)).catch(function (err) {
+      console.warn('[AI 소설가든] 영상 수정 실패:', err && err.code, err && (err.message || err));
+      toast('☁️ 영상 수정을 서버에 반영하지 못했습니다. (' + ((err && err.code) || '오류') + ')', 'danger');
+    });
+  }
+  function cloudDeleteVideo(id) {
+    if (!isCloudOnline()) return;
+    cloud.api.deleteDoc(cloud.api.doc(cloud.db, 'videos', id)).catch(function (err) {
+      if (err && err.code === 'not-found') return;
+      console.warn('[AI 소설가든] 영상 삭제 실패:', err && err.code, err && (err.message || err));
+      toast('☁️ 서버에서 영상을 삭제하지 못했습니다. (' + ((err && err.code) || '오류') + ')', 'danger');
+    });
+  }
+  function cloudAdjustVideoLikes(id, delta) {
+    if (!isCloudOnline()) return;
+    cloud.api.updateDoc(cloud.api.doc(cloud.db, 'videos', id), { likes: cloud.api.increment(delta) }).catch(function (err) {
+      console.warn('[AI 소설가든] 영상 좋아요 반영 실패:', err && err.code, err && (err.message || err));
+    });
+  }
+  function cloudAddVideoView(id) {
+    if (!isCloudOnline()) return;
+    cloud.api.updateDoc(cloud.api.doc(cloud.db, 'videos', id), { views: cloud.api.increment(1) }).catch(function (err) {
+      console.warn('[AI 소설가든] 영상 조회수 반영 실패:', err && err.code, err && (err.message || err));
+    });
+  }
+  function applyCloudVideos(qs) {
+    var list = [];
+    qs.forEach(function (d) {
+      var x = d.data() || {};
+      list.push({
+        id: d.id,
+        videoId: x.videoId || '',
+        title: x.title || '',
+        creator: x.creator || '익명 제작자',
+        category: x.category || 'AI 드라마',
+        aiTool: x.aiTool || '',
+        summary: x.summary || '',
+        likes: Number(x.likes || 0),
+        views: Number(x.views || 0),
+        createdAt: x.createdAt || new Date().toISOString(),
+        updatedAt: x.updatedAt || x.createdAt || new Date().toISOString(),
+        authorUid: x.authorUid || '',
+        isMine: !!x.authorUid && x.authorUid === cloud.uid
+      });
+    });
+    if (!videoMigrationDone) {
+      videoMigrationDone = true;
+      migrateLocalVideos(list);
+    }
+    state.videos = list;
+    saveVideos();
+    refreshAfterCloudVideos();
+  }
+  function migrateLocalVideos(cloudList) {
+    var api = cloud.api, db = cloud.db;
+    var ids = {};
+    cloudList.forEach(function (v) { ids[v.id] = true; });
+    var local = loadJSON('videos', []);
+    if (!Array.isArray(local)) return;
+    local.forEach(function (v) {
+      if (!v || !v.id || !v.isMine || String(v.id).indexOf('v-') !== 0 || ids[v.id]) return;
+      api.setDoc(api.doc(db, 'videos', v.id), cloudVideoPayload(v)).catch(function (err) {
+        console.warn('[AI 소설가든] 이전 로컬 영상 업로드 실패:', v.id, err && err.code, err && (err.message || err));
+      });
+    });
+  }
+  function refreshAfterCloudVideos() {
+    if (currentVideo) {
+      var cv = getVideo(currentVideo);
+      if (!cv) { closeDialog($('#videoModal')); currentVideo = null; }
+      else { updateVideoModalDetail(); }
+    }
+    if (currentRoute && currentRoute.view === 'videos') renderVideos();
+    else if (currentRoute && currentRoute.view === 'ranking') renderRanking();
+    else if (currentRoute && currentRoute.view === 'home') { updateHeroStats(); if (mainTab === 'videos') renderVideos(); }
+  }
+
+  /* ---------- Main section tabs + hero ---------- */
+  function updateHeroStats() {
+    var el = $('#heroStats'); if (!el) return;
+    var nCount = state.novels.length, vCount = state.videos.length;
+    var nViews = 0, nLikes = 0, nEp = 0, vViews = 0, vLikes = 0;
+    state.novels.forEach(function (n) { nEp += n.episodes.length; nViews += (n.views || 0); nLikes += likesOf(n); });
+    state.videos.forEach(function (v) { vViews += (v.views || 0); vLikes += videoLikesOf(v); });
+    if (mainTab === 'videos') {
+      el.innerHTML =
+        '<span class="stat-pill">AI 영상 <strong>' + vCount + '</strong>편</span>' +
+        '<span class="stat-pill">누적 조회 <strong>' + fmtNum(vViews) + '</strong></span>' +
+        '<span class="stat-pill">좋아요 <strong>' + fmtNum(vLikes) + '</strong></span>' +
+        '<span class="stat-pill">영상 용량 <strong>0</strong>MB · 유튜브 링크</span>';
+    } else if (mainTab === 'ranking') {
+      el.innerHTML =
+        '<span class="stat-pill">AI 소설 <strong>' + nCount + '</strong>편</span>' +
+        '<span class="stat-pill">AI 영상 <strong>' + vCount + '</strong>편</span>' +
+        '<span class="stat-pill">전체 좋아요 <strong>' + fmtNum(nLikes + vLikes) + '</strong></span>' +
+        '<span class="stat-pill">전체 조회 <strong>' + fmtNum(nViews + vViews) + '</strong></span>';
+    } else {
+      el.innerHTML =
+        '<span class="stat-pill">작품 <strong>' + nCount + '</strong>편</span>' +
+        '<span class="stat-pill">연재 회차 <strong>' + nEp + '</strong>화</span>' +
+        '<span class="stat-pill">누적 조회 <strong>' + fmtNum(nViews) + '</strong></span>' +
+        '<span class="stat-pill">독자 좋아요 <strong>' + fmtNum(nLikes) + '</strong></span>';
+    }
+  }
+  function applyMainTab() {
+    var tab = mainTab;
+    $$('[data-main-tab]').forEach(function (b) {
+      var on = b.getAttribute('data-main-tab') === tab;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    var pN = $('#panelNovels'), pV = $('#panelVideos'), pR = $('#panelRanking');
+    if (pN) pN.hidden = tab !== 'novels';
+    if (pV) pV.hidden = tab !== 'videos';
+    if (pR) pR.hidden = tab !== 'ranking';
+    var copy = HERO_COPY[tab] || HERO_COPY.novels;
+    var hk = $('#heroKicker'), ht = $('#heroTitle'), hs = $('#heroSub');
+    if (hk) hk.textContent = copy.kicker;
+    if (ht) ht.innerHTML = copy.title;
+    if (hs) hs.textContent = copy.sub;
+    var wb = $('#writeBtn'), wbl = $('#writeBtnLabel');
+    if (wbl) wbl.textContent = tab === 'videos' ? '영상 올리기' : '글 올리기';
+    if (wb) wb.setAttribute('aria-label', tab === 'videos' ? '영상 올리기' : '글 올리기');
+    if (tab === 'videos') renderVideos();
+    else if (tab === 'ranking') renderRanking();
+    else renderHome();
+  }
+  function refreshActiveHomePanel() {
+    if (currentRoute && currentRoute.view === 'videos') renderVideos();
+    else if (currentRoute && currentRoute.view === 'ranking') renderRanking();
+    else renderHome();
+  }
+
+  /* ---------- Video list ---------- */
+  function buildVideoChips() {
+    var el = $('#videoCatChips'); if (!el) return;
+    el.innerHTML = VIDEO_CATS.map(function (c) {
+      return '<button type="button" class="chip" data-vcat="' + esc(c) + '" aria-pressed="false">' + esc(c) + '</button>';
+    }).join('');
+  }
+  function filteredVideos() {
+    var list = state.videos.slice();
+    if (uiVideo.cat !== '전체') list = list.filter(function (v) { return v.category === uiVideo.cat; });
+    if (uiVideo.sort === 'popular') list.sort(function (a, b) { return videoLikesOf(b) - videoLikesOf(a) || (b.views || 0) - (a.views || 0) || (new Date(b.createdAt) - new Date(a.createdAt)); });
+    else if (uiVideo.sort === 'views') list.sort(function (a, b) { return (b.views || 0) - (a.views || 0) || videoLikesOf(b) - videoLikesOf(a) || (new Date(b.createdAt) - new Date(a.createdAt)); });
+    else list.sort(function (a, b) { return new Date(b.createdAt) - new Date(a.createdAt); });
+    return list;
+  }
+  function videoCardHTML(v) {
+    var liked = state.likedVideos.indexOf(v.id) >= 0;
+    var idEsc = esc(v.id);
+    var toolTag = v.aiTool ? '<span class="genre-tag">🛠️ ' + esc(v.aiTool) + '</span>' : '';
+    return '<article class="video-card card" data-vid="' + idEsc + '">' +
+      '<button type="button" class="video-thumb-btn" data-video-open="' + idEsc + '" aria-label="' + esc(v.title) + ' 영상 보기">' +
+        '<img class="video-thumb yt-thumb" src="' + esc(videoThumbURL(v.videoId)) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' +
+        '<span class="video-thumb-fallback" aria-hidden="true">🎬</span>' +
+        '<span class="video-cat-badge">' + esc(v.category) + '</span>' +
+        '<span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>' +
+      '</button>' +
+      '<div class="video-body">' +
+        '<div class="badge-row">' +
+          '<span class="ai-badge ai-ai">🎬 AI 영상</span>' + toolTag +
+          (v.isMine ? '<span class="mine-tag">내 영상</span>' : '') +
+        '</div>' +
+        '<h3 class="video-title"><button type="button" data-video-open="' + idEsc + '">' + esc(v.title) + '</button></h3>' +
+        '<p class="video-meta-line">' + esc(v.creator) + ' <span aria-hidden="true">·</span> ' + timeAgo(v.createdAt) + '</p>' +
+        '<p class="video-summary">' + esc(v.summary) + '</p>' +
+        '<div class="work-meta">' +
+          '<span class="meta-item" title="조회수">' + icon('eye', 14) + ' <span data-video-views="' + idEsc + '">' + fmtNum(v.views) + '</span></span>' +
+          '<span class="meta-item meta-like' + (liked ? ' is-active' : '') + '" title="좋아요">' + icon('heart', 14) + ' <span data-video-likes="' + idEsc + '">' + fmtNum(v.likes) + '</span></span>' +
+          '<a class="mini-btn video-yt-mini" href="' + esc(videoWatchURL(v.videoId)) + '" target="_blank" rel="noopener noreferrer" aria-label="유튜브에서 보기" title="유튜브에서 보기 ↗">↗</a>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }
+  function renderVideos() {
+    $$('#videoCatChips .chip').forEach(function (c) { var on = c.getAttribute('data-vcat') === uiVideo.cat; c.classList.toggle('is-active', on); c.setAttribute('aria-pressed', String(on)); });
+    var sel = $('#videoSortSelect'); if (sel && sel.value !== uiVideo.sort) sel.value = uiVideo.sort;
+    var list = filteredVideos();
+    var grid = $('#videoGrid');
+    grid.innerHTML = list.map(videoCardHTML).join('');
+    grid.hidden = list.length === 0;
+    var empty = $('#videoEmpty');
+    if (empty) {
+      if (!list.length) {
+        empty.hidden = false;
+        if (!state.videos.length) {
+          empty.innerHTML = '<span class="empty-emoji" aria-hidden="true">🎬</span>' +
+            '<h3>아직 올라온 AI 드라마·영화가 없어요</h3>' +
+            '<p>유튜브에 올린 AI 드라마·영화·뮤직비디오가 있다면 링크만 붙여 넣어 첫 번째로 공유해 보세요. 영상 파일이 아니라 유튜브 주소만 저장하니 용량 걱정도 0!</p>' +
+            '<div class="empty-actions"><button type="button" class="btn btn-primary" data-video-add>🎬 첫 영상 올리기</button></div>';
+        } else {
+          empty.innerHTML = '<span class="empty-emoji" aria-hidden="true">🔍</span>' +
+            '<h3>선택한 분류의 영상이 없어요</h3>' +
+            '<p>다른 분류를 골라 보거나 ‘전체’로 돌아가 모든 AI 영상을 확인해 보세요.</p>' +
+            '<div class="empty-actions"><button type="button" class="btn btn-outline" data-vreset>분류 전체로 보기</button></div>';
+        }
+      } else {
+        empty.hidden = true;
+      }
+    }
+    var cnt = $('#videoResultCount');
+    if (cnt) {
+      if (uiVideo.cat !== '전체') cnt.innerHTML = '‘' + esc(uiVideo.cat) + '’ 영상 <strong>' + list.length + '</strong>편';
+      else cnt.innerHTML = '전체 <strong>' + list.length + '</strong>편의 AI 영상';
+    }
+    updateHeroStats();
+  }
+
+  /* ---------- Video watch modal ---------- */
+  function renderVideoModal(openPlayer) {
+    var v = getVideo(currentVideo); if (!v) return;
+    $('#videoModalTitle').textContent = v.title;
+    var player = $('#videoPlayer');
+    if (openPlayer && player) {
+      player.innerHTML = '<iframe class="video-iframe" src="' + esc(videoEmbedURL(v.videoId)) + '" title="' + esc(v.title) + '" loading="eager" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+    }
+    updateVideoModalDetail();
+  }
+  function updateVideoModalDetail() {
+    var v = getVideo(currentVideo); if (!v) return;
+    var liked = state.likedVideos.indexOf(v.id) >= 0;
+    var idEsc = esc(v.id);
+    var titleEl = $('#videoModalTitle'); if (titleEl) titleEl.textContent = v.title;
+    var head = $('#videoDetailHead'), acts = $('#videoDetailActions');
+    if (head) {
+      head.innerHTML =
+        '<div class="badge-row">' +
+          '<span class="ai-badge ai-ai">🎬 ' + esc(v.category) + '</span>' +
+          (v.aiTool ? '<span class="genre-tag">🛠️ ' + esc(v.aiTool) + '</span>' : '') +
+          (v.isMine ? '<span class="mine-tag">내 영상</span>' : '') +
+        '</div>' +
+        '<p class="video-detail-by">제작자 <strong>' + esc(v.creator) + '</strong> <span aria-hidden="true">·</span> ' + timeAgo(v.createdAt) + '</p>' +
+        '<p class="video-detail-summary">' + esc(v.summary) + '</p>';
+    }
+    if (acts) {
+      acts.innerHTML =
+        '<button type="button" class="act-btn like' + (liked ? ' is-active' : '') + '" data-v-like-btn="' + idEsc + '" aria-pressed="' + liked + '">' + icon('heart', 15) + '<span>좋아요</span> <span data-video-likes="' + idEsc + '">' + fmtNum(v.likes) + '</span></button>' +
+        '<a class="act-btn video-yt-link" href="' + esc(videoWatchURL(v.videoId)) + '" target="_blank" rel="noopener noreferrer">유튜브에서 보기 ↗</a>' +
+        '<span class="meta-item video-modal-meta">' + icon('eye', 15) + ' 조회 <span data-video-views="' + idEsc + '">' + fmtNum(v.views) + '</span></span>' +
+        '<span class="video-actions-spacer"></span>' +
+        '<button type="button" class="act-btn report" data-v-report-btn="' + idEsc + '">' + icon('flag', 15) + ' 신고하기</button>' +
+        (v.isMine ? '<button type="button" class="act-btn" data-v-edit-btn="' + idEsc + '">' + icon('pen', 15) + ' 수정</button>' +
+          '<button type="button" class="act-btn report" data-v-del-btn="' + idEsc + '">' + icon('trash', 15) + ' 삭제</button>' : '');
+    }
+  }
+  function openVideoModal(id) {
+    var v = getVideo(id);
+    if (!v) { toast('영상을 찾을 수 없어요.', 'danger'); return; }
+    currentVideo = id;
+    if (!viewedVideoIds[id]) {
+      viewedVideoIds[id] = true;
+      v.views = (v.views || 0) + 1;
+      saveVideos();
+      cloudAddVideoView(id);
+    }
+    renderVideoModal(true);
+    openDialog($('#videoModal'));
+  }
+  function syncVideoCounters(id) {
+    var v = getVideo(id); if (!v) return;
+    $$('[data-video-likes="' + cssEsc(id) + '"]').forEach(function (el) { el.textContent = fmtNum(v.likes); });
+    $$('[data-video-views="' + cssEsc(id) + '"]').forEach(function (el) { el.textContent = fmtNum(v.views); });
+  }
+  function toggleVideoLike(id) {
+    var v = getVideo(id); if (!v) return;
+    var idx = state.likedVideos.indexOf(id);
+    if (idx >= 0) {
+      state.likedVideos.splice(idx, 1);
+      if ((v.likes || 0) > 0) { v.likes = (v.likes || 0) - 1; cloudAdjustVideoLikes(id, -1); }
+      toast('좋아요를 취소했습니다.');
+    } else {
+      state.likedVideos.push(id);
+      v.likes = (v.likes || 0) + 1;
+      cloudAdjustVideoLikes(id, 1);
+      toast('좋아요 ♥ 제작자에게 큰 힘이 돼요.', 'ok');
+    }
+    saveJSON('likedVideos', state.likedVideos);
+    saveVideos();
+    syncAfterVideoChange(id);
+  }
+  function syncAfterVideoChange(id) {
+    if (currentVideo === id) updateVideoModalDetail();
+    syncVideoCounters(id);
+    if (currentRoute && currentRoute.view === 'videos') renderVideos();
+    else if (currentRoute && currentRoute.view === 'ranking') renderRanking();
+    else updateHeroStats();
+  }
+  function askDeleteVideo(id) {
+    var v = getVideo(id); if (!v) return;
+    openConfirm('영상을 삭제할까요?', '‘' + v.title + '’ 영상이 목록에서 삭제됩니다. 유튜브에 올라간 원본 영상은 그대로 남아요. 되돌릴 수 없어요.', '삭제', function () {
+      state.videos = state.videos.filter(function (x) { return x.id !== id; });
+      state.likedVideos = state.likedVideos.filter(function (x) { return x !== id; });
+      saveVideos(); saveJSON('likedVideos', state.likedVideos);
+      cloudDeleteVideo(id);
+      if (currentVideo === id) closeDialog($('#videoModal'));
+      toast(isCloudOnline() ? '영상이 삭제되었습니다.' : '영상이 이 기기에서 삭제되었습니다.');
+      refreshActiveHomePanel();
+    });
+  }
+
+  /* ---------- Video write / edit modal ---------- */
+  function clearVideoWriteErrors() {
+    var form = $('#videoWriteForm'); if (!form) return;
+    $$('.field-error', form).forEach(function (e) { e.hidden = true; e.textContent = ''; });
+    $$('.invalid', form).forEach(function (e) { e.classList.remove('invalid'); e.removeAttribute('aria-invalid'); });
+  }
+  function updateVideoSummaryCount() {
+    var s = $('#vfSummary'); var c = $('#vfSummaryCount');
+    if (s && c) c.textContent = s.value.length + ' / 100';
+  }
+  function updateVideoPreview() {
+    var wrap = $('#vfPreview'); if (!wrap) return;
+    var urlEl = $('#vfUrl');
+    var url = urlEl ? urlEl.value.trim() : '';
+    var id = parseYouTubeId(url);
+    if (!url) { wrap.hidden = true; wrap.innerHTML = ''; return; }
+    if (!id) {
+      wrap.hidden = false;
+      wrap.className = 'vf-preview vf-preview-invalid';
+      wrap.textContent = '유튜브 주소에서 영상 ID(11자리)를 찾지 못했어요. youtube.com/watch?v=… / youtu.be/… / youtube.com/shorts/… 형태를 붙여 주세요.';
+      return;
+    }
+    wrap.hidden = false;
+    wrap.className = 'vf-preview';
+    wrap.innerHTML = '<span class="vf-thumb"><img class="yt-thumb" src="' + esc(videoThumbURL(id)) + '" alt="" referrerpolicy="no-referrer"><span class="video-thumb-fallback" aria-hidden="true">🎬</span></span>' +
+      '<span class="vf-info"><strong>영상 ID: ' + esc(id) + '</strong><small>유튜브 공식 임베드(iframe)로 재생됩니다 · 저장 용량 0</small></span>';
+  }
+  function openVideoWriteModal(mode, video) {
+    videoWriteMode = (mode === 'edit' && video) ? 'edit' : 'create';
+    videoEditId = videoWriteMode === 'edit' ? video.id : null;
+    var form = $('#videoWriteForm'); if (!form) return;
+    form.reset();
+    clearVideoWriteErrors();
+    $('#videoWriteModalTitle').textContent = videoWriteMode === 'edit' ? '영상 수정' : 'AI 드라마 · 영화 올리기';
+    $('#videoWriteSubmitBtn').textContent = videoWriteMode === 'edit' ? '수정 저장' : '등록하기';
+    if (videoWriteMode === 'edit' && video) {
+      $('#vfUrl').value = videoWatchURL(video.videoId);
+      $('#vfTitle').value = video.title || '';
+      $('#vfCreator').value = video.creator || '';
+      $('#vfCategory').value = video.category || '';
+      $('#vfTool').value = video.aiTool || '';
+      $('#vfSummary').value = video.summary || '';
+      $('#vfAgree').checked = true;
+    } else {
+      $('#vfCreator').value = state.prefs.lastAuthor || '';
+    }
+    updateVideoPreview();
+    updateVideoSummaryCount();
+    openDialog($('#videoWriteModal'));
+    setTimeout(function () { var t = $('#vfUrl'); if (t) t.focus(); }, 40);
+  }
+  function collectVideoData() {
+    var rawUrl = $('#vfUrl').value.trim();
+    return {
+      url: rawUrl,
+      videoId: parseYouTubeId(rawUrl),
+      title: $('#vfTitle').value.trim(),
+      creator: $('#vfCreator').value.trim(),
+      category: $('#vfCategory').value,
+      aiTool: $('#vfTool').value,
+      summary: $('#vfSummary').value.trim(),
+      agree: $('#vfAgree').checked
+    };
+  }
+  function validateVideoData(data) {
+    var errors = [];
+    function add(el, errEl, msg) { errors.push({ el: el, errEl: errEl, msg: msg }); }
+    if (!data.url) add($('#vfUrl'), $('#errVfUrl'), '유튜브 링크를 붙여 넣어 주세요.');
+    else if (!data.videoId) add($('#vfUrl'), $('#errVfUrl'), '유튜브 주소에서 영상 ID(11자리)를 찾지 못했어요. 주소를 다시 확인해 주세요.');
+    if (!data.title) add($('#vfTitle'), $('#errVfTitle'), '영상 제목을 입력해 주세요.');
+    else if (data.title.length < 2) add($('#vfTitle'), $('#errVfTitle'), '영상 제목은 2자 이상 입력해 주세요.');
+    if (!data.creator) add($('#vfCreator'), $('#errVfCreator'), '제작자 필명을 입력해 주세요.');
+    if (!data.category) add($('#vfCategory'), $('#errVfCategory'), '분류를 선택해 주세요.');
+    if (!data.summary) add($('#vfSummary'), $('#errVfSummary'), '한 줄 소개를 입력해 주세요.');
+    if (videoWriteMode === 'create' && !data.agree) add($('#vfAgree'), $('#errVfAgree'), '본인 제작 또는 공개 영상 큐레이션 · 불법물 아님 동의에 체크해 주세요.');
+    return errors;
+  }
+  function onVideoWriteSubmit(e) {
+    e.preventDefault();
+    var data = collectVideoData();
+    var errors = validateVideoData(data);
+    clearVideoWriteErrors();
+    if (errors.length) {
+      errors.forEach(function (er) {
+        if (er.errEl) { er.errEl.textContent = er.msg; er.errEl.hidden = false; }
+        if (er.el && er.el.classList) {
+          if (er.el.type === 'checkbox') { /* no invalid border */ }
+          else { er.el.classList.add('invalid'); er.el.setAttribute('aria-invalid', 'true'); }
+        }
+      });
+      var first = errors[0].el || errors[0].errEl;
+      if (first && first.focus) first.focus();
+      toast('입력하지 않았거나 확인이 필요한 항목이 있어요.', 'danger');
+      return;
+    }
+    if (videoWriteMode === 'edit') {
+      var v = getVideo(videoEditId);
+      if (!v) { toast('영상을 찾을 수 없어요.', 'danger'); closeDialog($('#videoWriteModal')); return; }
+      v.videoId = data.videoId; v.title = data.title; v.creator = data.creator;
+      v.category = data.category; v.aiTool = data.aiTool; v.summary = data.summary;
+      v.updatedAt = new Date().toISOString();
+      saveVideos();
+      cloudUpdateVideo(v);
+      closeDialog($('#videoWriteModal'));
+      toast('영상 정보가 수정되었습니다 ✨', 'ok');
+      syncAfterVideoChange(v.id);
+    } else {
+      var nv = {
+        id: 'v-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        videoId: data.videoId, title: data.title, creator: data.creator,
+        category: data.category, aiTool: data.aiTool, summary: data.summary,
+        likes: 0, views: 0, createdAt: new Date().toISOString(), isMine: true
+      };
+      state.videos.unshift(nv);
+      state.prefs.lastAuthor = data.creator;
+      saveJSON('prefs', state.prefs);
+      saveVideos();
+      cloudCreateVideo(nv);
+      closeDialog($('#videoWriteModal'));
+      uiVideo.cat = '전체'; uiVideo.sort = 'latest';
+      toast('영상이 등록되었습니다 🎬 영상 탭 맨 위에서 확인해 보세요.', 'ok');
+      if (currentRoute && currentRoute.view === 'videos') renderVideos();
+      else navigate('#/videos');
+    }
+  }
+
+  /* ---------- Ranking ---------- */
+  function rankScore(item) { return Number(item.likes || 0) * 3 + Number(item.views || 0); }
+  function rankedItems(kind, metric) {
+    var list = (kind === 'videos' ? state.videos : state.novels).slice();
+    function tie(a, b) {
+      return Number(b.likes || 0) - Number(a.likes || 0) || Number(b.views || 0) - Number(a.views || 0) || (new Date(b.createdAt) - new Date(a.createdAt));
+    }
+    if (metric === 'likes') list.sort(function (a, b) { return Number(b.likes || 0) - Number(a.likes || 0) || Number(b.views || 0) - Number(a.views || 0) || (new Date(b.createdAt) - new Date(a.createdAt)); });
+    else if (metric === 'views') list.sort(function (a, b) { return Number(b.views || 0) - Number(a.views || 0) || Number(b.likes || 0) - Number(a.likes || 0) || (new Date(b.createdAt) - new Date(a.createdAt)); });
+    else list.sort(function (a, b) { return rankScore(b) - rankScore(a) || tie(a, b); });
+    return list;
+  }
+  function rankThumbHTML(kind, item, size) {
+    if (kind === 'videos') {
+      return '<span class="rank-vthumb' + (size === 'sm' ? ' rank-vthumb-sm' : '') + '">' +
+        '<img class="yt-thumb" src="' + esc(videoThumbURL(item.videoId)) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' +
+        '<span class="video-thumb-fallback" aria-hidden="true">🎬</span></span>';
+    }
+    if (size === 'sm') {
+      var g = GENRE_META[item.genre] || GENRE_META['판타지'];
+      return '<span class="rank-mini-cover" style="--g1:' + g.g1 + ';--g2:' + g.g2 + ';--g3:' + g.g3 + '" aria-hidden="true">' + esc(String(item.title || '?').trim().charAt(0)) + '</span>';
+    }
+    return '<span class="rank-cover-wrap">' + coverHTML(item) + '</span>';
+  }
+  function rankByline(kind, item) { return kind === 'videos' ? (item.creator || '익명 제작자') : (item.author || '익명 작가'); }
+  function rankBadgeHTML(kind, item) {
+    if (kind === 'videos') return '<span class="ai-badge ai-ai">🎬 ' + esc(item.category || 'AI 영상') + '</span>' + (item.aiTool ? '<span class="genre-tag">🛠️ ' + esc(item.aiTool) + '</span>' : '');
+    var ai = AI_META[item.aiType] || AI_META.human;
+    return '<span class="ai-badge ' + ai.cls + '">' + ai.label + '</span><span class="genre-tag">' + esc(item.genre) + '</span>';
+  }
+  function renderRanking() {
+    $$('[data-rank-kind]').forEach(function (b) { var on = b.getAttribute('data-rank-kind') === uiRank.kind; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)); });
+    $$('[data-rank-metric]').forEach(function (b) { var on = b.getAttribute('data-rank-metric') === uiRank.metric; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)); });
+    var kind = uiRank.kind, metric = uiRank.metric;
+    var list = rankedItems(kind, metric);
+    var note = $('#rankNote');
+    if (note) {
+      var metricTxt = metric === 'likes' ? '좋아요가 많은 순' : (metric === 'views' ? '조회수가 많은 순' : '종합 인기 = 좋아요 × 3 + 조회수');
+      note.innerHTML = '📊 <strong>' + (kind === 'videos' ? 'AI 드라마 · 영화' : 'AI 소설') + '</strong> · ' + metricTxt + ' · 실시간 반영';
+    }
+    var podium = $('#rankPodium'), rows = $('#rankList'), empty = $('#rankEmpty');
+    var medals = ['🥇', '🥈', '🥉'];
+    podium.innerHTML = list.slice(0, 3).map(function (item, i) {
+      return '<button type="button" class="rank-top-card card rank-' + (i + 1) + '" data-rank-open="' + esc(item.id) + '" data-rank-type="' + kind + '" aria-label="' + (i + 1) + '위 ' + esc(item.title) + '">' +
+        '<span class="rank-medal" aria-hidden="true">' + medals[i] + '</span>' +
+        '<span class="rank-thumb">' + rankThumbHTML(kind, item, 'lg') + '</span>' +
+        '<span class="rank-top-info">' +
+          '<span class="rank-pos">' + (i + 1) + '위</span>' +
+          '<span class="rank-title">' + esc(item.title) + '</span>' +
+          '<span class="rank-by">' + esc(rankByline(kind, item)) + '</span>' +
+          '<span class="rank-badges">' + rankBadgeHTML(kind, item) + '</span>' +
+          '<span class="rank-stat"><span>♥ ' + fmtNum(item.likes) + '</span><span>👁 ' + fmtNum(item.views) + '</span></span>' +
+        '</span>' +
+      '</button>';
+    }).join('');
+    rows.innerHTML = list.slice(3).map(function (item, idx) {
+      var pos = idx + 4;
+      return '<li><button type="button" class="rank-row card" data-rank-open="' + esc(item.id) + '" data-rank-type="' + kind + '">' +
+        '<span class="rank-row-num">' + pos + '</span>' +
+        rankThumbHTML(kind, item, 'sm') +
+        '<span class="rank-row-info">' +
+          '<span class="rank-row-title">' + esc(item.title) + '</span>' +
+          '<span class="rank-row-sub">' + esc(rankByline(kind, item)) + ' <span aria-hidden="true">·</span> ' + rankBadgeHTML(kind, item) + '</span>' +
+        '</span>' +
+        '<span class="rank-row-stats"><span>♥ ' + fmtNum(item.likes) + '</span><span>👁 ' + fmtNum(item.views) + '</span></span>' +
+      '</button></li>';
+    }).join('');
+    if (!list.length) {
+      podium.hidden = true;
+      rows.innerHTML = '';
+      empty.hidden = false;
+      if (kind === 'videos') {
+        empty.innerHTML = '<span class="empty-emoji" aria-hidden="true">🎬</span>' +
+          '<h3>아직 영상 순위가 없어요</h3>' +
+          '<p>첫 번째 AI 드라마·영화를 올리면 여기에 실시간 순위로 올라와요.</p>' +
+          '<div class="empty-actions"><button type="button" class="btn btn-primary" data-video-add>🎬 첫 영상 올리기</button></div>';
+      } else {
+        empty.innerHTML = '<span class="empty-emoji" aria-hidden="true">🏆</span><h3>아직 순위가 비어 있어요</h3><p>첫 작품을 올리면 여기에 실시간 순위로 올라와요.</p>';
+      }
+    } else {
+      podium.hidden = false;
+      empty.hidden = true;
+    }
+    updateHeroStats();
+  }
+  function openRankItem(kind, id) {
+    if (kind === 'videos') { openVideoModal(id); return; }
+    if (!getNovel(id)) { toast('작품을 찾을 수 없어요.', 'danger'); return; }
+    navigate('#/read/' + encodeURIComponent(id) + '/0');
+  }
+
   /* ============================================================
      EVENT BINDINGS
      ============================================================ */
   function bindEvents() {
     document.addEventListener('click', function (e) {
-      var t = e.target.closest ? e.target.closest('button, a, [data-reset], [data-write-open], [data-report-open], [data-go]') : null;
+      var t = e.target.closest ? e.target.closest('button, a, [data-reset], [data-write-open], [data-report-open], [data-go], [data-rank-open]') : null;
       if (!t) return;
 
       if (t.hasAttribute('data-close-dialog')) { closeDialog(t.closest('dialog')); return; }
+      if (t.hasAttribute('data-main-tab')) {
+        var mt = t.getAttribute('data-main-tab');
+        navigate(mt === 'videos' ? '#/videos' : (mt === 'ranking' ? '#/ranking' : '#/'));
+        return;
+      }
+      if (t.hasAttribute('data-video-add')) { openVideoWriteModal('create'); return; }
+      if (t.hasAttribute('data-video-open')) { openVideoModal(t.getAttribute('data-video-open')); return; }
+      if (t.hasAttribute('data-vreset')) { uiVideo.cat = '전체'; uiVideo.sort = 'latest'; renderVideos(); return; }
+      if (t.hasAttribute('data-v-like-btn')) { toggleVideoLike(t.getAttribute('data-v-like-btn')); return; }
+      if (t.hasAttribute('data-v-report-btn')) { var vr = getVideo(t.getAttribute('data-v-report-btn')); if (vr) openVideoReportModal(vr); return; }
+      if (t.hasAttribute('data-v-edit-btn')) { var ve = getVideo(t.getAttribute('data-v-edit-btn')); if (ve) openVideoWriteModal('edit', ve); return; }
+      if (t.hasAttribute('data-v-del-btn')) { askDeleteVideo(t.getAttribute('data-v-del-btn')); return; }
+      if (t.hasAttribute('data-vcat')) { uiVideo.cat = t.getAttribute('data-vcat'); renderVideos(); return; }
+      if (t.hasAttribute('data-rank-kind')) { uiRank.kind = t.getAttribute('data-rank-kind'); renderRanking(); return; }
+      if (t.hasAttribute('data-rank-metric')) { uiRank.metric = t.getAttribute('data-rank-metric'); renderRanking(); return; }
+      if (t.hasAttribute('data-rank-open')) { openRankItem(t.getAttribute('data-rank-type'), t.getAttribute('data-rank-open')); return; }
       if (t.hasAttribute('data-reset')) { resetFilters(); renderHome(); window.scrollTo(0, 0); return; }
       if (t.hasAttribute('data-write-open')) { openWriteModal('create'); return; }
       if (t.hasAttribute('data-report-open')) {
@@ -2940,7 +3878,8 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
       }
       if (t.id === 'themeToggle') { toggleSiteTheme(); return; }
       if (t.id === 'searchClear') { ui.query = ''; $('#searchInput').value = ''; renderHome(); $('#searchInput').focus(); return; }
-      if (t.id === 'writeBtn' || t.id === 'writeBtn2') { openWriteModal('create'); return; }
+      if (t.id === 'writeBtn') { if (mainTab === 'videos') openVideoWriteModal('create'); else openWriteModal('create'); return; }
+      if (t.id === 'writeBtn2') { openWriteModal('create'); return; }
       if (t.id === 'readerBack') { navigate('#/'); return; }
       if (t.id === 'prevEp') { goEp(-1); return; }
       if (t.id === 'nextEp') { goEp(1); return; }
@@ -3098,21 +4037,23 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
         $('#reportDetail').focus();
         return;
       }
-      var novel = getNovel(reportTargetId);
+      var rt = reportTarget || { type: 'novel', id: reportTargetId };
+      var isVideoReport = rt.type === 'video';
+      var srcItem = isVideoReport ? getVideo(rt.id) : getNovel(reportTargetId);
       var reasonLabel = '';
       REPORT_REASONS.forEach(function (r) { if (r.value === reasonEl.value) reasonLabel = r.label; });
       var rec = {
-        id: 'R-' + Date.now().toString(36).toUpperCase().slice(-6),
-        targetId: reportTargetId,
-        targetTitle: novel ? novel.title : '',
-        targetAuthor: novel ? novel.author : '',
-        reason: reasonLabel,
+        id: (isVideoReport ? 'RV-' : 'R-') + Date.now().toString(36).toUpperCase().slice(-6),
+        targetId: rt.id,
+        targetTitle: srcItem ? srcItem.title : '',
+        targetAuthor: srcItem ? (isVideoReport ? (srcItem.creator || '') : (srcItem.author || '')) : '',
+        reason: (isVideoReport ? '🎬 영상 · ' : '') + reasonLabel,
         detail: detail,
         createdAt: new Date().toISOString()
       };
       state.reports.unshift(rec);
       saveJSON('reports', state.reports);
-      cloudSendReport(rec, reasonEl.value);
+      cloudSendReport(rec, isVideoReport ? ('video:' + reasonEl.value) : reasonEl.value);
       closeDialog($('#reportModal'));
       toast('신고가 접수되었습니다 (접수번호 ' + rec.id + '). 운영 검토 후 블라인드 처리됩니다.', 'ok');
     });
@@ -3123,16 +4064,47 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
     // Backdrop click closes dialog (except write modal to protect drafts)
     $$('dialog.modal').forEach(function (d) {
       d.addEventListener('click', function (e) {
-        if (d.id === 'writeModal') return;
+        if (d.id === 'writeModal' || d.id === 'videoWriteModal') return;
         if (e.target !== d) return;
         var r = d.getBoundingClientRect();
         if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeDialog(d);
       });
       d.addEventListener('close', function () {
         if (d.id === 'confirmModal') confirmCb = null;
+        if (d.id === 'videoModal') {
+          currentVideo = null;
+          var vp = $('#videoPlayer');
+          if (vp) vp.innerHTML = '';
+        }
       });
     });
 
+    var vsSel = $('#videoSortSelect');
+    if (vsSel) vsSel.addEventListener('change', function () { uiVideo.sort = this.value; renderVideos(); });
+    var vform = $('#videoWriteForm');
+    if (vform) {
+      vform.addEventListener('input', function (e) {
+        var el = e.target;
+        if (el.classList && el.classList.contains('invalid')) {
+          el.classList.remove('invalid'); el.removeAttribute('aria-invalid');
+          var f = el.closest('.field'); var err = f && f.querySelector('.field-error'); if (err) err.hidden = true;
+        }
+        if (el.id === 'vfUrl') { updateVideoPreview(); var eu = $('#errVfUrl'); if (eu) eu.hidden = true; }
+        if (el.id === 'vfSummary') updateVideoSummaryCount();
+        if (el.id === 'vfAgree') { var ea = $('#errVfAgree'); if (ea) ea.hidden = true; }
+      });
+      vform.addEventListener('change', function (e) {
+        if (e.target.id === 'vfCategory') { var ec = $('#errVfCategory'); if (ec) ec.hidden = true; }
+      });
+      vform.addEventListener('submit', onVideoWriteSubmit);
+    }
+    document.addEventListener('error', function (e) {
+      var t = e.target;
+      if (t && t.tagName === 'IMG' && t.classList && t.classList.contains('yt-thumb')) {
+        t.style.display = 'none';
+        if (t.parentNode && t.parentNode.classList) t.parentNode.classList.add('no-thumb');
+      }
+    }, true);
     window.addEventListener('hashchange', handleRoute);
   }
 
@@ -3152,6 +4124,7 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
     $$('dialog [data-close-dialog]').forEach(function (b) { if (!b.innerHTML.trim()) b.innerHTML = icon('close', 20); });
 
     buildChips();
+    buildVideoChips();
     applySiteTheme();
     applyReaderPrefs();
     updateHeaderBadge();
