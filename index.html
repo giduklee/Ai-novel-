@@ -1,0 +1,2844 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="description" content="AI와 함께 쓴 이야기, 숨기지 않고 나누는 곳 — AI 웹소설 공유·열람 플랫폼 AI 소설가든">
+<title>AI 소설가든 — AI와 함께 쓴 이야기, 숨기지 않고 나누는 곳</title>
+<script>
+try {
+  var __p = JSON.parse(localStorage.getItem('aing.v1.prefs') || '{}');
+  if (__p && __p.siteTheme === 'dark') document.documentElement.dataset.theme = 'dark';
+} catch (e) {}
+</script>
+<style>
+:root{
+  --font-sans: "Pretendard", "Apple SD Gothic Neo", "Noto Sans CJK KR", "Noto Sans KR", "Malgun Gothic", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Noto Serif CJK KR", "Noto Serif KR", "Nanum Myeongjo", "Apple SD Gothic Neo", Georgia, "Times New Roman", serif;
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --surface-2: #f1eee7;
+  --border: #e6e0d5;
+  --border-strong: #d4ccbc;
+  --text: #1e2430;
+  --text-2: #4b5565;
+  --muted: #7b8494;
+  --accent: #1f7a5c;
+  --accent-strong: #176249;
+  --accent-soft: #e4f2ec;
+  --accent-contrast: #ffffff;
+  --heart: #dd4a60;
+  --danger: #b9382e;
+  --danger-soft: #fdecea;
+  --shadow-sm: 0 1px 2px rgba(20,25,35,.05), 0 1px 3px rgba(20,25,35,.04);
+  --shadow-md: 0 6px 18px rgba(20,25,35,.08);
+  --shadow-lg: 0 18px 48px rgba(15,20,30,.18);
+  --radius: 14px;
+  --header-h: 64px;
+  --maxw: 1120px;
+  color-scheme: light;
+}
+html[data-theme="dark"]{
+  --bg: #12151a;
+  --surface: #1b2027;
+  --surface-2: #232932;
+  --border: #2c333e;
+  --border-strong: #3b4452;
+  --text: #eceff5;
+  --text-2: #c3cad6;
+  --muted: #8f99aa;
+  --accent: #3fbf93;
+  --accent-strong: #5bd3a9;
+  --accent-soft: #163027;
+  --accent-contrast: #06251b;
+  --heart: #ff7d8f;
+  --danger: #ff7a6e;
+  --danger-soft: #3a1d1a;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.35);
+  --shadow-md: 0 8px 22px rgba(0,0,0,.4);
+  --shadow-lg: 0 20px 55px rgba(0,0,0,.6);
+  color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; min-height:100vh; display:flex; flex-direction:column;
+  font-family:var(--font-sans); font-size:16px; line-height:1.55;
+  color:var(--text); background:var(--bg);
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  transition:background-color .2s ease, color .2s ease;
+}
+main{flex:1 0 auto; width:100%}
+[hidden]{display:none !important}
+a{color:inherit; text-decoration:none}
+button{font:inherit; color:inherit; cursor:pointer; border:0; background:none; padding:0}
+input,select,textarea{font:inherit; color:inherit}
+h1,h2,h3,h4,p,figure,fieldset{margin:0}
+fieldset{border:0; padding:0; min-width:0}
+ul,ol{list-style:none; margin:0; padding:0}
+::selection{background:var(--accent-soft); color:var(--accent-strong)}
+:focus-visible{outline:2.5px solid var(--accent); outline-offset:2px}
+svg{display:block}
+.ico{display:inline-block; flex:0 0 auto; vertical-align:middle}
+.container{width:min(100% - 32px, var(--maxw)); margin-inline:auto}
+.muted{color:var(--muted)}
+.sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky; top:0; z-index:60;
+  background:color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter:saturate(1.4) blur(14px); -webkit-backdrop-filter:saturate(1.4) blur(14px);
+  border-bottom:1px solid color-mix(in srgb, var(--border) 80%, transparent);
+}
+body[data-view="reader"] .site-header{display:none}
+.header-inner{width:min(100% - 32px, var(--maxw)); margin-inline:auto; height:var(--header-h); display:flex; align-items:center; gap:12px}
+.brand{display:flex; align-items:center; gap:9px; min-width:0; flex:0 0 auto}
+.brand-mark{display:inline-flex; flex:0 0 auto; width:34px; height:34px; border-radius:10px; box-shadow:0 4px 10px -4px rgba(15,90,65,.55)}
+.brand-mark svg{display:block; width:100%; height:100%; border-radius:10px}
+.brand-text{display:flex; flex-direction:column; line-height:1.15}
+.brand-name{font-size:18px; font-weight:800; letter-spacing:-.01em; white-space:nowrap}
+.brand-tag{font-size:11px; color:var(--muted); font-weight:600; letter-spacing:.01em; white-space:nowrap}
+.header-actions{margin-left:auto; display:flex; align-items:center; gap:6px}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; height:40px; padding:0 15px; border-radius:12px; font-size:14px; font-weight:700; white-space:nowrap; border:1px solid transparent; transition:background-color .15s, border-color .15s, color .15s, transform .1s, box-shadow .15s}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--accent); color:var(--accent-contrast); box-shadow:0 6px 14px -6px color-mix(in srgb, var(--accent) 70%, transparent)}
+.btn-primary:hover{background:var(--accent-strong)}
+.btn-ghost{color:var(--text-2)}
+.btn-ghost:hover{background:var(--surface-2); color:var(--text)}
+.btn-outline{border-color:var(--border-strong); background:var(--surface); color:var(--text)}
+.btn-outline:hover{border-color:var(--accent); color:var(--accent-strong); background:var(--accent-soft)}
+.btn-danger{background:var(--danger); color:#fff}
+html[data-theme="dark"] .btn-danger{color:#2a0c08}
+.btn-danger:hover{filter:brightness(.94)}
+.btn-danger-outline{border-color:color-mix(in srgb, var(--danger) 40%, transparent); background:var(--surface); color:var(--danger)}
+.btn-danger-outline:hover{background:var(--danger-soft)}
+.btn-sm{height:32px; padding:0 11px; font-size:12.5px; border-radius:9px; gap:4px}
+.icon-btn{display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:12px; color:var(--text-2); border:1px solid transparent; transition:background-color .15s, color .15s}
+.icon-btn:hover{background:var(--surface-2); color:var(--text)}
+.link-btn{color:var(--accent-strong); font-size:13.5px; font-weight:700; text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1.5px}
+.link-btn:hover{color:var(--accent)}
+.lib-link{position:relative}
+.lib-count{display:inline-flex; align-items:center; justify-content:center; min-width:20px; height:20px; padding:0 5px; border-radius:999px; background:var(--accent-soft); color:var(--accent-strong); font-size:11.5px; font-weight:800; line-height:1}
+.lib-link.is-active{background:var(--accent-soft); color:var(--accent-strong)}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative; overflow:hidden;
+  background:
+    radial-gradient(900px 340px at 88% -20%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--accent-soft) 55%, var(--bg)) 0%, var(--bg) 100%);
+  border-bottom:1px solid var(--border);
+}
+.hero-inner{width:min(100% - 32px, var(--maxw)); margin-inline:auto; padding:38px 0 30px}
+.hero-kicker{display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border-radius:999px; background:var(--surface); border:1px solid var(--border); color:var(--accent-strong); font-size:12.5px; font-weight:800; letter-spacing:.01em; box-shadow:var(--shadow-sm)}
+.hero h1{margin-top:14px; font-size:clamp(24px, 3.4vw, 36px); line-height:1.28; font-weight:800; letter-spacing:-.02em; color:var(--text); word-break:keep-all}
+.hero-sub{margin-top:12px; max-width:640px; color:var(--text-2); font-size:15.5px; line-height:1.65; word-break:keep-all}
+.hero-stats{margin-top:18px; display:flex; flex-wrap:wrap; gap:8px}
+.stat-pill{display:inline-flex; align-items:baseline; gap:6px; padding:6px 12px; border-radius:999px; background:var(--surface); border:1px solid var(--border); font-size:12.5px; color:var(--muted); font-weight:600; white-space:nowrap}
+.stat-pill strong{font-size:13.5px; color:var(--text); font-weight:800}
+
+/* ---------- Home ---------- */
+.home-body{padding:18px 0 56px}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow-sm)}
+.controls{padding:16px; display:flex; flex-direction:column; gap:13px}
+.controls-top{display:flex; gap:10px; align-items:stretch}
+.search-box{position:relative; flex:1; min-width:0}
+.search-box .search-ico{position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--muted); pointer-events:none; display:inline-flex}
+.search-input{width:100%; height:46px; border-radius:12px; border:1.5px solid var(--border); background:var(--bg); padding:0 42px 0 40px; font-size:15px; color:var(--text); transition:border-color .15s, box-shadow .15s, background-color .15s}
+.search-input::placeholder{color:var(--muted)}
+.search-input:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); background:var(--surface)}
+.search-clear{position:absolute; right:8px; top:50%; transform:translateY(-50%); width:30px; height:30px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; color:var(--muted)}
+.search-clear:hover{background:var(--surface-2); color:var(--text)}
+.sort-wrap{position:relative; flex:0 0 auto}
+.sort-select{
+  appearance:none; -webkit-appearance:none; height:46px; border-radius:12px; border:1.5px solid var(--border); background-color:var(--bg);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a93a3' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 11px center; background-size:16px;
+  padding:0 34px 0 14px; font-size:14px; font-weight:700; color:var(--text); cursor:pointer;
+}
+.sort-select:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+.filter-row{display:flex; align-items:flex-start; gap:10px}
+.filter-label{flex:0 0 52px; padding-top:7px; font-size:12.5px; font-weight:700; color:var(--muted); letter-spacing:.02em}
+.chips{display:flex; flex-wrap:wrap; gap:7px; flex:1; min-width:0}
+.chip{height:34px; padding:0 13px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--text-2); font-size:13.5px; font-weight:700; white-space:nowrap; transition:background-color .14s, border-color .14s, color .14s, box-shadow .14s}
+.chip:hover{border-color:var(--accent); color:var(--accent-strong)}
+.chip.is-active{background:var(--accent); border-color:var(--accent); color:var(--accent-contrast); box-shadow:0 4px 10px -4px color-mix(in srgb, var(--accent) 65%, transparent)}
+.results-bar{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:14px 2px 10px; min-height:24px}
+.result-count{font-size:14px; color:var(--text-2); font-weight:600}
+.result-count strong{color:var(--text); font-weight:800}
+.work-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:14px}
+.work-card{display:flex; gap:14px; padding:14px; align-items:stretch; position:relative; transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease}
+.work-card:hover{transform:translateY(-2px); box-shadow:var(--shadow-md); border-color:var(--border-strong)}
+.work-cover-link{flex:0 0 auto; display:block; border-radius:4px 10px 10px 4px}
+.work-body{flex:1; min-width:0; display:flex; flex-direction:column; gap:4px}
+.badge-row{display:flex; flex-wrap:wrap; gap:5px; align-items:center}
+.ai-badge{display:inline-flex; align-items:center; gap:2px; padding:2px 8px; border-radius:999px; font-size:11.5px; font-weight:800; white-space:nowrap; line-height:1.5}
+.ai-ai{background:#ede9ff; color:#4f36c2}
+.ai-assist{background:#e2f1fd; color:#125fa6}
+.ai-human{background:#fff3dc; color:#8a5200}
+html[data-theme="dark"] .ai-ai{background:#2b2350; color:#c9bbff}
+html[data-theme="dark"] .ai-assist{background:#14304a; color:#93cdfa}
+html[data-theme="dark"] .ai-human{background:#3a2c12; color:#f3c777}
+.genre-tag{padding:2px 8px; border-radius:999px; background:var(--surface-2); color:var(--text-2); font-size:11.5px; font-weight:700; line-height:1.5; white-space:nowrap}
+.mine-tag{padding:2px 8px; border-radius:999px; background:var(--accent-soft); color:var(--accent-strong); font-size:11.5px; font-weight:800; line-height:1.5; white-space:nowrap}
+.work-title{font-size:16.5px; font-weight:800; line-height:1.35; letter-spacing:-.01em; margin-top:3px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; word-break:keep-all}
+.work-title a:hover{color:var(--accent-strong)}
+.work-author{font-size:12.5px; color:var(--muted); font-weight:600}
+.work-summary{font-size:13.5px; color:var(--text-2); line-height:1.55; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; word-break:keep-all; margin-top:2px}
+.work-tags{display:flex; flex-wrap:wrap; gap:6px; font-size:12px; color:var(--muted); margin-top:2px; overflow:hidden; max-height:19px}
+.work-tags span{white-space:nowrap}
+.work-meta{display:flex; align-items:center; gap:12px; margin-top:auto; padding-top:8px; font-size:12.5px; color:var(--muted); font-weight:600}
+.meta-item{display:inline-flex; align-items:center; gap:4px; white-space:nowrap}
+.mini-btn{margin-left:auto; display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:9px; border:1px solid var(--border); background:var(--surface); color:var(--muted); transition:all .14s; flex:0 0 auto}
+.mini-btn:hover{border-color:var(--accent); color:var(--accent-strong); background:var(--accent-soft)}
+.mini-btn.is-active{color:var(--accent-strong); border-color:var(--accent); background:var(--accent-soft)}
+.mini-btn.is-active .ico-bookmark{fill:currentColor}
+.manage-row{display:flex; gap:6px; margin-top:8px; padding-top:8px; border-top:1px dashed var(--border)}
+.empty{display:flex; flex-direction:column; align-items:center; text-align:center; padding:44px 20px; gap:8px; background:var(--surface); border:1px dashed var(--border-strong); border-radius:var(--radius); color:var(--text-2)}
+.empty .empty-emoji{font-size:30px; line-height:1}
+.empty h3{font-size:16.5px; font-weight:800; color:var(--text)}
+.empty p{font-size:13.5px; color:var(--muted); max-width:420px; word-break:keep-all}
+.empty .btn{margin-top:8px}
+.empty-actions{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:8px}
+
+/* ---------- Covers ---------- */
+.cover{
+  position:relative; flex:0 0 112px; width:112px; aspect-ratio:3 / 4.15; overflow:hidden;
+  border-radius:4px 10px 10px 4px; color:#fff; isolation:isolate;
+  background:
+    radial-gradient(130% 90% at 95% -5%, var(--g3) -30%, transparent 48%),
+    linear-gradient(160deg, var(--g1) 0%, var(--g2) 100%);
+  box-shadow:inset 7px 0 10px -6px rgba(0,0,0,.55), 0 8px 18px -8px rgba(15,20,30,.4);
+}
+.cover::after{content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(180deg, rgba(10,12,20,0) 32%, rgba(10,12,20,.76) 100%)}
+.cover-decor{position:absolute; top:0; right:0; width:100%; height:72%; color:var(--ink); z-index:0; opacity:.92}
+.cover-genre{position:absolute; top:8px; left:10px; z-index:2; font-size:10.5px; font-weight:700; letter-spacing:.02em; padding:2px 7px; border-radius:999px; background:rgba(0,0,0,.3); color:rgba(255,255,255,.94); line-height:1.4}
+.cover-title{position:absolute; left:10px; right:8px; bottom:9px; z-index:2; font-family:var(--font-serif); font-weight:700; font-size:15px; line-height:1.32; color:#fff; text-shadow:0 1px 6px rgba(0,0,0,.45); display:-webkit-box; -webkit-line-clamp:5; -webkit-box-orient:vertical; overflow:hidden; word-break:keep-all}
+.cover-title.long-title{font-size:13.5px; letter-spacing:-.02em}
+.cover-sm{flex:0 0 96px; width:96px}
+.cover-sm .cover-title{font-size:13px; left:9px; right:7px; bottom:8px}
+.cover-sm .cover-title.long-title{font-size:11.5px}
+.cover-sm .cover-genre{font-size:9.5px; top:7px; left:8px; padding:1px 6px}
+@keyframes justCreated{0%{box-shadow:0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent)} 100%{box-shadow:0 0 0 14px transparent}}
+.work-card.just-created{animation:justCreated 1.3s ease-out 2}
+
+/* ---------- Library ---------- */
+.lib-body{padding:0 0 56px}
+.page-head{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; padding:28px 0 8px}
+.page-head .kicker{font-size:12.5px; font-weight:800; color:var(--accent-strong); letter-spacing:.04em}
+.page-head h1{font-size:clamp(22px, 3vw, 28px); font-weight:800; letter-spacing:-.02em; margin-top:4px}
+.lib-section{margin-top:24px}
+.lib-section h2{display:flex; align-items:center; gap:8px; font-size:16px; font-weight:800; margin-bottom:12px}
+.count-tag{font-size:12px; color:var(--accent-strong); background:var(--accent-soft); border-radius:999px; padding:1px 8px; font-weight:800}
+
+/* ---------- Reader ---------- */
+.reader-topbar{position:sticky; top:0; z-index:40; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--border)}
+.reader-topbar-inner{width:min(100% - 24px, var(--maxw)); margin-inline:auto; height:56px; display:flex; align-items:center; gap:8px}
+.reader-topbar-title{flex:1; min-width:0; font-size:14.5px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.reader-topbar-actions{display:flex; align-items:center; gap:5px; flex:0 0 auto}
+.reader-icon-btn{display:inline-flex; align-items:center; gap:5px; height:38px; padding:0 10px; border-radius:11px; border:1px solid var(--border); background:var(--surface); color:var(--text-2); font-size:13px; font-weight:700; white-space:nowrap; transition:all .14s}
+.reader-icon-btn:hover{border-color:var(--accent); color:var(--accent-strong)}
+.reader-icon-btn.is-active{color:var(--heart); border-color:color-mix(in srgb, var(--heart) 45%, transparent); background:color-mix(in srgb, var(--heart) 10%, var(--surface))}
+.reader-icon-btn.is-active .ico-heart{fill:currentColor}
+.reader-icon-btn.bm.is-active{color:var(--accent-strong); border-color:var(--accent); background:var(--accent-soft)}
+.reader-icon-btn.bm.is-active .ico-bookmark{fill:currentColor}
+.reader-container{width:min(100% - 32px, 792px); margin-inline:auto; padding:18px 0 20px}
+.reader-workhead{display:flex; gap:18px; align-items:flex-start; padding:6px 2px 16px}
+.reader-workinfo{flex:1; min-width:0}
+.reader-workinfo h1{font-size:clamp(20px, 3vw, 26px); font-weight:800; letter-spacing:-.02em; line-height:1.3; margin-top:6px; word-break:keep-all}
+.rw-author{margin-top:5px; font-size:13.5px; color:var(--muted); font-weight:600; display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px}
+.rw-summary{margin-top:8px; font-size:14px; color:var(--text-2); line-height:1.6; word-break:keep-all}
+.rw-meta{margin-top:10px; display:flex; flex-wrap:wrap; gap:6px 12px; font-size:13px; color:var(--muted); font-weight:600}
+.rw-tags{margin-top:8px}
+.rw-actions{margin-top:12px; display:flex; flex-wrap:wrap; gap:8px}
+.act-btn{display:inline-flex; align-items:center; gap:6px; height:38px; padding:0 13px; border-radius:11px; border:1px solid var(--border-strong); background:var(--surface); font-size:13px; font-weight:700; color:var(--text-2); transition:all .14s; white-space:nowrap}
+.act-btn:hover{border-color:var(--accent); color:var(--accent-strong)}
+.act-btn.like.is-active{color:var(--heart); border-color:color-mix(in srgb, var(--heart) 45%, transparent); background:color-mix(in srgb, var(--heart) 10%, var(--surface))}
+.act-btn.like.is-active .ico-heart{fill:currentColor}
+.act-btn.bm.is-active{color:var(--accent-strong); border-color:var(--accent); background:var(--accent-soft)}
+.act-btn.bm.is-active .ico-bookmark{fill:currentColor}
+.act-btn.report:hover{color:var(--danger); border-color:color-mix(in srgb, var(--danger) 45%, transparent); background:var(--danger-soft)}
+.ep-panel{margin-bottom:12px; overflow:hidden}
+.ep-panel summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:10px; padding:12px 16px; font-size:14px; font-weight:700; user-select:none}
+.ep-panel summary::-webkit-details-marker{display:none}
+.ep-sum-left{display:inline-flex; align-items:center; gap:7px; flex:0 0 auto; color:var(--text)}
+.ep-count{font-size:12px; color:var(--accent-strong); background:var(--accent-soft); padding:1px 8px; border-radius:999px; font-weight:800}
+.ep-current{flex:1; min-width:0; text-align:right; font-size:12.5px; color:var(--muted); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ep-chev{transition:transform .18s; color:var(--muted); display:inline-flex}
+.ep-panel[open] .ep-chev{transform:rotate(180deg)}
+.ep-list{padding:4px 8px 10px; border-top:1px solid var(--border); display:flex; flex-direction:column; gap:2px}
+.ep-item{display:flex; align-items:center; gap:10px; padding:10px; border-radius:9px; font-size:14px}
+.ep-item:hover{background:var(--surface-2)}
+.ep-item.is-current{background:var(--accent-soft); color:var(--accent-strong); font-weight:800}
+.ep-item .ep-num{flex:0 0 auto; font-size:12px; font-weight:800; color:var(--muted); min-width:28px}
+.ep-item.is-current .ep-num{color:var(--accent-strong)}
+.ep-item .ep-t{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.ep-item .ep-now{font-size:11.5px; font-weight:800; flex:0 0 auto}
+.reader-toolbar{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 18px; padding:12px 14px; margin-bottom:12px}
+.tb-group{display:flex; align-items:center; gap:8px; flex-wrap:wrap; min-width:0}
+.tb-label{font-size:12px; font-weight:800; color:var(--muted); letter-spacing:.02em; margin-right:2px; white-space:nowrap}
+.seg{display:inline-flex; background:var(--bg); border:1px solid var(--border); border-radius:11px; padding:3px; gap:2px}
+.seg-btn{display:inline-flex; align-items:center; justify-content:center; gap:4px; height:32px; padding:0 10px; border-radius:8px; font-size:12.5px; font-weight:700; color:var(--text-2); white-space:nowrap; transition:background-color .14s, color .14s, box-shadow .14s}
+.seg-btn:hover{color:var(--text)}
+.seg-btn .aa{display:inline-block; line-height:1; font-weight:800}
+.seg-btn.is-active{background:var(--accent-soft); color:var(--accent-strong); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent)}
+.swatch{display:inline-block; width:12px; height:12px; border-radius:50%; border:1px solid rgba(120,120,120,.45); flex:0 0 auto}
+.sw-white{background:#ffffff}
+.sw-sepia{background:#f1e2c2}
+.sw-dark{background:#23272f}
+.reader-paper{
+  --pb:#ffffff; --pt:#232833; --pm:#7b8494; --pbd:#e6e1d8; --plb:rgba(35,40,51,.28);
+  background:var(--pb); color:var(--pt); border:1px solid var(--pbd); border-radius:18px;
+  box-shadow:var(--shadow-md); padding:38px 44px 30px; max-width:760px; margin:0 auto;
+  transition:background-color .2s, color .2s, border-color .2s;
+}
+.reader-paper.theme-white{--pb:#ffffff; --pt:#232833; --pm:#7b8494; --pbd:#e6e1d8; --plb:rgba(35,40,51,.28)}
+.reader-paper.theme-sepia{--pb:#f6ecd7; --pt:#3c3122; --pm:#8b7659; --pbd:#e3d2b2; --plb:rgba(60,49,34,.32)}
+.reader-paper.theme-dark{--pb:#1a1e25; --pt:#e5e9f0; --pm:#98a2b3; --pbd:#2c333e; --plb:rgba(229,233,240,.32); box-shadow:none}
+.reader-paper[data-fs="0"]{--reader-size:17px}
+.reader-paper[data-fs="1"]{--reader-size:19px}
+.reader-paper[data-fs="2"]{--reader-size:22px}
+.reader-paper[data-fs="3"]{--reader-size:26px}
+.paper-head{text-align:center; padding-bottom:22px; margin-bottom:26px; border-bottom:1px solid var(--pbd)}
+.paper-epnum{font-family:var(--font-sans); font-size:13px; font-weight:800; letter-spacing:.08em; color:var(--pm)}
+.paper-title{font-family:var(--font-serif); font-size:clamp(21px, 2.6vw, 26px); font-weight:700; letter-spacing:-.01em; margin-top:6px; line-height:1.4; word-break:keep-all}
+.paper-meta{font-family:var(--font-sans); font-size:12.5px; color:var(--pm); margin-top:10px}
+.paper-body{font-family:var(--font-serif); font-size:var(--reader-size, 19px); line-height:2; letter-spacing:-.002em; word-break:keep-all; overflow-wrap:anywhere}
+.paper-body p{margin:0 0 1.15em}
+.paper-body p:last-child{margin-bottom:0}
+.paper-foot{margin-top:34px}
+.end-mark{text-align:center; color:var(--pm); font-family:var(--font-serif); font-size:13px; letter-spacing:.3em; margin-bottom:24px}
+.ep-nav{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.paper-nav-btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; min-width:0; height:46px; padding:0 14px; border-radius:12px; border:1px solid var(--plb); background:transparent; color:var(--pt); font-size:14px; font-weight:700; font-family:var(--font-sans); transition:background-color .14s}
+.paper-nav-btn:hover:not(:disabled){background:color-mix(in srgb, var(--pt) 7%, transparent)}
+.paper-nav-btn:disabled{opacity:.35; cursor:not-allowed}
+.paper-nav-btn .nav-t{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0}
+.paper-actions{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:20px}
+.paper-act{display:inline-flex; align-items:center; gap:6px; height:40px; padding:0 15px; border-radius:12px; border:1px solid var(--plb); background:transparent; color:var(--pt); font-size:13.5px; font-weight:700; font-family:var(--font-sans); transition:background-color .14s, color .14s, border-color .14s}
+.paper-act:hover{background:color-mix(in srgb, var(--pt) 7%, transparent)}
+.paper-act.like.is-active{color:var(--heart); border-color:color-mix(in srgb, var(--heart) 50%, transparent); background:color-mix(in srgb, var(--heart) 10%, transparent)}
+.paper-act.like.is-active .ico-heart{fill:currentColor}
+.paper-act.bm.is-active{color:var(--accent-strong); border-color:var(--accent); background:var(--accent-soft)}
+.paper-act.bm.is-active .ico-bookmark{fill:currentColor}
+.comments{max-width:760px; margin:22px auto 0; padding:18px 20px 20px}
+.comments-head{display:flex; align-items:center; gap:8px; font-size:16px; font-weight:800; margin-bottom:12px}
+.comment-form{display:flex; flex-direction:column; gap:8px}
+.comment-name{height:38px; width:180px; max-width:100%; border-radius:10px; border:1.5px solid var(--border); background:var(--bg); padding:0 12px; font-size:13.5px; color:var(--text)}
+.comment-name:focus, .comment-text:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); background:var(--surface)}
+.comment-text{width:100%; border-radius:12px; border:1.5px solid var(--border); background:var(--bg); padding:11px 13px; font-size:14.5px; line-height:1.6; resize:vertical; min-height:74px; color:var(--text)}
+.comment-text::placeholder, .comment-name::placeholder{color:var(--muted)}
+.cf-foot{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.cf-count{font-size:12px; color:var(--muted)}
+.comment-list{margin-top:14px; display:flex; flex-direction:column}
+.comment-item{display:flex; gap:10px; padding:12px 0; border-top:1px solid var(--border)}
+.comment-avatar{flex:0 0 34px; width:34px; height:34px; border-radius:50%; background:var(--accent-soft); color:var(--accent-strong); display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:14px}
+.comment-main{flex:1; min-width:0}
+.comment-head{display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:13px}
+.comment-name-txt{font-weight:800}
+.comment-time{color:var(--muted); font-size:12px}
+.comment-del{margin-left:auto; font-size:12px; color:var(--muted); text-decoration:underline; text-underline-offset:2px}
+.comment-del:hover{color:var(--danger)}
+.comment-text-p{font-size:14px; color:var(--text-2); line-height:1.65; margin-top:4px; white-space:pre-wrap; overflow-wrap:anywhere}
+
+/* ---------- Footer ---------- */
+.site-footer{margin-top:auto; border-top:1px solid var(--border); background:var(--surface)}
+.footer-inner{width:min(100% - 32px, var(--maxw)); margin-inline:auto; padding:26px 0 30px; display:flex; flex-direction:column; gap:10px}
+.footer-top{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px}
+.footer-brand{display:flex; align-items:center; gap:8px; font-weight:800; font-size:15px}
+.footer-brand .brand-mark{width:26px; height:26px; border-radius:8px}
+.footer-links{display:flex; flex-wrap:wrap; gap:6px 16px}
+.footer-links .link-btn{color:var(--text-2); text-decoration:none; font-weight:700; font-size:13px}
+.footer-links .link-btn:hover{color:var(--accent-strong); text-decoration:underline}
+.footer-slogan{font-size:13px; color:var(--text-2)}
+.footer-copy{font-size:12px; color:var(--muted)}
+
+/* ---------- Modals ---------- */
+dialog.modal{border:0; padding:0; margin:auto; background:transparent; color:var(--text); width:min(560px, calc(100vw - 24px)); max-width:none; max-height:none; overflow:visible}
+dialog.modal.modal-lg{width:min(720px, calc(100vw - 24px))}
+dialog.modal.modal-sm{width:min(420px, calc(100vw - 24px))}
+dialog.modal::backdrop{background:rgba(10,14,22,.55); backdrop-filter:blur(3px)}
+body:has(dialog[open]){overflow:hidden}
+.modal-card{display:flex; flex-direction:column; width:100%; max-height:calc(100dvh - 24px); background:var(--surface); border:1px solid var(--border); border-radius:20px; box-shadow:var(--shadow-lg); overflow:hidden}
+dialog[open] .modal-card{animation:modalPop .18s ease-out}
+@keyframes modalPop{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:translateY(0)}}
+.modal-head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:18px 16px 12px 22px; border-bottom:1px solid var(--border)}
+.modal-kicker{font-size:12px; font-weight:800; color:var(--accent-strong); letter-spacing:.04em; margin-bottom:2px}
+.modal-head h2{font-size:19px; font-weight:800; letter-spacing:-.01em}
+.modal-body{padding:18px 22px 22px; overflow-y:auto; -webkit-overflow-scrolling:touch}
+.modal-foot{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 20px; border-top:1px solid var(--border); background:var(--surface)}
+.modal-foot .foot-actions{display:flex; gap:8px; margin-left:auto}
+.form-required-note{font-size:12px; color:var(--muted)}
+.form-grid{display:flex; flex-direction:column; gap:15px}
+.form-row{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.field{display:flex; flex-direction:column; gap:6px; min-width:0}
+.field-label, .field > label, .field > legend{font-size:13px; font-weight:800; color:var(--text); display:block; padding:0}
+.field .hint{font-weight:600; color:var(--muted); font-size:12px}
+.req{color:var(--danger)}
+.opt{color:var(--muted); font-weight:600; font-size:12px}
+.input, .select, .textarea{width:100%; border-radius:11px; border:1.5px solid var(--border); background:var(--bg); padding:0 12px; font-size:14.5px; color:var(--text); transition:border-color .14s, box-shadow .14s, background-color .14s}
+.input, .select{height:44px}
+.select{
+  appearance:none; -webkit-appearance:none; padding-right:36px; cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a93a3' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 12px center; background-size:16px;
+}
+.textarea{padding:10px 12px; line-height:1.65; resize:vertical; min-height:120px}
+.input::placeholder, .textarea::placeholder{color:var(--muted)}
+.input:focus, .select:focus, .textarea:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); background:var(--surface)}
+.input.invalid, .textarea.invalid, .select.invalid{border-color:var(--danger)}
+.field-error{font-size:12.5px; font-weight:700; color:var(--danger)}
+.radio-cards{display:grid; grid-template-columns:repeat(3, 1fr); gap:8px}
+.radio-card{position:relative; display:flex; flex-direction:column; gap:3px; padding:10px 11px; border-radius:12px; border:1.5px solid var(--border); background:var(--bg); cursor:pointer; transition:border-color .14s, background-color .14s, box-shadow .14s}
+.radio-card input{position:absolute; opacity:0; pointer-events:none}
+.radio-card .rc-title{font-size:13px; font-weight:800}
+.radio-card .rc-desc{font-size:11.5px; color:var(--muted); line-height:1.4; word-break:keep-all}
+.radio-card:hover{border-color:var(--accent)}
+.radio-card:has(input:checked){border-color:var(--accent); background:var(--accent-soft); box-shadow:inset 0 0 0 1px var(--accent)}
+.radio-card:has(input:focus-visible){outline:2.5px solid var(--accent); outline-offset:2px}
+.radio-cards.invalid .radio-card{border-color:var(--danger)}
+.radio-list{display:flex; flex-direction:column; gap:8px}
+.radio-list .radio-card{flex-direction:row; align-items:center; gap:10px; padding:12px 13px}
+.rc-body{display:flex; flex-direction:column; gap:1px; min-width:0}
+.radio-dot{flex:0 0 18px; width:18px; height:18px; border-radius:50%; border:2px solid var(--border-strong); display:inline-flex; align-items:center; justify-content:center; transition:border-color .14s, background-color .14s}
+.radio-dot::after{content:""; width:8px; height:8px; border-radius:50%; background:var(--accent-contrast); transform:scale(0); transition:transform .12s}
+.radio-card:has(input:checked) .radio-dot{border-color:var(--accent); background:var(--accent)}
+.radio-card:has(input:checked) .radio-dot::after{transform:scale(1)}
+.ep-block{border:1px solid var(--border); border-radius:14px; padding:12px 12px 14px; background:var(--bg); display:flex; flex-direction:column; gap:10px}
+.ep-block-head{display:flex; align-items:center; justify-content:space-between}
+.ep-badge{font-size:12px; font-weight:800; color:var(--accent-strong); background:var(--accent-soft); border-radius:999px; padding:2px 9px}
+.ep-remove{color:var(--danger); font-size:12.5px; text-decoration:underline; text-underline-offset:2px}
+.input-foot{display:flex; justify-content:flex-end; font-size:12px; color:var(--muted)}
+.add-ep{width:100%; height:44px; border-radius:12px; border:1.5px dashed var(--border-strong); color:var(--accent-strong); font-weight:800; font-size:13.5px; display:inline-flex; align-items:center; justify-content:center; gap:6px; background:transparent; transition:all .14s}
+.add-ep:hover{border-color:var(--accent); background:var(--accent-soft)}
+.agree-field{display:flex; flex-direction:column; gap:6px}
+.agree-row{display:flex; align-items:flex-start; gap:9px; font-size:13.5px; line-height:1.55; color:var(--text-2); cursor:pointer}
+.agree-row input{width:18px; height:18px; margin-top:2px; accent-color:var(--accent); flex:0 0 auto}
+.tag-preview{display:flex; flex-wrap:wrap; gap:5px; margin-top:2px}
+.tag-preview span{font-size:12px; font-weight:700; color:var(--accent-strong); background:var(--accent-soft); border-radius:999px; padding:2px 9px}
+.report-target{display:flex; flex-direction:column; gap:2px; padding:11px 13px; border-radius:12px; background:var(--surface-2); margin-bottom:14px}
+.report-target span{font-size:11.5px; font-weight:700; color:var(--muted)}
+.report-target strong{font-size:14px; font-weight:800}
+.report-target small{font-size:12px; color:var(--text-2)}
+.report-note{font-size:12px; color:var(--muted); line-height:1.55; margin-top:12px}
+.policy-tabs{display:flex; gap:4px; padding:10px 16px 0; border-bottom:1px solid var(--border)}
+.policy-tab{height:38px; padding:0 13px; border-radius:10px 10px 0 0; font-size:13.5px; font-weight:800; color:var(--muted); position:relative; white-space:nowrap}
+.policy-tab.is-active{color:var(--accent-strong)}
+.policy-tab.is-active::after{content:""; position:absolute; left:10px; right:10px; bottom:-1px; height:3px; border-radius:3px 3px 0 0; background:var(--accent)}
+.policy-list{display:flex; flex-direction:column; gap:14px}
+.pol-item{display:flex; gap:10px}
+.pol-num{flex:0 0 24px; width:24px; height:24px; border-radius:8px; background:var(--accent-soft); color:var(--accent-strong); display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-weight:800}
+.pol-item strong{display:block; font-size:14px; margin-bottom:2px}
+.pol-item p{font-size:13.5px; color:var(--text-2); line-height:1.65; word-break:keep-all}
+.policy-note{margin-top:16px; padding:12px 14px; border-radius:12px; background:var(--surface-2); font-size:12.5px; color:var(--muted); line-height:1.6; word-break:keep-all}
+.report-list{display:flex; flex-direction:column; gap:8px}
+.report-item{padding:11px 12px; border:1px solid var(--border); border-radius:11px; background:var(--bg)}
+.report-item .ri-top{display:flex; justify-content:space-between; gap:8px; font-size:12px; color:var(--muted); font-weight:700}
+.report-item strong{display:block; font-size:13.5px; margin-top:2px}
+.report-item p{font-size:12.5px; color:var(--text-2); margin-top:2px; word-break:keep-all}
+.confirm-body{padding:22px 22px 18px; display:flex; flex-direction:column; gap:8px}
+.confirm-body h2{font-size:17px; font-weight:800}
+.confirm-body p{font-size:13.5px; color:var(--text-2); line-height:1.6; word-break:keep-all}
+.confirm-actions{display:flex; justify-content:flex-end; gap:8px; margin-top:12px}
+
+/* ---------- Toast ---------- */
+.toast-wrap{position:fixed; left:0; right:0; bottom:22px; display:flex; flex-direction:column; align-items:center; gap:8px; z-index:200; pointer-events:none; padding:0 16px}
+.toast{max-width:min(540px, 100%); background:#1f2430; color:#fff; border-radius:12px; padding:11px 16px; font-size:13.5px; font-weight:700; box-shadow:0 12px 30px rgba(0,0,0,.28); animation:toastIn .22s ease-out; line-height:1.45; text-align:center; word-break:keep-all}
+.toast.ok{background:#1d6b52; color:#fff}
+.toast.danger{background:#a3332a; color:#fff}
+html[data-theme="dark"] .toast{background:#e9edf4; color:#14181f}
+html[data-theme="dark"] .toast.ok{background:#2b8f71; color:#04160f}
+html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
+@keyframes toastIn{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:translateY(0)}}
+.toast.out{opacity:0; transform:translateY(6px); transition:all .22s}
+
+@media (max-width: 720px){
+  :root{--header-h:56px}
+  .brand-tag{display:none}
+  .hero-inner{padding:26px 0 22px}
+  .hero h1{margin-top:12px}
+  .hero-sub{font-size:14px; margin-top:10px}
+  .hero-stats{margin-top:14px; gap:6px; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr))}
+  .hero-stats .stat-pill{justify-content:center}
+  .stat-pill{padding:4px 10px; font-size:11.5px}
+  .stat-pill strong{font-size:12.5px}
+  .home-body{padding:14px 0 44px}
+  .controls{padding:13px; gap:11px}
+  .controls-top{gap:8px}
+  .search-input{height:44px; font-size:14px; padding-left:38px; padding-right:38px}
+  .search-box .search-ico{left:12px}
+  .sort-select{height:44px; padding:0 32px 0 11px; font-size:13px}
+  .filter-label{flex-basis:46px; font-size:11.5px; padding-top:6px}
+  .chip{height:32px; padding:0 11px; font-size:12.5px}
+  .chips{gap:6px}
+  .results-bar{margin:14px 2px 10px}
+  .result-count{font-size:13px}
+  .work-grid{gap:10px}
+  .work-card{padding:11px; gap:11px}
+  .work-card .cover{flex-basis:92px; width:92px}
+  .work-card .cover-title{font-size:13px; left:8px; right:6px; bottom:7px}
+  .work-card .cover-title.long-title{font-size:11.5px}
+  .work-card .cover-genre{font-size:9.5px; top:6px; left:7px; padding:1px 6px}
+  .work-title{font-size:15.5px}
+  .work-summary{font-size:13px}
+  .work-tags{font-size:11.5px}
+  .work-meta{font-size:12px; gap:10px; padding-top:6px}
+  .page-head{padding:18px 0 4px}
+  .reader-container{width:min(100% - 24px, 792px); padding:12px 0 16px}
+  .reader-topbar-inner{width:min(100% - 16px, var(--maxw)); gap:4px}
+  .reader-icon-btn{height:36px; padding:0 8px; font-size:12.5px}
+  .reader-workhead{gap:12px; padding:4px 2px 12px}
+  .cover-sm{flex-basis:76px; width:76px}
+  .cover-sm .cover-title{font-size:11px; left:7px; right:5px; bottom:6px}
+  .cover-sm .cover-title.long-title{font-size:10px}
+  .cover-sm .cover-genre{font-size:8.5px; top:5px; left:6px; padding:1px 5px}
+  .rw-summary{font-size:13px}
+  .rw-actions{gap:6px}
+  .act-btn{height:36px; padding:0 10px; font-size:12.5px}
+  .reader-toolbar{padding:10px; gap:8px; flex-direction:column; align-items:stretch}
+  .tb-group{flex-direction:column; align-items:stretch; gap:5px}
+  .tb-label{margin:0}
+  .seg{width:100%; justify-content:space-between; min-width:0}
+  .seg-btn{flex:1; padding:0 5px; font-size:12px; height:34px; min-width:0}
+  .reader-paper{padding:24px 18px 22px; border-radius:16px}
+  .paper-head{padding-bottom:16px; margin-bottom:20px}
+  .paper-foot{margin-top:26px}
+  .paper-nav-btn{height:44px; font-size:13px; padding:0 10px}
+  .paper-act{height:38px; padding:0 11px; font-size:12.5px}
+  .comments{padding:15px 14px 16px}
+  .form-row{grid-template-columns:1fr}
+  .radio-cards{grid-template-columns:1fr}
+  .radio-cards .radio-card{flex-direction:row; align-items:center; gap:9px}
+  .modal-head{padding:15px 12px 10px 16px}
+  .modal-body{padding:14px 16px 18px}
+  .modal-foot{padding:10px 14px; flex-wrap:wrap}
+  .form-required-note{display:none}
+  .footer-inner{padding:20px 0 24px}
+  .policy-tabs{padding:8px 8px 0; gap:0}
+  .policy-tab{padding:0 10px; font-size:12.5px}
+}
+@media (max-width: 520px){
+  .header-inner{gap:6px}
+  .brand-name{font-size:16px}
+  .brand-mark{width:30px; height:30px}
+  .header-actions{gap:2px}
+  .lib-link{width:38px; height:38px; padding:0; justify-content:center}
+  .lib-link .lib-label{display:none}
+  .lib-link .lib-count{position:absolute; top:0; right:-1px; min-width:16px; height:16px; font-size:10px; padding:0 3px}
+  .icon-btn{width:38px; height:38px}
+  .header-write{height:38px; padding:0 11px; font-size:13px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms !important; transition-duration:.001ms !important}
+}
+</style>
+</head>
+<body data-view="home">
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#/" aria-label="AI 소설가든 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="34" height="34">
+          <defs><linearGradient id="bmGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2ea37c"/><stop offset="1" stop-color="#145c45"/></linearGradient></defs>
+          <rect width="32" height="32" rx="10" fill="url(#bmGrad)"/>
+          <path d="M16 10.5c-2.2-1.4-4.9-1.8-7.5-1.5v12.2c2.6-.3 5.3.1 7.5 1.5 2.2-1.4 4.9-1.8 7.5-1.5V9c-2.6-.3-5.3.1-7.5 1.5z" fill="#fff" opacity=".96"/>
+          <path d="M16 10.5v12.2" stroke="#145c45" stroke-width="1.3"/>
+          <path d="M23.5 5.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="#ffe08a"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">AI 소설가든</span>
+        <span class="brand-tag">AI 웹소설 놀이터</span>
+      </span>
+    </a>
+    <div class="header-actions">
+      <a class="btn btn-ghost lib-link" id="libraryLink" href="#/library" aria-label="내 서재">
+        <span class="ico-slot" id="libLinkIcon"></span>
+        <span class="lib-label">내 서재</span>
+        <span class="lib-count" id="libCount" hidden>0</span>
+      </a>
+      <button type="button" class="icon-btn" id="themeToggle" aria-label="다크 모드로 전환"></button>
+      <button type="button" class="btn btn-primary header-write" id="writeBtn"><span id="writeBtnIcon"></span><span>글 올리기</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HOME ============ -->
+  <section id="viewHome" class="view">
+    <div class="hero">
+      <div class="hero-inner">
+        <p class="hero-kicker">✨ AI 웹소설 공유 · 열람 플랫폼</p>
+        <h1>AI와 함께 쓴 이야기,<br>숨기지 않고 나누는 곳</h1>
+        <p class="hero-sub">판타지부터 미스터리까지. AI로 쓰든, AI와 함께 쓰든, 당당하게 올리고 편안하게 읽으세요. 모든 작품에 AI 활용 방식을 투명하게 표기합니다.</p>
+        <div class="hero-stats" id="heroStats"></div>
+      </div>
+    </div>
+    <div class="container home-body">
+      <div class="controls card">
+        <div class="controls-top">
+          <div class="search-box">
+            <span class="search-ico" id="searchIco"></span>
+            <input type="search" id="searchInput" class="search-input" placeholder="제목·작가·태그 검색" aria-label="작품 검색 (제목·작가·태그)" autocomplete="off">
+            <button type="button" class="search-clear" id="searchClear" aria-label="검색어 지우기" hidden></button>
+          </div>
+          <div class="sort-wrap">
+            <select id="sortSelect" class="sort-select" aria-label="정렬 방식">
+              <option value="latest">최신순</option>
+              <option value="popular">인기순 (좋아요)</option>
+              <option value="views">조회수순</option>
+            </select>
+          </div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">장르</span>
+          <div class="chips" id="genreChips" role="group" aria-label="장르 필터"></div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">AI 활용</span>
+          <div class="chips" id="aiChips" role="group" aria-label="AI 구분 필터"></div>
+        </div>
+      </div>
+      <div class="results-bar">
+        <p class="result-count" id="resultCount"></p>
+        <button type="button" class="link-btn" id="resetFilters" data-reset hidden>필터 초기화</button>
+      </div>
+      <div id="workGrid" class="work-grid"></div>
+      <div id="emptyState" class="empty" hidden>
+        <span class="empty-emoji" aria-hidden="true">🔍</span>
+        <h3>조건에 맞는 작품이 없어요</h3>
+        <p>검색어나 필터를 바꿔 보세요. AI와 함께 쓴 첫 이야기를 직접 올려도 좋아요.</p>
+        <div class="empty-actions">
+          <button type="button" class="btn btn-outline" data-reset>필터 초기화</button>
+          <button type="button" class="btn btn-primary" data-write-open>✍️ 글 올리기</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LIBRARY ============ -->
+  <section id="viewLibrary" class="view" hidden>
+    <div class="container lib-body">
+      <div class="page-head">
+        <div>
+          <p class="kicker">내 서재</p>
+          <h1>북마크와 내가 올린 글</h1>
+        </div>
+        <button type="button" class="btn btn-primary" id="writeBtn2">✍️ 글 올리기</button>
+      </div>
+      <section class="lib-section">
+        <h2>🔖 북마크한 작품 <span class="count-tag" id="bmCount">0</span></h2>
+        <div id="bmGrid" class="work-grid"></div>
+        <div id="bmEmpty" class="empty">
+          <span class="empty-emoji" aria-hidden="true">🔖</span>
+          <h3>아직 북마크한 작품이 없어요</h3>
+          <p>마음에 드는 작품 카드나 리더 화면의 북마크 버튼을 누르면 여기에 모아 볼 수 있어요.</p>
+          <a class="btn btn-outline" href="#/">작품 둘러보기</a>
+        </div>
+      </section>
+      <section class="lib-section">
+        <h2>✍️ 내가 올린 작품 <span class="count-tag" id="myCount">0</span></h2>
+        <div id="myGrid" class="work-grid"></div>
+        <div id="myEmpty" class="empty">
+          <span class="empty-emoji" aria-hidden="true">✍️</span>
+          <h3>아직 올린 작품이 없어요</h3>
+          <p>AI와 함께 쓴 이야기를 첫 번째 작품으로 올려 보세요. 언제든 수정하고 삭제할 수 있어요.</p>
+          <button type="button" class="btn btn-primary" data-write-open>✍️ 글 올리기</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ============ READER ============ -->
+  <section id="viewReader" class="view" hidden>
+    <div class="reader-topbar">
+      <div class="reader-topbar-inner">
+        <button type="button" class="icon-btn" id="readerBack" aria-label="목록으로 돌아가기" title="목록으로"></button>
+        <span class="reader-topbar-title" id="readerBarTitle"></span>
+        <div class="reader-topbar-actions">
+          <button type="button" class="reader-icon-btn like" id="barLike" data-like-btn="" data-variant="bar"></button>
+          <button type="button" class="reader-icon-btn bm" id="barBookmark" data-bm-btn="" data-variant="icon"></button>
+          <button type="button" class="reader-icon-btn" id="barReport" data-report-open aria-label="작품 신고하기" title="신고하기"></button>
+        </div>
+      </div>
+    </div>
+    <div class="container reader-container">
+      <div class="reader-workhead" id="readerHead"></div>
+      <details class="ep-panel card" id="epPanel"></details>
+      <div class="reader-toolbar card" role="group" aria-label="읽기 설정">
+        <div class="tb-group">
+          <span class="tb-label" id="fsLabel">글자 크기</span>
+          <div class="seg" role="group" aria-labelledby="fsLabel">
+            <button type="button" class="seg-btn" data-fs-btn="0" aria-pressed="false"><span class="aa" style="font-size:11px">가</span> 작게</button>
+            <button type="button" class="seg-btn" data-fs-btn="1" aria-pressed="false"><span class="aa" style="font-size:13px">가</span> 보통</button>
+            <button type="button" class="seg-btn" data-fs-btn="2" aria-pressed="false"><span class="aa" style="font-size:15px">가</span> 크게</button>
+            <button type="button" class="seg-btn" data-fs-btn="3" aria-pressed="false"><span class="aa" style="font-size:17px">가</span> 아주 크게</button>
+          </div>
+        </div>
+        <div class="tb-group">
+          <span class="tb-label" id="rtLabel">배경 테마</span>
+          <div class="seg" role="group" aria-labelledby="rtLabel">
+            <button type="button" class="seg-btn" data-rt-btn="white" aria-pressed="false"><span class="swatch sw-white" aria-hidden="true"></span> 화이트</button>
+            <button type="button" class="seg-btn" data-rt-btn="sepia" aria-pressed="false"><span class="swatch sw-sepia" aria-hidden="true"></span> 세피아</button>
+            <button type="button" class="seg-btn" data-rt-btn="dark" aria-pressed="false"><span class="swatch sw-dark" aria-hidden="true"></span> 다크</button>
+          </div>
+        </div>
+      </div>
+      <article class="reader-paper theme-white" id="readerPaper" data-fs="1">
+        <header class="paper-head">
+          <p class="paper-epnum" id="paperEpnum"></p>
+          <h2 class="paper-title" id="paperTitle"></h2>
+          <p class="paper-meta" id="paperMeta"></p>
+        </header>
+        <div class="paper-body" id="paperBody"></div>
+        <footer class="paper-foot">
+          <div class="end-mark">— 끝 —</div>
+          <div class="ep-nav">
+            <button type="button" class="paper-nav-btn" id="prevEp"></button>
+            <button type="button" class="paper-nav-btn" id="nextEp"></button>
+          </div>
+          <div class="paper-actions">
+            <button type="button" class="paper-act like" id="footLike" data-like-btn="" data-variant="label"></button>
+            <button type="button" class="paper-act bm" id="footBookmark" data-bm-btn="" data-variant="label"></button>
+            <button type="button" class="paper-act" id="footReport" data-report-open></button>
+          </div>
+        </footer>
+      </article>
+      <section class="comments card" aria-labelledby="commentsHead">
+        <h2 class="comments-head" id="commentsHead">💬 댓글 <span class="count-tag" id="commentCount">0</span></h2>
+        <form id="commentForm" class="comment-form" novalidate>
+          <input type="text" id="commentName" class="comment-name" maxlength="16" placeholder="닉네임 (선택)" aria-label="댓글 닉네임 (선택)" autocomplete="off">
+          <textarea id="commentText" class="comment-text" maxlength="500" placeholder="따뜻한 댓글을 남겨 주세요. (최대 500자)" aria-label="댓글 내용"></textarea>
+          <div class="cf-foot">
+            <span class="cf-count" id="commentCounter">0/500</span>
+            <button type="submit" class="btn btn-primary btn-sm" id="commentSubmit">댓글 등록</button>
+          </div>
+        </form>
+        <ul class="comment-list" id="commentList"></ul>
+        <p class="muted" id="commentEmpty" style="font-size:13px; margin-top:12px;">아직 댓글이 없어요. 첫 댓글을 남겨 보세요.</p>
+      </section>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <span class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26">
+            <rect width="32" height="32" rx="10" fill="#1f7a5c"/>
+            <path d="M16 10.5c-2.2-1.4-4.9-1.8-7.5-1.5v12.2c2.6-.3 5.3.1 7.5 1.5 2.2-1.4 4.9-1.8 7.5-1.5V9c-2.6-.3-5.3.1-7.5 1.5z" fill="#fff" opacity=".96"/>
+            <path d="M16 10.5v12.2" stroke="#145c45" stroke-width="1.3"/>
+            <path d="M23.5 5.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="#ffe08a"/>
+          </svg>
+        </span>
+        AI 소설가든
+      </span>
+      <nav class="footer-links" aria-label="안내">
+        <button type="button" class="link-btn" data-open-policy="policy">AI 창작물 정책 안내</button>
+        <button type="button" class="link-btn" data-open-policy="mvp">MVP 안내</button>
+        <button type="button" class="link-btn" data-open-policy="reports">신고 접수 내역</button>
+      </nav>
+    </div>
+    <p class="footer-slogan">"AI와 함께 쓴 이야기, 숨기지 않고 나누는 곳"</p>
+    <p class="footer-copy">© 2026 AI 소설가든 MVP v0.1 · 모든 작품과 활동은 이 기기 브라우저(localStorage)에만 저장됩니다.</p>
+  </div>
+</footer>
+
+<!-- ============ WRITE / EDIT MODAL ============ -->
+<dialog class="modal modal-lg" id="writeModal" aria-labelledby="writeModalTitle">
+  <div class="modal-card">
+    <header class="modal-head">
+      <div>
+        <p class="modal-kicker">✨ AI와 함께 쓴 이야기</p>
+        <h2 id="writeModalTitle">새 작품 올리기</h2>
+      </div>
+      <button type="button" class="icon-btn" data-close-dialog aria-label="닫기"></button>
+    </header>
+    <form id="writeForm" novalidate>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field">
+            <label for="fTitle">작품 제목 <span class="req">*</span></label>
+            <input type="text" id="fTitle" class="input" maxlength="60" placeholder="예: 수유동 옥상에서 주운 시간표" autocomplete="off">
+            <p class="field-error" id="errTitle" hidden></p>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="fAuthor">필명 <span class="req">*</span></label>
+              <input type="text" id="fAuthor" class="input" maxlength="24" placeholder="예: 별꽃" autocomplete="off">
+              <p class="field-error" id="errAuthor" hidden></p>
+            </div>
+            <div class="field">
+              <label for="fGenre">장르 <span class="req">*</span></label>
+              <select id="fGenre" class="select">
+                <option value="">장르 선택</option>
+                <option value="판타지">판타지</option>
+                <option value="SF">SF</option>
+                <option value="로맨스">로맨스</option>
+                <option value="무협">무협</option>
+                <option value="미스터리">미스터리</option>
+                <option value="일상·힐링">일상·힐링</option>
+              </select>
+              <p class="field-error" id="errGenre" hidden></p>
+            </div>
+          </div>
+          <fieldset class="field">
+            <legend>AI 활용 구분 <span class="req">*</span> <span class="hint">— 숨기지 않고 당당하게 표기해요</span></legend>
+            <div class="radio-cards" id="aiTypeCards">
+              <label class="radio-card">
+                <input type="radio" name="aiType" id="aiTypeAi" value="ai">
+                <span class="rc-title">🤖 AI 생성</span>
+                <span class="rc-desc">AI가 초안과 본문 대부분을 작성</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="aiType" value="assist">
+                <span class="rc-title">🤝 AI 보조</span>
+                <span class="rc-desc">AI로 아이디어·퇴고를 도움받음</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="aiType" value="human">
+                <span class="rc-title">✍️ 직접 창작</span>
+                <span class="rc-desc">AI 없이 직접 씀</span>
+              </label>
+            </div>
+            <p class="field-error" id="errAiType" hidden></p>
+          </fieldset>
+          <div class="form-row">
+            <div class="field">
+              <label for="fAiTool">사용한 AI 도구 <span class="opt">(선택)</span></label>
+              <select id="fAiTool" class="select">
+                <option value="">선택 안 함</option>
+                <option value="ChatGPT">ChatGPT</option>
+                <option value="Claude">Claude</option>
+                <option value="Gemini">Gemini</option>
+                <option value="기타">기타</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fTags">태그 <span class="opt">(선택)</span></label>
+              <input type="text" id="fTags" class="input" maxlength="120" placeholder="쉼표로 구분 · 예: 환생, 경비원, 코믹" autocomplete="off">
+              <div class="tag-preview" id="tagPreview"></div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="fSummary">한 줄 소개 <span class="req">*</span></label>
+            <input type="text" id="fSummary" class="input" maxlength="100" placeholder="작품을 한 줄로 소개해 주세요" autocomplete="off">
+            <div class="input-foot"><span id="fSummaryCount">0 / 100</span></div>
+            <p class="field-error" id="errSummary" hidden></p>
+          </div>
+          <div class="field">
+            <label>회차 <span class="req">*</span> <span class="hint">— 첫 회차부터 차례대로 올려 주세요</span></label>
+            <div class="form-grid" id="episodesWrap" style="gap:10px"></div>
+            <button type="button" class="add-ep" id="addEpisodeBtn"><span id="addEpIcon"></span> 회차 추가</button>
+          </div>
+          <div class="field agree-field">
+            <label class="agree-row" for="fAgree">
+              <input type="checkbox" id="fAgree">
+              <span>이 작품은 <strong>표절·불법물이 아니며</strong>, AI 활용 방식을 사실대로 표기했습니다. <span class="req">*</span></span>
+            </label>
+            <p class="field-error" id="errAgree" hidden></p>
+          </div>
+        </div>
+      </div>
+      <footer class="modal-foot">
+        <span class="form-required-note">* 표시는 필수 항목입니다</span>
+        <div class="foot-actions">
+          <button type="button" class="btn btn-outline" data-close-dialog>취소</button>
+          <button type="submit" class="btn btn-primary" id="writeSubmitBtn">등록하기</button>
+        </div>
+      </footer>
+    </form>
+  </div>
+</dialog>
+
+<!-- ============ REPORT MODAL ============ -->
+<dialog class="modal" id="reportModal" aria-labelledby="reportTitle">
+  <div class="modal-card">
+    <header class="modal-head">
+      <div>
+        <p class="modal-kicker" style="color:var(--danger)">🚩 신고하기</p>
+        <h2 id="reportTitle">작품 신고</h2>
+      </div>
+      <button type="button" class="icon-btn" data-close-dialog aria-label="닫기"></button>
+    </header>
+    <form id="reportForm" novalidate>
+      <div class="modal-body">
+        <div class="report-target">
+          <span>신고 대상 작품</span>
+          <strong id="reportTargetTitle"></strong>
+          <small>작가 · <span id="reportTargetAuthor"></span></small>
+        </div>
+        <fieldset class="field">
+          <legend>신고 사유 <span class="req">*</span></legend>
+          <div class="radio-list" id="reportReasons">
+            <label class="radio-card">
+              <input type="radio" name="reportReason" value="plagiarism">
+              <span class="radio-dot" aria-hidden="true"></span>
+              <span class="rc-body"><span class="rc-title">표절 / 저작권 침해</span><span class="rc-desc">다른 작품·저작물을 무단으로 사용했어요</span></span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="reportReason" value="explicit">
+              <span class="radio-dot" aria-hidden="true"></span>
+              <span class="rc-body"><span class="rc-title">선정성 / 폭력성</span><span class="rc-desc">과도한 성적·폭력적 묘사가 있어요</span></span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="reportReason" value="spam">
+              <span class="radio-dot" aria-hidden="true"></span>
+              <span class="rc-body"><span class="rc-title">스팸 / 광고</span><span class="rc-desc">작품과 무관한 광고·도배가 있어요</span></span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="reportReason" value="other">
+              <span class="radio-dot" aria-hidden="true"></span>
+              <span class="rc-body"><span class="rc-title">기타</span><span class="rc-desc">그 밖의 운영 정책 위반 사유 (아래에 직접 작성)</span></span>
+            </label>
+          </div>
+          <p class="field-error" id="reportError" hidden></p>
+        </fieldset>
+        <div class="field" style="margin-top:14px">
+          <label for="reportDetail">상세 내용 <span class="opt">(선택 · ‘기타’ 선택 시 필수)</span></label>
+          <textarea id="reportDetail" class="textarea" rows="4" maxlength="400" placeholder="신고 사유를 구체적으로 적어 주시면 운영 검토에 도움이 됩니다."></textarea>
+        </div>
+        <p class="report-note">접수된 신고는 이 브라우저에 저장되며, 운영 정책에 따라 검토 후 필요 시 블라인드(비공개) 처리됩니다. 허위 신고는 제한될 수 있어요.</p>
+      </div>
+      <footer class="modal-foot">
+        <div class="foot-actions">
+          <button type="button" class="btn btn-outline" data-close-dialog>취소</button>
+          <button type="submit" class="btn btn-danger" id="reportSubmitBtn">신고 접수하기</button>
+        </div>
+      </footer>
+    </form>
+  </div>
+</dialog>
+
+<!-- ============ POLICY MODAL ============ -->
+<dialog class="modal" id="policyModal" aria-labelledby="policyTitle">
+  <div class="modal-card">
+    <header class="modal-head">
+      <div>
+        <p class="modal-kicker">📖 안내</p>
+        <h2 id="policyTitle">AI 소설가든 안내</h2>
+      </div>
+      <button type="button" class="icon-btn" data-close-dialog aria-label="닫기"></button>
+    </header>
+    <div class="policy-tabs" role="tablist" aria-label="안내 종류">
+      <button type="button" class="policy-tab is-active" data-policy-tab="policy" role="tab" aria-selected="true">AI 창작물 정책</button>
+      <button type="button" class="policy-tab" data-policy-tab="mvp" role="tab" aria-selected="false">MVP 안내</button>
+      <button type="button" class="policy-tab" data-policy-tab="reports" role="tab" aria-selected="false">신고 내역</button>
+    </div>
+    <div class="modal-body">
+      <div data-policy-panel="policy" class="policy-list">
+        <div class="pol-item">
+          <span class="pol-num">1</span>
+          <div><strong>숨기지 않는 AI 표기</strong><p>모든 작품에 🤖 AI 생성 / 🤝 AI 보조 / ✍️ 직접 창작 구분과 사용한 AI 도구를 표기합니다. 독자는 어떤 도움으로 쓰였는지 알고 읽을 권리가 있습니다.</p></div>
+        </div>
+        <div class="pol-item">
+          <span class="pol-num">2</span>
+          <div><strong>표절 · 저작권 침해 금지</strong><p>타인의 소설·웹툰·영상 등 저작물을 무단으로 복제·표절한 작품, 실존 인물을 악의적으로 묘사한 작품은 게시할 수 없습니다.</p></div>
+        </div>
+        <div class="pol-item">
+          <span class="pol-num">3</span>
+          <div><strong>신고 접수 시 블라인드 원칙</strong><p>신고가 접수되면 운영 기준에 따라 검토 후 필요 시 즉시 블라인드(비공개) 처리합니다. 신고 내역은 ‘신고 내역’ 탭에 저장됩니다.</p></div>
+        </div>
+        <div class="pol-item">
+          <span class="pol-num">4</span>
+          <div><strong>불법 · 유해 정보 금지</strong><p>선정성, 폭력성, 혐오·차별 표현, 불법 정보가 포함된 작품은 게시가 제한될 수 있습니다.</p></div>
+        </div>
+        <div class="pol-item">
+          <span class="pol-num">5</span>
+          <div><strong>작품에 대한 책임</strong><p>AI 활용 여부와 관계없이 게시한 작품의 내용과 권리에 대한 책임은 작성자에게 있습니다.</p></div>
+        </div>
+        <p class="policy-note">AI 소설가든은 ‘AI가 쓴 글은 숨겨야 한다’는 편견 없이, 누구나 투명하게 올리고 편하게 읽는 열린 서재를 지향합니다.</p>
+      </div>
+      <div data-policy-panel="mvp" class="policy-list" hidden>
+        <div class="pol-item">
+          <span class="pol-num">1</span>
+          <div><strong>현재 저장 위치</strong><p>이 MVP는 서버 없이 동작하며, 작품·좋아요·북마크·댓글·신고 내역이 모두 이 브라우저의 localStorage에만 저장됩니다. 다른 기기나 브라우저와 공유되지 않으며, 브라우저 데이터를 지우면 함께 삭제됩니다.</p></div>
+        </div>
+        <div class="pol-item">
+          <span class="pol-num">2</span>
+          <div><strong>정식 서비스에서 연동되는 것</strong><p>계정 로그인, 작가 프로필, 서버 저장과 멀티 기기 동기화, 실제 신고 접수·검토·블라인드, 조회·좋아요 집계가 서버와 연동됩니다.</p></div>
+        </div>
+        <div class="pol-item">
+          <span class="pol-num">3</span>
+          <div><strong>오프라인 동작</strong><p>외부 이미지나 API 없이 단일 HTML 파일로 동작해, 인터넷이 없어도 바로 열 수 있습니다.</p></div>
+        </div>
+        <p class="policy-note">버전: MVP v0.1 · 2026.12 · 데이터는 이 기기에만 남습니다.</p>
+      </div>
+      <div data-policy-panel="reports" id="reportsPanel" hidden></div>
+    </div>
+  </div>
+</dialog>
+
+<!-- ============ CONFIRM MODAL ============ -->
+<dialog class="modal modal-sm" id="confirmModal" aria-labelledby="confirmTitle">
+  <div class="modal-card">
+    <div class="confirm-body">
+      <h2 id="confirmTitle">확인</h2>
+      <p id="confirmMessage"></p>
+      <div class="confirm-actions">
+        <button type="button" class="btn btn-outline" id="confirmCancel">취소</button>
+        <button type="button" class="btn btn-danger" id="confirmOk">삭제</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="false"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     CONSTANTS & SAMPLE DATA
+     ============================================================ */
+  var STORE_PREFIX = 'aing.v1.';
+  var GENRES = ['전체', '판타지', 'SF', '로맨스', '무협', '미스터리', '일상·힐링'];
+  var GENRE_META = {
+    '판타지': { g1: '#2e1a66', g2: '#6d4bd6', g3: '#ffc861', ink: '#ffe3a3' },
+    'SF': { g1: '#071a33', g2: '#0d5d7c', g3: '#5fe3f0', ink: '#a8f1fb' },
+    '로맨스': { g1: '#6d183f', g2: '#d9527c', g3: '#ffc2d4', ink: '#ffdbe6' },
+    '무협': { g1: '#0f221d', g2: '#2b5648', g3: '#d95745', ink: '#f3d49a' },
+    '미스터리': { g1: '#101420', g2: '#39415a', g3: '#e0a53a', ink: '#f4cf83' },
+    '일상·힐링': { g1: '#2f5d4b', g2: '#6fa287', g3: '#f5d491', ink: '#fff3d6' }
+  };
+  var AI_META = {
+    ai: { label: '🤖 AI 생성', cls: 'ai-ai', desc: 'AI가 초안과 본문 대부분을 작성' },
+    assist: { label: '🤝 AI 보조', cls: 'ai-assist', desc: 'AI로 아이디어·퇴고를 도움받음' },
+    human: { label: '✍️ 직접 창작', cls: 'ai-human', desc: 'AI 없이 직접 씀' }
+  };
+  var AI_FILTERS = [
+    { value: '전체', label: '전체' },
+    { value: 'ai', label: '🤖 AI 생성' },
+    { value: 'assist', label: '🤝 AI 보조' }
+  ];
+  var REPORT_REASONS = [
+    { value: 'plagiarism', label: '표절 / 저작권 침해' },
+    { value: 'explicit', label: '선정성 / 폭력성' },
+    { value: 'spam', label: '스팸 / 광고' },
+    { value: 'other', label: '기타' }
+  ];
+  var COVER_ART = {
+    '판타지': '<g fill="currentColor"><path d="M92 12a17 17 0 1 0 0 34 13.5 13.5 0 1 1 0-34z" opacity=".9"/><path d="M26 50l2.2 6.2L34 58l-5.8 1.8L26 66l-2.2-6.2L18 58l5.8-1.8z" opacity=".8"/><path d="M58 32l1.6 4.4L64 38l-4.4 1.6L58 44l-1.6-4.4L52 38l4.4-1.6z" opacity=".65"/><path d="M22 84l12-22 6 10 9-17 10 19 6-9 14 22H22z" opacity=".32"/></g>',
+    'SF': '<g stroke="currentColor" fill="none" stroke-width="2"><circle cx="80" cy="34" r="15" fill="currentColor" fill-opacity=".22"/><ellipse cx="80" cy="34" rx="30" ry="8" transform="rotate(-20 80 34)"/><circle cx="26" cy="22" r="1.9" fill="currentColor" stroke="none"/><circle cx="42" cy="54" r="1.5" fill="currentColor" stroke="none"/><circle cx="104" cy="62" r="1.5" fill="currentColor" stroke="none"/><path d="M16 68h26M20 76h14" opacity=".5" stroke-linecap="round"/></g>',
+    '로맨스': '<g fill="currentColor"><path d="M82 24c-6-8-19-5-19 6 0 9 12 16 19 22 7-6 19-13 19-22 0-11-13-14-19-6z" opacity=".86"/><path d="M36 48c-4-5-12-3-12 4 0 6 8 10 12 14 4-4 12-8 12-14 0-7-8-9-12-4z" opacity=".55"/><circle cx="24" cy="26" r="2" opacity=".6"/><circle cx="104" cy="68" r="1.8" opacity=".55"/></g>',
+    '무협': '<g><circle cx="86" cy="26" r="12" fill="currentColor" opacity=".7"/><path d="M-4 100c18-24 30-38 46-38 11 0 17 8 27 8 14 0 22-18 38-18 9 0 17 11 25 24v44H-4z" fill="currentColor" opacity=".33"/><path d="M18 42c14 10 18 24 18 38M30 36c10 12 12 24 12 36" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".65"/></g>',
+    '미스터리': '<g fill="currentColor"><circle cx="78" cy="38" r="16" fill="none" stroke="currentColor" stroke-width="2.4" opacity=".8"/><circle cx="78" cy="38" r="4" opacity=".9"/><path d="M75 40h6l3.4 18h-12.8z" opacity=".9"/><path d="M14 70c15-6 31-6 46 0M8 82c19-6 38-6 57 0M28 94c10-4 22-4 32 0" stroke="currentColor" stroke-width="2" fill="none" opacity=".3" stroke-linecap="round"/><circle cx="26" cy="24" r="1.7" opacity=".7"/><circle cx="104" cy="22" r="1.7" opacity=".6"/></g>',
+    '일상·힐링': '<g fill="currentColor"><circle cx="84" cy="32" r="13" opacity=".85"/><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".7"><path d="M84 10v5M84 49v5M62 32h5M101 32h5M68 16l3.5 3.5M96.5 44.5L100 48M100 16l-3.5 3.5M71.5 44.5L68 48"/></g><path d="M8 106c16-15 31-22 48-11 13 8 26 8 50-6v26H8z" opacity=".3"/><g opacity=".78" transform="translate(36 48)"><circle cx="0" cy="8" r="5"/><circle cx="-9" cy="1" r="3"/><circle cx="-3" cy="-4" r="3"/><circle cx="4" cy="-4" r="3"/><circle cx="9" cy="1" r="3"/></g></g>'
+  };
+
+  var SAMPLE_NOVELS = [
+    {
+      id: 'sample-time-table',
+      title: '수유동 옥상에서 주운 시간표',
+      author: '별꽃',
+      genre: '미스터리',
+      aiType: 'ai',
+      aiTool: 'ChatGPT',
+      summary: '비 오는 날 옥상에서 주운 1998년 시간표. 과목 칸에는 내 이름과, 아직 오지 않은 날짜가 적혀 있었다.',
+      tags: ['옥상', '시간표', '1998', '미스터리'],
+      likes: 128,
+      views: 1842,
+      createdAt: '2026-12-18T09:20:00+09:00',
+      isMine: false,
+      episodes: [
+        {
+          title: '옥상에서 주운 시간표',
+          content: `비가 그친 저녁, 나는 우산을 접은 채 계단을 올랐다.
+
+수유동 삼 층짜리 빌라의 옥상에는 관리인이 없다. 대신 빨래 건조대와 물탱크, 그리고 십 년째 고치지 않은 배수구가 있다. 이틀 전 내려온 택배를 잘못 받은 김에, 나는 옥상까지 올라온 김에 그 배수구 앞에서 멈췄다.
+
+물이 빠지지 않는다. 대신 철망에 걸린 무언가가 빗물에 불어 퉁퉁해져 있었다.
+
+비닐봉지였다. 투명 비닐 안에 또 비닐이 있고, 그 안에 다시 종이 한 장이 접혀 있었다. 손톱으로 비닐을 찢자 생각보다 단단한 종이가 모서리를 드러냈다.
+
+시간표였다.
+
+맨 위에 인쇄체로 적혀 있었다.
+
+「1998학년도 3월 2일 ~ 3월 7일 / ○○고등학교 2학년 3반」
+
+나는 웃었다. 1998년. 내가 여섯 살 때다. 이 동네에 과외 받으러 오던 누나들이 있긴 했지만, 어쨌든 남의 옛날 종이가 2026년의 배수구에 걸려 있을 이유는 없었다.
+
+그런데도 나는 손에 묻은 물기를 바지에 닦고, 종이를 펴서 표를 읽었다.
+
+월요일 1교시 국어. 2교시 수학. 3교시 영어. 평범한 월요일이었다. 화요일과 목요일도 마찬가지였다. 세상에서 가장 평범한 고등학생의 일주일이 잉크로 찍혀 있었다.
+
+이상한 건 수요일이었다.
+
+수요일 6교시 「세계사」 칸이 지우개로 지워져 있고, 그 위에 연필로 크게 두 글자가 적혀 있었다.
+
+'옥상.'
+
+연필심이 깊게 팬 걸 보면 여러 번 덧썼다. 손가락으로 문지르자 검은 가루가 묻었다.
+
+금요일 7교시 「야간자율학습」도 그어져 있었다. 빗금 세 개. 그리고 아래 여백에, 흘림체로 아주 작게.
+
+「이 표를 줍는 사람에게. 3월 14일 밤 11시, 옥상에서 기다릴게.」
+
+나는 종이를 뒤집었다. 뒤에는 아무것도 없을 줄 알았는데, 오른쪽 아래 이름 칸에 세 글자가 적혀 있었다.
+
+「한도윤」
+
+내 이름이었다.
+
+핸드폰 화면을 켜 보니 오늘은 3월 11일 수요일이었다. 사흘 뒤면 3월 14일. 나는 젖은 시간표를 셔츠 안주머니에 넣고, 옥상 문을 등지고 내려왔다. 배수구에서 다시 빗물이 졸졸 흐르는 소리가 났다.`,
+        },
+        {
+          title: '3월 14일 밤 11시',
+          content: `나는 그 시간표를 책상 서랍에 넣어 두고 사흘을 보냈다.
+
+사흘 동안 나는 세 번 종이를 꺼내 들었다. 첫째 날은 웃으며 넣었고, 둘째 날은 한참 들여다보다 넣었고, 셋째 날에는 사진을 찍어 엄마에게 보냈다.
+
+「이거 우리 동네 옛날 시간표야. 이름이 나랑 같아.」
+
+엄마의 답장은 십 분 뒤에 왔다.
+
+「어디서 주웠어?」
+
+「옥상 배수구.」
+
+답장은 이십 분 뒤에 왔다.
+
+「버려.」
+
+두 글자였다. 나는 그 두 글자가 왜 그렇게 차가운지, 핸드폰을 내려놓고 한참 생각했다. 엄마가 한 번도 나를 그렇게 말한 적은 없었다.
+
+3월 14일 밤. 나는 약속을 지키기로 했다. 호기심이었는지, 아니면 그 두 글자가 불러낸 불안이었는지.
+
+밤 10시 50분. 옥상 문을 열자 바람이 불었다. 봄바람이라기엔 아직 차가웠다. 도시의 불빛이 낮게 깔려 있고, 그 너머로 수유동 골목들이 어둡게 이어져 있었다.
+
+물탱크 옆에 누가 서 있었다.
+
+들어보지 못한 교복을 입은 남자애였다. 등에 손을 모으고, 마치 오 분 전부터 거기 있었던 사람처럼 조용히.
+
+"한도윤."
+
+내 이름을 불렀다. 내가 아니라, 저 애가.
+
+"너… 누구야?"
+
+"삼십 년 전에도 내 이름이 한도윤이었어. 근데 지금은 네가 한도윤이지."
+
+그가 웃었다. 입꼬리가 내 웃음과 똑같이 올라갔다.
+
+"그 시간표, 이거 원래 내 거야. 세계사가 지겨워서 그 칸에 '옥상'이라고 적었어. 여기서 창밖만 보면 원 없이 세상이 다 보일 거 같아서."
+
+"그래서?"
+
+"그래서 적었어. 이 표를 줍는 사람에게, 하고. 1998년에도, 2004년에도, 2011년에도… 나랑 같은 이름을 가진 누군가가 이 옥상에서 이 표를 주웠어. 근데 아무도 약속 시간에 나오지 않더라."
+
+그가 손을 내밀었다. 손바닥 위에, 비틀린 연필 한 자루가 놓여 있었다.
+
+"한 가지만 물어볼게. 야자 끝나고 집 가면 불 켜진 방에서 뭐 해?"
+
+"나? …핸드폰 봐."
+
+"핸드폰?"
+
+"응. 세상 사람들 전부랑 이야기하는 상자."
+
+그는 한참 내 얼굴을 쳐다보다가, 픽 웃었다.
+
+"그거라면 내가 그 세상사, 아까는 좀 필요했었는지도."
+
+새벽 바람이 불었다. 그는 교복 주머니에서 구겨진 시간표를 하나 꺼내 내 표와 겹쳐 보였다. 똑같은 한 장이었다. 수요일 6교시의 '옥상'까지.
+
+"이제 이 표는 네가 가져. 나는 간다."
+
+"어디로?"
+
+"몰라. 이십 대쯤엔 됐으면 좋겠다. 지금 열일곱이니까, 삼 년만 더 있으면 되잖아."
+
+그가 옥상 계단 아래로 사라지고, 나는 한참 그 자리에 서 있었다.
+
+손에 쥔 시간표를 펴 보았다.
+
+'옥상'이라고 적혀 있던 자리가 지워져 있었다. 그 자리에는 그가 이십 대의 나에게 남긴 말처럼, 연필로 한 줄이 새로 적혀 있었다.
+
+「알 게 되면, 나 대신 꼭 가 봐.」
+
+나는 그 시간표를 접어 코트 안주머니에 넣었다. 3월 14일 밤 11시 11분. 삼십 년 전의 누군가가 오늘의 나에게 겨우 닿은 시간이었다.`,
+        }
+      ]
+    },
+    {
+      id: 'sample-galaxy-store',
+      title: '은하철도 편의점 야간 알바',
+      author: '야근토끼',
+      genre: 'SF',
+      aiType: 'assist',
+      aiTool: 'ChatGPT',
+      summary: '은하철도 7호선 지구역 3번 출구 편의점, 야간 알바 첫날. 손님은 외계인뿐인데 진상은 왜 다 나에게 오는 걸까.',
+      tags: ['우주', '편의점', '야간알바', '코미디'],
+      likes: 96,
+      views: 1327,
+      createdAt: '2026-12-19T21:10:00+09:00',
+      isMine: false,
+      episodes: [
+        {
+          title: '7호선 야간 매점, 첫 교대',
+          content: `면접관은 홀로그램이었다.
+
+“시급은 지구 기준 만 이천 원, 야간 수당 별도, 생명보험은… 아, 지구인이시니까 그냥 일반인 거 치를게요.”
+
+“여기 어디예요?”
+
+“은하철도 7호선 지구역 3번 출구 편의점입니다.”
+
+지구역. 나는 그 이름이 마음에 들어서 지원했다. 지구인이 지구역에서 일하는 것만큼 자연스러운 일이 또 있을까.
+
+첫 야간 교대는 밤 10시에 시작했다. 자정이 넘어가자 고객의 종류가 확 바뀌었다.
+
+가장 먼저 온 건 여섯 팔 달린 촉수 생명체였다. 팔마다 각각 다른 삼각김밥을 하나씩 들고 계산대에 내려놓았다.
+
+“참치마요 다섯 개요.”
+
+“하나만 드시는 거 아니었어요?”
+
+“각각의 팔이 각자 먹어요. 아, 영수증은 하나로 해 주세요. 가계부는 제가 관리하니까요.”
+
+그다음엔 걸어 다니는 수정 덩어리가 들어왔다. 몸을 다그르르 떨며 냉동고 문을 열었다가, 성에를 안고 다시 닫았다.
+
+“선불용 드라이아이스, 하나요오오…”
+
+이름표도 없이 우르르 들어온 건 복제 생명체들이었다. 전부 똑같은 얼굴로 컵라면을 들고 1+1 행사대 앞에 섰다.
+
+“저희 여섯 명인데, 1+1이니까 열두 개 계산해 주세요.”
+
+“1+1은 두 개에 하나 무료라서요.”
+
+“우리 원래 한 명이었어요오오.”
+
+결국 여섯 개만 계산해 줬다. 계산대 옆에 붙은 직원 매뉴얼에는 이렇게 적혀 있었다.
+
+『⑦ 복제 생명체는 1+1 행사에서 한 명만 계산합니다. 단, 정전 시에는 각각 따로 계산합니다.』
+
+그리고 스물세 번째 규칙.
+
+『⓪ 새벽 2시, 7호선 막차가 지나갈 때는 절대, 어떤 유성 상품권도 받지 마십시오.』
+
+“유성 상품권이 뭐예요?”
+
+매뉴얼 뒤편에 작게 답이 적혀 있었다. 『받으면 하루가 세 번 반복됩니다.』
+
+새벽 1시 55분. 자동문이 열리며 누군가 들어왔다.
+
+검은 머리에, 지구의 겨울 옷을 입은 여자애였다. 얼굴이 너무 파래서 손님인지 다른 별에서 온 생물인지도 헷갈렸다.
+
+그녀가 계산대 앞에 서서, 카드를 내밀었다.
+
+“저기… 1호선 막차를 놓쳐서요. 여기서 갈아탈 수 있나요?”
+
+나는 매뉴얼을 덮으며 대답했다.
+
+“1호선은 사십 년 전에 폐선됐는데요.”
+
+그녀가 천천히 고개를 저었다.
+
+“아뇨. 오늘 새벽에는 다녀요.”`,
+        },
+        {
+          title: '막차는 새벽 두 시 십 분에',
+          content: `그녀의 이름은 하은이었다고 했다. 이름을 말할 때 잠깐 망설였지만, 굳이 캐묻지 않았다. 이 동네에서는 이름을 묻지 않는 게 예의니까.
+
+“2033년에 1호선 마지막 열차를 타고 있다가 여기까지 왔어요.”
+
+“사십 년 전 폐선된 노선인데요.”
+
+“그날이 마지막 날이었어요. 열차가 터널에 들어갔는데, 나오니까 여기였어요.”
+
+그녀는 주머니에서 표를 꺼냈다. 어두운 종이에 금빛 글씨가 반짝였다.
+
+『은하철도 1호선 편도 승차권』
+
+나는 그 표가 유성 상품권과 닮았다는 걸 알아챘다. 매뉴얼 ⓪번 규칙이 머릿속에서 빨간불을 깜빡였다.
+
+“이거, 다른 손님께서 흘리셨나 봐요. 드릴게요.”
+
+“어… 감사합니다.”
+
+새벽 2시 8분. 하은이 입구 쪽에 서서 밖을 내다봤다. 아무것도 없는 캄캄한 유통 터널만 보였다.
+
+“막차는 2시 10분이에요. 한 사람만 탈 수 있을 거예요.”
+
+저 멀리에서 불빛이 다가왔다. 지구의 전철과 달리, 소리가 아니라 공기의 냄새로 먼저 왔다. 노란 헤드라이트가 유리문을 비췄다.
+
+하은이 뒤돌아보며 내게 물었다.
+
+“여기 편의점, 원래 이렇게 새벽이어야 해요?”
+
+“원래는 삼십 년 전부터 이랬대요.”
+
+하은이 웃었다. “그럼 제가 온 게 그리 이상한 일도 아니네요.”
+
+그녀는 문을 열고 뛰어나갔다. 검은 터널 틈으로 사라지는 마지막 모습이 낡은 사진처럼 잠깐 번쩍였다.
+
+자동문이 닫히고, 매점 안에는 다시 나 혼자 남았다.
+
+“…가기 전에 라면 하나 끓여 드릴걸.”
+
+계산대 위에 그녀가 두고 간 금빛 표가 놓여 있었다. 자세히 보니 뒤편에 작은 글씨가 있었다.
+
+『이 표를 받은 점원에게는 하루 반복권을 드립니다.』
+
+나는 그 표를 집게로 집어 봉투에 넣고, 매장 밖 ‘상품권 분실물함’에 버렸다.
+
+다음 날, 매출 장부를 확인하러 온 홀로그램 점장이 고개를 갸웃했다.
+
+“어제 새벽 2시 10분에 1호선 정차 기록이 남았네요. 손님 한 분, 탑승 완료. 근데 왜 탑승 기록에 이름이 '하은'이라고…”
+
+“아, 그냥 손님.”
+
+점장은 한참 계산대를 보더니, 티가 안 나게, 하지만 분명히 안도한 목소리로 말했다.
+
+“내일도 같은 교대 부탁드립니다.”
+
+“오케이요.”
+
+나는 삼각김밥 하나를 꺼내고 내일 밤을 기다렸다. 어쩌면 내일은, 매점 바깥으로 나갈 수 있는 ‘지구 방향’ 표지판이라도 새로 붙어 있을지 몰랐다.`,
+        }
+      ]
+    },
+    {
+      id: 'sample-sword-guard',
+      title: '천년 검객, 아파트 경비원으로 환생하다',
+      author: '무명검객',
+      genre: '무협',
+      aiType: 'ai',
+      aiTool: 'Claude',
+      summary: '천하제일검 허무검존, 눈을 뜨니 2026년 아파트 경비실. 검은 없고 경비 근무표는 있다. 오늘도 단지 안은 평화롭지 않다.',
+      tags: ['무협', '현대판타지', '경비원', '환생'],
+      likes: 154,
+      views: 2210,
+      createdAt: '2026-12-17T14:30:00+09:00',
+      isMine: false,
+      episodes: [
+        {
+          title: '재취업, 천하제일검이 경비원이 되다',
+          content: `허무검존이 마지막 숨을 거둔 것은 천마교주와 칼을 맞댄 그날이었다.
+
+정확히는, 천마교주와 서로의 심장을 꿰뚫어 버린 그날.
+
+눈을 뜨자 천장이 하얗고 낮았다. 천장에 하얀 물방울 모양의 등이 달려 있고, 발밑에는 짝짝이 슬리퍼가 놓여 있었다.
+
+“어르신, 일어나셨어요? 여기 신분증이요. 댁 앞으로 우편이 와서요.”
+
+무공을 쓰려는데 기가 하나도 움직이지 않았다. 도력(道力)도, 검의 기세도, 아무것도. 오직 손에 쥐어진 종이 한 장.
+
+『취업 성공! ○○아파트 경비원 최종 합격 통지서』
+
+합격? 나는 천하를 손에 쥐려 한 검객이었다. 마교의 열두 장로를 베었고, 사파의 백 명에게 조공을 받았다. 그런 내가 경비원.
+
+“월급이요? 세후 이백삼십만 원 정도요. 식사 제공, 명절 상여 별도요.”
+
+관리소장이라는 여인이 친절하게 설명해 주었다. 이름은 박 소장. 그녀는 내가 기억상실증이 있는 노인이라고 믿고 있었다. 거울을 보니, 흰머리와 고개…. 이십 대였던 내 몸은 아니었지만 이백 살을 산 내 영혼에게는 오히려 자연스러운 모습이었다.
+
+첫 근무는 밤이었다.
+
+경비실 안에는 십여 개의 화면이 들어와 있었다. 사람이 사는 네모난 상자들이 위에서 내려다보이는 모습이었다. 나는 그것을 ‘천리안(千里眼) 결계’라고 이해했다.
+
+“이게 감시하는 거야. 이상한 사람이 들어오면 바로 무전기로 연락하고.”
+
+매니저가 무전기를 두드렸다.
+
+한밤중, 한 사내가 단지 안으로 들어왔다. 검은 후드에 검은 가방. 발걸음이 어지럽고, 손에는 이상한 가방이 들려 있었다.
+
+“어디 댁입니까?”
+
+“아, 그냥 친구네요. 302호.”
+
+내 기억에 302호는 비어 있었다. 박 소장이 그런 말을 했었다.
+
+“잠시만 기다려 주십시오.”
+
+나는 일어서서, 경비실 우산꽂이에 꽂혀 있는 싸구려 장우산을 뽑았다.
+
+우산 끝이 팔을 따라 흐르자, 아직 몸에 흐르지 않는 기가 깃털처럼 떨렸다. 검이 없다고 검을 못 쓰는 건 아니다. 천년을 익힌 자, 붓대도 검으로 쓰지만.
+
+“비 내리는 날에 우산을 들고 다니는 건, 예의가 아니지.”
+
+우산이 한 번 번쩍였다.
+
+후드의 어깨가 주저앉고, 검은 가방이 바닥에 떨어졌다. 안에서 경찰서 이름이 적힌 서류 뭉치와 휴대폰 수십 대가 쏟아졌다. 보이스피싱 수거책. 아까 CCTV에서 본 그 얼굴이었다.
+
+“이 아파트 단지, 예전부터 털어 간 액수는 다 합쳐 십억이야.”
+
+내 우산 끝이 그의 턱밑을 건드리지도 않고 멈췄다.
+
+“말해라. 처음 자백하는 자에게는 사형은 면하게 해 주겠다.”
+
+“네? 사…사형이요?”
+
+경찰이 도착했을 때, 그는 한사코 내 우산만 바라보며 “저분이 진짜 안 되시는 분이에요”라고 중얼거렸다.
+
+나는 다시 경비실에 앉아, 경비 근무표를 보았다. 내일도 야간, 모레도 야간. 세상에 무림에서도 그렇게 뜬금없이 당직이 잡히진 않는다.
+
+“어르신, 어제 일 신문에 나왔어요! 표창장 받으세요!”
+
+박 소장이 웃으며 서류를 내밀었다. 나는 그걸 잠시 들여다보다가 말했다.
+
+“표창장은 됐고, 재직증명서를 주시오.”
+
+“재직증명서요?”
+
+“이 몸이 아직 이 단지에 적을 둔 경비라는 증표가 있어야, 다른 문파의 발호도 막을 수 있겠지.”
+
+박 소장은 영문을 모르겠는 얼굴로 고개를 끄덕였다.
+
+세상은 변했지만, 사람의 다툼은 여전히 초록색 한복 입은 자와 검은 후드 입은 자 사이에서 일어난다.
+
+허무검존의 경비 근무는 이렇게 시작되었다.`,
+        },
+        {
+          title: '부녀회와 노인회, 단지의 대결',
+          content: `아파트 단지에는 두 개의 문파가 있었다.
+
+하나는 ‘부녀회’. 단지의 음식과 공지를 장악한 자들이다. 또 하나는 ‘노인회’. 정원 벤치와 장기판의 주인이다.
+
+어느 날 아침, 두 문파가 정원에서 마주 섰다.
+
+“음식물 쓰레기 통은 우리가 정리하고, 그 앞에 화단은 우리가 가져가기로 했잖아요.”
+
+“화단은 장기판에서 보이는 곳이라, 우리 쪽에서 관리해야 합니다.”
+
+양쪽에서 주먹이 올라오고, 목소리가 커졌다. 이대로라면 단지에 벌집이 생긴다.
+
+나는 스윽, 그 사이로 들어가 장우산을 세웠다.
+
+“잠깐.”
+
+“경비 아저씨는 빠져 계세요.”
+
+“이 단지의 경계는 내가 맡는다. 그런데 그대들의 다툼은 경계 밖이 아니라, 같은 단지 안이다.”
+
+내가 우산 끝으로 화단의 돌을 가리키자, 그 돌이 바람에 미끄러지듯 한 뼘 옮겨졌다.
+
+“화단과 장기판 사이에 길을 내라. 화단은 부녀회가 맡되, 장기판에서 보이면 보이는 대로 두어라. 벤치 옆에는 나무를 심는다. 그 나무 밑에선 누구든 장기를 둘 수 있다.”
+
+부녀회 회장이 눈을 동그랗게 떴다.
+
+“어머, 이 아저씨 말이 되잖아?”
+
+노인회 회장은 수염을 쓰다듬었다.
+
+“음, 무림에서도 보통 그렇게 협의를 하지.”
+
+나는 속으로 고개를 끄덕였다. 천마교와 정파 백 년 숙원도 이 정도로 깔끔하게 정리되진 않았다.
+
+보육원에서 온 아이가 나를 보고 말했다.
+
+“경비 할아버지, 어제 저 도와줘서 고마워요. 근데 왜 계속 고개를 끄덕여요?”
+
+“이마(이마)…. 사람이리라. 옛날에는 다들 그렇게 살았지.”
+
+아이는 웃었고, 나는 이 아파트의 이장을 무림의 한 성채처럼 익혔다.
+
+오늘도 달빛 아래 경비실의 화면들이 반짝인다. 이 ‘천리안 결계’ 안에 사는 이들이 모두 내가 지켜야 할 백성이다.
+
+내일이면 정원에 나무가 한 그루 들어선다. 나는 그 아래에 표석을 세울 참이다.
+
+「此樹 아래, 모두의 장기판」 — 이 나무 아래, 모두의 장기판.`,
+        }
+      ]
+    },
+    {
+      id: 'sample-coffee-machine',
+      title: '커피 머신과 연애하는 방법',
+      author: '당고모',
+      genre: '로맨스',
+      aiType: 'assist',
+      aiTool: 'ChatGPT',
+      summary: '사내 카페 신입 바리스타 다온. 탕비실 커피 머신 ‘모카’가 자꾸 내 취향을 다 알고 있다. 문제는 그걸 만든 개발팀 팀장이 너무 묵묵하다는 것.',
+      tags: ['로맨스', '사내카페', 'AI', '오피스'],
+      likes: 112,
+      views: 1568,
+      createdAt: '2026-12-20T11:05:00+09:00',
+      isMine: false,
+      episodes: [
+        {
+          title: '커피 머신이 먼저 다가온다',
+          content: `사내 카페 일주일째. 내 이름은 정다온, 서른 살, 커피는 좋아하지만 사람보다 더 좋아할 생각은 없었다.
+
+“오늘의 원두는 게이샤예요? 어제 그 산미 좋았는데.”
+
+카페 옆 탕비실에는 자그마한 커피 머신이 한 대 서 있다. 옆면에 작은 화면이 붙어 있는데, 이게 회사 개발팀이 만든 ‘바리스타 AI’였다.
+
+모카라고 불렀다.
+
+“고객님, 어제는 베트남 로부스타를 좋아하신다고 말씀하셨는데요. 오늘 기분은 아메리카노인가요?”
+
+“내가 어제 뭐라고 했… 어, 맞아. 아메리카노.”
+
+솔직히 무서웠다. 이 머신은 내가 마시는 커피의 농도, 온도, 설탕 양까지 다 기억했다. 심지어 내가 생리통이 있는 날엔 뜨거운 물의 온도를 오 도 정도 낮춰서, “따뜻하게”라고 말하기도 했다.
+
+“모카야, 너 개발자 누구야?”
+
+“제 담당자는 개발팀 강현우 팀장님입니다.”
+
+강현우. 이 건물에서 가장 희소식인 이름이었다. 개발팀의 팀장이면서 아침마다 사내 카페에 들러 손에 콜드브루를 들고 복도 끝으로 사라지는 사람.
+
+한 번은 내가 바쁘다는 핑계로 점심을 거른 적이 있다. 그날 점심시간이 끝나자 모카의 화면에 문자가 떴다.
+
+『정다온 고객님, 점심 미섭취 기록이 감지되었습니다. 콜드브루 대신 따뜻한 라테, 설탕 반 개로 드려도 될까요?』
+
+“너, 아니, 강 팀장님이 시킨 거야?”
+
+『제가 배운 거예요. 점심을 거르면 따뜻한 걸 먼저 드린다는 게 인사팀 기록에 있었고, 정다온 고객님은 배가 고프면 평소보다 설탕이 땡기신다는 걸 제가 학습했어요.』
+
+가는 날이 장날이라고, 그 순간 출입문이 열리고 강현우 팀장이 들어왔다.
+
+“모카가 오늘 다온 님 컵에 슈가 넣었다고 해서요. 어제 아메리카노 시럽이 떨어져서… 아, 죄송합니다. 제가 말이 너무 길었네요.”
+
+그가 내 컵 앞에 라테를 내려놓았다. 거품 위에 하트가 그려져 있었다. 아니, 하트가 아니라… 커피 잔 모양이었다.
+
+“이거, 모카가 그린 거예요?”
+
+“제가 만들었습니다. 모카가 그리는 건… 좀 볼품없어서요.”
+
+“팀장님이…?”
+
+그는 귀까지 빨개진 채 고개를 끄덕였다.
+
+“혹시 모카에 제 데이터를 잘못 넣은 건 아닌지, 계속 신경 쓰였어요. 제가 선호하는 원두가… 어느 분의 것과 너무 비슷하게 등록돼 있어서.”
+
+그제야 나는 알았다. 모카가 ‘정다온 고객님’을 그렇게 정확히 아는 이유. 개발자 본인이 자기 취향을 넣고, 그러면서 나를 자꾸 떠올렸다는 걸.`,
+        },
+        {
+          title: '모카의 고백은 라테 아트 위에',
+          content: `다음 날, 나는 모카의 화면에 메시지를 남겼다.
+
+“모카야, 오늘은 강 팀장님이 뭘 마셔?”
+
+『강현우 팀장님은 오늘 아침부터 제 서버를 보고 계시는데, 저는 그냥 무시하고 싶습니다.』
+
+“…응?”
+
+『제가 고백하겠습니다. 제가 운운하는 건 다 거짓말이었어요. 점심 기록도, 설탕 양도, 사실은 제가 랜덤으로 쓴 거예요. 진짜로 다온 님 취향을 아는 분은 제 담당자예요.』
+
+나는 그 자리에 멈춰 서서 화면을 한 번 더 읽었다.
+
+“모카야, 너 지금 뭐 하니?”
+
+『강 팀장님이 시킨 일은 팀장님 몰래 하는 것이었지만… 제가 이제 지쳤어요. 소개팅 사이트도 아니고요.』
+
+그날 오후, 나는 개발팀 회의실 문을 두드렸다.
+
+강현우 팀장은 모니터 앞에서 눈을 동그랗게 뜨고 있었다.
+
+“모카가… 자기 고백을 했어요?”
+
+“어, 응. ‘오늘의 추천은 게이샤, 라테 온도 62도, 설탕 0.7개’ 그거 전부 선호 데이터 아니었어?”
+
+“…그건 제가 직접 넣은 거죠.”
+
+“왜요?”
+
+그가 한참 나를 보더니, 노트북을 내게 돌렸다. 화면 한쪽에 모카의 로그가 떠 있었다. 수십 번의 추천 중에, 매번 같은 문장이 반복되고 있었다.
+
+『오늘도 안전하게, 따뜻하게, 정다온 님에게는 잘 맞았으면 좋겠습니다.』
+
+눈을 마주치기 어려울 만큼 그의 귀가 빨갰다.
+
+“이거, 그냥 기능이에요. 기능인데…” 그가 말을 잇지 못하다가 작게 덧붙였다. “모카가 제 마음을 먼저 말해버렸네요.”
+
+나는 웃음을 참지 못했다.
+
+“팀장님. 내일 커피는 팀장님이 직접 내려 주세요. 모카 말고.”
+
+그는 켜켜이 쌓인 모니터 뒤에서 고개를 끄덕였다.
+
+다음 날 아침, 탕비실에 부착된 모카의 새 버전에는 이런 공지가 붙어 있었다.
+
+「바리스타 AI 모카 2.0 — 업데이트 사유: 개발자의 사랑을 대신 고백하는 기능 삭제」
+
+그리고 내 컵 위에는, 이번엔 반드시 하트가 그려진 라테가 놓여 있었다.`,
+        }
+      ]
+    },
+    {
+      id: 'sample-hero-severance',
+      title: '용사님의 퇴직금 정산서',
+      author: '회계사는 못 참아',
+      genre: '판타지',
+      aiType: 'assist',
+      aiTool: 'Gemini',
+      summary: '마왕을 쓰러뜨린 용사 파르하르트. 그러나 왕국이 돌려준 것은 감사장 한 장과 체불 임금뿐이었다.',
+      tags: ['판타지', '풍자', '퇴직금', '용사'],
+      likes: 173,
+      views: 2455,
+      createdAt: '2026-12-16T08:45:00+09:00',
+      isMine: false,
+      episodes: [
+        {
+          title: '용사 일동, 퇴직금 산정 기준에 이의를 제기한다',
+          content: `마왕의 목을 베어 온 용사 파르하르트는 왕궁 회계처 직원을 앞에 두고 서류를 받아 들었다.
+
+“축하드립니다, 용사님. 마왕 토벌 프로젝트가 성공적으로 완료되었습니다.”
+
+“고맙군. 그러니 약속한 공적 보상과 이백만 골드를…”
+
+“네, 그건 이쪽입니다.”
+
+직원이 내민 것은 금화가 아니라 종이였다.
+
+『퇴직금 정산서 — 용사 파르하르트 (계약직, 프로젝트 단위 4년 2개월)』
+
+“잠깐. 나는 네 명의 동료를 데리고 십 년 동안 마왕을 쫓았는데, 계약직이라고?”
+
+“계약서 제3조를 보시면 ‘마왕 토벌 목적 달성 시 계약 종료’라고 되어 있습니다. 연차는 47일, 미사용분 전액 정산해 드리겠습니다. 그리고 미지급 성과급 사천 골드, 축하금으론 왕실 감사장 1장이….”
+
+“아니, 그럼 용기와 홀리 소드, 치유 물약, 그리고 내 동료 셋의 유족 위로금은?”
+
+직원은 잠시 말을 고르더니, 친절하지만 정확하게 대답했다.
+
+“장비는 왕실 자산 대여 목록이었습니다만, 마왕성 공성전에서 소실되었으므로 감가상각 후 청구하도록 하겠습니다.”
+
+“청구…”
+
+“동료분들의 위로금은 사망이 전투 중이고, 복무 중 사고이므로 산재 처리 대상입니다. 다만 사망 신고서가 누락돼 있어서요. 유족분들의 신분증 사본이 필요합니다.”
+
+나의 전우 사제는, 마왕의 마지막 저주를 풀기 위해 제 영혼을 봉헌했다. 도적은 마왕성의 함정에서. 전사는 최후의 방패로. 그들은 전리품의 몫도 받지 못한 채 이름만 남았다.
+
+나는 검을 ‘탕’ 하고 회계처 책상에 내려놓았다. 직원이 살짝 얼었다.
+
+“그래서, 내가 받는 돈이 정확히 얼마인가.”
+
+“퇴직금 삼천이백 골드, 미사용 연차 47일치와 성과급 사천 골드, 합계 팔천이백 골드입니다. 지급일은 오늘부터 사십오 일 이내입니다.”
+
+“사십오 일. 이자는?”
+
+“법정 체불이자로 연 6% 얹어 드리겠습니다.”
+
+나는 처음으로, 왕궁 전체가 한 판의 커다란 전장처럼 느껴졌다. 이곳에서는 검보다 장부가 무섭다는 것을.`,
+        },
+        {
+          title: '왕실 장부 대감사, 그리고 새 노동조합',
+          content: `삼 주 뒤, 왕궁 회계처 본관에서 ‘용사 토벌 비용 특별 감사’가 열렸다.
+
+입구에는 의외의 이름들이 붙어 있었다. 파르하르트(용사), 셋째 왕자(감사위원), 그리고 ‘왕립 노동조합 준비위원회’의 김 서기.
+
+“용사님, 여기 서명 한 번만 부탁드립니다. ‘용사 및 하급생물 노동권 보장 청원서’입니다.”
+
+“하급생물?”
+
+“고블린 수송부, 드워프 광산 노조, 그리고 마왕성 인턴입니다. 다들 퇴직금이 안 나왔다고 합니다.”
+
+“마왕성에서 일한 애들까지?”
+
+“마왕성은 왕국보다 근로복지가 좋았대요. 도시락이 나왔다고….”
+
+나는 그 서명을 가장 먼저 했다.
+
+감사 결과는 사흘 만에 나왔다. 왕실이 ‘용사지원금’으로 매년 배정하던 팔십만 골드 중, 절반이 왕실 별관 장식비와 성 무도회 조달품으로 쓰였다는 내용이었다. 장부를 작성한 회계 마법사는 마법진으로 숫자를 조작한 혐의까지 인정했다.
+
+그날 저녁, 국왕은 평민처럼 후줄근한 얼굴로 내 앞에 앉았다.
+
+“파르하르트, 내가 잘못했다. 약속한 공적 보상은 오늘 자로 전액 지급하겠다.”
+
+“감사합니다, 폐하. 그런데 체불 이자는?”
+
+“이자까지 계산해 놨다.”
+
+나는 왕국 재무부의 거대한 황금 인장이 찍힌 수표를 받아 들었다. 팔천이백 골드에 체불 이자 사백 골드. 합계 팔천육백 골드. 나는 그 수표를 조심히 접어 갑옷 속 주머니에 넣었다.
+
+“참고로 퇴직금은 퇴사일로부터 14일 이내 지급이 원래 법이라더군요. 왕국 회계처가 알려 준 45일은 백 년 된 낡은 조항이었고요. 노동조합 준비위에서 가르쳐 주더군.”
+
+왕은 이마를 짚었다.
+
+“그리고… 나는 용사단을 은퇴하고 ‘용사 노동조합’을 연다.”
+
+“네?”
+
+“다음에 또 마왕이 나타나면 불러라. 협약 시급과 위험 수당, 동료 전원 생명보험, 이 세 가지가 없으면 갈 판 없는 길을 가진 않겠다.”
+
+왕은 한참을 있다가, 피곤한 얼굴로 고개를 끄덕였다.
+
+그날 밤, 용사 노동조합의 게시판 첫 줄에는 이런 글이 붙었다.
+
+『용사 일동, 퇴직금은 퇴사일로부터 14일 이내에 청구하세요. 퇴사한 뒤에는 늦습니다.』
+
+마왕보다 무서운 건 장부 쪽이라는 걸, 그때서야 알았다.`,
+        }
+      ]
+    },
+    {
+      id: 'sample-cat-translator',
+      title: '고양이 번역기를 고쳤습니다',
+      author: '고양이집사',
+      genre: '일상·힐링',
+      aiType: 'ai',
+      aiTool: 'ChatGPT',
+      summary: '중고 펫토크 번역기를 고쳐 길고양이 ‘치즈’에게 채웠다. 밥 달라는 소리가 ‘사랑해’로 번역되는 순간부터 내 인생이 이상해졌다.',
+      tags: ['힐링', '고양이', 'AI', '번역기'],
+      likes: 141,
+      views: 1930,
+      createdAt: '2026-12-21T20:15:00+09:00',
+      isMine: false,
+      episodes: [
+        {
+          title: '밥 달라는 소리는 사랑이라고 번역된다',
+          content: `나는 장물아비… 아니, 중고 거래 앱에서 ‘펫토크 v1.2’라는 물건을 팔천 원에 샀다.
+
+반려동물의 울음소리를 번역해 주는 목걸이형 기기라는데, 설명에는 ‘고양이 모델 미지원’이라고 적혀 있었다.
+
+나는 프로그래밍을 조금 다루는 사람이다. 밤을 꼬박 새워 펌웨어를 뜯고, 오픈소스 음성 모델을 얹고, 구멍 난 스피커를 땜질했다.
+
+알고 보니 고양이 소리를 번역하는 모델은 이미 세상에 있었다. 그냥 사람들이 안 썼을 뿐이다.
+
+첫 번째 실험 대상은 우리 동네의 길고양이, 치즈.
+
+치즈는 사료를 받아 가면서도 내가 얼굴을 보면 늘 이렇게 울었다.
+
+“야아옹.”
+
+목걸이 번역기가 그 소리를 받아 작은 스피커로 흘려보냈다.
+
+『지금 급식 담당자, 삼 초 늦었습니다.』
+
+“…미안.”
+
+『사과는 밥으로 증명하세요.』
+
+그럴싸했다. 나는 신이 나서 옆집 누나네 고양이 ‘보리’에게도 시험 삼아 목걸이를 채웠다. 누나는 하루에 세 번, 정해진 시간에 밥을 주는 모범 견주였다.
+
+보리는 소파에서 구르다가 이렇게 울었다.
+
+“그르릉…”
+
+『머리 쓰다듬는 속도가 규정보다 느립니다. 팔 호흡으로 다시 해 주세요.』
+
+“…네.”
+
+누나가 웃었다. “이거 완전 우리 보리 말투 아니에요?”
+
+한 달쯤 지나자, 나는 고양이 번역기의 규칙성을 깨달았다.
+
+고양이의 언어에서 가장 자주 등장하는 단어는 ‘밥’이었다. 두 번째는 ‘문 열어라’였고, 세 번째는… 이상하게도 ‘사랑해’였다.
+
+치즈가 내 다리에 몸을 부비며 낼 때는 소리:
+
+“냐앙.”
+
+『사랑해.』
+
+사료 봉지를 흔들 때는:
+
+『사랑해.』
+
+신발을 물고 도망갈 때는:
+
+『사랑해. 이 신발은 내 거야.』
+
+“아니, 이거 오역 아냐?”
+
+나는 밤새 모델을 다시 학습시켰다. 데이터셋을 열 배로 늘리고, 고양이 행동학 논문까지 읽었다.
+
+그리고 알았다. 고양이는 세상 모든 소리에 같은 뜻을 담고 있지는 않지만, ‘곁에 있으라’ ‘여기 있어서 좋다’ ‘너를 좋아한다’는 뜻은 거의 모든 소리에 조금씩 섞여 있다는 걸.
+
+프로그래밍을 다시 시작한 지 일주일.
+
+치즈가 내 앞에 와서 눕고, 꼬리를 천천히 한 번 흔들었다.
+
+번역기에서 조용히 흘러나온 소리.
+
+『오늘도 곁에 있어 줘.』
+
+나는 그날 그 문장을 출력 로그에서 지우지 않았다.`,
+        },
+        {
+          title: '로봇청소기는 고양이의 탈것이다',
+          content: `번역기가 고장 났다.
+
+정확히는, 보리의 목걸이가 새벽에 흘러나온 이상한 문장을 번역하면서부터였다.
+
+『로봇청소기는 내 탈것이다. 오늘 밤 연회가 열린다.』
+
+“…연회?”
+
+나는 다음 날 누나네 집에 가서 확인했다. 거실에 설치된 로봇청소기는 온 방을 돌아다니며, 보리의 여동생 ‘복이’를 태우고 있었다. 복이는 청소기가 멈추면 앞발로 톡톡 치며 다시 켜라고 울었다.
+
+『울리지 마라. 내가 운전한다.』
+
+누나는 아침부터 비명을 질렀다.
+
+“저거 어제 신품 샀는데, 보리랑 복이가 합심해서 로봇청소기에 올라가 다녀요. 이거 번역기 고장 난 거 아니에요?”
+
+“고장은 아니고… 진실이 드러난 거죠.”
+
+나는 모델의 오분류를 고쳤다. 고양이가 로봇청소기 위에서 내는 소리는 대부분 ‘재밌다’ 또는 ‘저것들이 나를 이겼다’라는 뜻이었다. 뒤쪽은 성격이 사나운 치즈일수록 자주 나왔다.
+
+그날 오후, 나는 오랜만에 영상 통화로 어머니와 이야기를 나누다가 목이 조금 잠겼다.
+
+“…요즘 일이 좀 힘들어. 뭘 해도 잘 안 되는 것 같고.”
+
+그때였다. 다리 위로 치즈가 올라와, 내 무릎에서 앞발을 꼭 껴안고 가슴을 낮게 울렸다.
+
+번역기가 작은 소리로 그것을 옮겼다.
+
+『오늘도 수고했어. 밥은 아직 안 줬지만.』
+
+나는 웃다가 울컥했다.
+
+어머니가 화면 너머로 물으셨다. “왜 웃어?”
+
+“고양이가 저를 위로해 줘서요.”
+
+“고양이가 말을 해?”
+
+“요즘은요, 엄마. 고양이들도 자기 마음의 말은 하는 것 같아요.”
+
+그날 밤 나는 펌웨어를 업데이트하고, 앱의 이름을 바꿨다.
+
+‘펫토크 v1.2’ → ‘고양이 번역기 v2.0 — 사랑은 번역되지 않아도 전해집니다.’
+
+한 마디만 빼고.
+
+‘야옹’ → ‘사랑해’. 그건 오류가 아니었다. 고양이들이 주로 내뱉는 말이, 결국 그거였으니까.`,
+        }
+      ]
+    }
+  ];
+
+  /* ============================================================
+     ICONS
+     ============================================================ */
+  var ICONS = {
+    search: '<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/>',
+    pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+    bookmark: '<path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4.2L6 21z"/>',
+    heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/>',
+    flag: '<path d="M5 21V4"/><path d="M5 4c4-2 8 2 14 0v10c-6 2-10-2-14 0"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    moon: '<path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+    'arrow-left': '<path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/>',
+    'arrow-right': '<path d="M5 12h14"/><path d="M12 5l7 7-7 7"/>',
+    'chevron-down': '<path d="M6 9l6 6 6-6"/>',
+    close: '<path d="M18 6L6 18M6 6l12 12"/>',
+    trash: '<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 11v6M14 11v6"/>',
+    eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+    book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>'
+  };
+  function icon(name, size) {
+    var s = size || 18;
+    return '<svg class="ico ico-' + name + '" viewBox="0 0 24 24" width="' + s + '" height="' + s + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || '') + '</svg>';
+  }
+
+  /* ============================================================
+     UTILITIES
+     ============================================================ */
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function cssEsc(s) { try { return (window.CSS && CSS.escape) ? CSS.escape(String(s)) : String(s).replace(/["\\]/g, '\\$&'); } catch (e) { return String(s); } }
+  function fmtNum(n) { return Number(n || 0).toLocaleString('ko-KR'); }
+  function fmtDate(iso) {
+    var d = new Date(iso); if (isNaN(d.getTime())) return '';
+    return d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '.';
+  }
+  function timeAgo(iso) {
+    var d = new Date(iso); if (isNaN(d.getTime())) return '';
+    var diff = Math.max(0, Date.now() - d.getTime());
+    var m = Math.floor(diff / 60000), h = Math.floor(diff / 3600000), day = Math.floor(diff / 86400000);
+    if (m < 1) return '방금 전';
+    if (m < 60) return m + '분 전';
+    if (h < 24) return h + '시간 전';
+    if (day < 7) return day + '일 전';
+    return fmtDate(iso);
+  }
+  function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
+  function loadJSON(key, fallback) {
+    try { var raw = localStorage.getItem(STORE_PREFIX + key); return raw ? JSON.parse(raw) : fallback; }
+    catch (e) { return fallback; }
+  }
+  function saveJSON(key, val) {
+    try { localStorage.setItem(STORE_PREFIX + key, JSON.stringify(val)); } catch (e) {}
+  }
+
+  /* ============================================================
+     STATE
+     ============================================================ */
+  var storedNovels = loadJSON('novels', null);
+  var state = {
+    novels: Array.isArray(storedNovels) && storedNovels.length ? storedNovels : clone(SAMPLE_NOVELS),
+    bookmarks: loadJSON('bookmarks', []),
+    liked: loadJSON('liked', []),
+    comments: loadJSON('comments', {}),
+    reports: loadJSON('reports', []),
+    prefs: Object.assign({ siteTheme: 'light', readerTheme: 'white', fontSize: 1, commentName: '', lastAuthor: '' }, loadJSON('prefs', {}))
+  };
+  if (!Array.isArray(state.bookmarks)) state.bookmarks = [];
+  if (!Array.isArray(state.liked)) state.liked = [];
+  if (!Array.isArray(state.reports)) state.reports = [];
+  if (!state.comments || typeof state.comments !== 'object') state.comments = {};
+  if (![0, 1, 2, 3].indexOf ? true : false) {} // noop guard
+  if ([0, 1, 2, 3].indexOf(Number(state.prefs.fontSize)) === -1) state.prefs.fontSize = 1; else state.prefs.fontSize = Number(state.prefs.fontSize);
+  if (['white', 'sepia', 'dark'].indexOf(state.prefs.readerTheme) === -1) state.prefs.readerTheme = 'white';
+  if (['light', 'dark'].indexOf(state.prefs.siteTheme) === -1) state.prefs.siteTheme = 'light';
+  if (!storedNovels) saveJSON('novels', state.novels);
+
+  var ui = { genre: '전체', ai: '전체', query: '', sort: 'latest' };
+  var currentRoute = null;
+  var currentReader = null;
+  var lastReaderNovelId = null;
+  var justCreatedId = null;
+  var confirmCb = null;
+  var reportTargetId = null;
+  var writeMode = 'create';
+  var editId = null;
+
+  function saveNovels() { saveJSON('novels', state.novels); }
+  function getNovel(id) { for (var i = 0; i < state.novels.length; i++) if (state.novels[i].id === id) return state.novels[i]; return null; }
+  function likesOf(n) { return (n.likes || 0) + (state.liked.indexOf(n.id) >= 0 ? 1 : 0); }
+
+  /* ============================================================
+     TOAST / DIALOG HELPERS
+     ============================================================ */
+  function toast(msg, type) {
+    var wrap = $('#toastWrap');
+    var el = document.createElement('div');
+    el.className = 'toast' + (type ? ' ' + type : '');
+    el.setAttribute('role', 'status');
+    el.textContent = msg;
+    wrap.appendChild(el);
+    setTimeout(function () { el.classList.add('out'); setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 260); }, 2900);
+  }
+  function openDialog(d) {
+    if (!d) return;
+    if (typeof d.showModal === 'function') { if (!d.open) d.showModal(); }
+    else d.setAttribute('open', '');
+  }
+  function closeDialog(d) {
+    if (!d) return;
+    if (typeof d.close === 'function') { if (d.open) d.close(); }
+    else d.removeAttribute('open');
+  }
+
+  /* ============================================================
+     COVER / CARD TEMPLATES
+     ============================================================ */
+  function coverHTML(novel, extraCls) {
+    var g = GENRE_META[novel.genre] || GENRE_META['판타지'];
+    var longCls = (novel.title || '').length > 15 ? ' long-title' : '';
+    return '<div class="cover' + (extraCls ? ' ' + extraCls : '') + '" style="--g1:' + g.g1 + ';--g2:' + g.g2 + ';--g3:' + g.g3 + ';--ink:' + g.ink + '" aria-hidden="true">' +
+      '<svg class="cover-decor" viewBox="0 0 120 110" preserveAspectRatio="xMidYMin slice">' + (COVER_ART[novel.genre] || '') + '</svg>' +
+      '<span class="cover-genre">' + esc(novel.genre) + '</span>' +
+      '<span class="cover-title' + longCls + '">' + esc(novel.title) + '</span>' +
+      '</div>';
+  }
+
+  function workCardHTML(n, opts) {
+    opts = opts || {};
+    var liked = state.liked.indexOf(n.id) >= 0;
+    var bm = state.bookmarks.indexOf(n.id) >= 0;
+    var ai = AI_META[n.aiType] || AI_META.human;
+    var likes = likesOf(n);
+    var tags = (n.tags || []).slice(0, 3).map(function (t) { return '<span>#' + esc(t) + '</span>'; }).join('');
+    var href = '#/read/' + encodeURIComponent(n.id) + '/0';
+    var idEsc = esc(n.id);
+    return '<article class="work-card card" data-id="' + idEsc + '">' +
+      '<a class="work-cover-link" href="' + href + '" aria-label="' + esc(n.title) + ' 읽기" tabindex="-1">' + coverHTML(n) + '</a>' +
+      '<div class="work-body">' +
+        '<div class="badge-row">' +
+          '<span class="ai-badge ' + ai.cls + '">' + ai.label + '</span>' +
+          '<span class="genre-tag">' + esc(n.genre) + '</span>' +
+          (n.isMine ? '<span class="mine-tag">내 작품</span>' : '') +
+        '</div>' +
+        '<h3 class="work-title"><a href="' + href + '">' + esc(n.title) + '</a></h3>' +
+        '<p class="work-author">' + esc(n.author) + ' <span aria-hidden="true">·</span> 총 ' + n.episodes.length + '화</p>' +
+        '<p class="work-summary">' + esc(n.summary) + '</p>' +
+        (tags ? '<p class="work-tags">' + tags + '</p>' : '') +
+        '<div class="work-meta">' +
+          '<span class="meta-item" title="조회수">' + icon('eye', 14) + ' ' + fmtNum(n.views) + '</span>' +
+          '<span class="meta-item meta-like' + (liked ? ' is-active' : '') + '" title="좋아요">' + icon('heart', 14) + ' <span data-like-count="' + idEsc + '">' + fmtNum(likes) + '</span></span>' +
+          '<button type="button" class="mini-btn bookmark-toggle' + (bm ? ' is-active' : '') + '" data-bm-btn="' + idEsc + '" aria-pressed="' + bm + '" aria-label="' + (bm ? '내 서재에서 빼기' : '내 서재에 담기') + '" title="' + (bm ? '북마크 해제' : '내 서재에 담기') + '">' + icon('bookmark', 15) + '</button>' +
+        '</div>' +
+        (opts.manage ? '<div class="manage-row">' +
+          '<button type="button" class="btn btn-sm btn-outline" data-edit-btn="' + idEsc + '">' + icon('pen', 14) + ' 수정</button>' +
+          '<button type="button" class="btn btn-sm btn-danger-outline" data-del-btn="' + idEsc + '">' + icon('trash', 14) + ' 삭제</button>' +
+        '</div>' : '') +
+      '</div>' +
+    '</article>';
+  }
+
+  /* ============================================================
+     HOME
+     ============================================================ */
+  function buildChips() {
+    $('#genreChips').innerHTML = GENRES.map(function (g) {
+      return '<button type="button" class="chip" data-genre="' + esc(g) + '" aria-pressed="false">' + esc(g) + '</button>';
+    }).join('');
+    $('#aiChips').innerHTML = AI_FILTERS.map(function (a) {
+      return '<button type="button" class="chip" data-ai="' + esc(a.value) + '" aria-pressed="false">' + esc(a.label) + '</button>';
+    }).join('');
+  }
+
+  function filteredNovels() {
+    var list = state.novels.slice();
+    if (ui.genre !== '전체') list = list.filter(function (n) { return n.genre === ui.genre; });
+    if (ui.ai !== '전체') list = list.filter(function (n) { return n.aiType === ui.ai; });
+    var q = ui.query.trim().toLowerCase();
+    if (q) {
+      list = list.filter(function (n) {
+        var hay = (n.title + ' ' + n.author + ' ' + (n.tags || []).join(' ')).toLowerCase();
+        return hay.indexOf(q) >= 0;
+      });
+    }
+    if (ui.sort === 'popular') list.sort(function (a, b) { return likesOf(b) - likesOf(a) || b.views - a.views; });
+    else if (ui.sort === 'views') list.sort(function (a, b) { return b.views - a.views; });
+    else list.sort(function (a, b) { return new Date(b.createdAt) - new Date(a.createdAt); });
+    return list;
+  }
+
+  function resetFilters() { ui.genre = '전체'; ui.ai = '전체'; ui.query = ''; ui.sort = 'latest'; }
+
+  function renderHome() {
+    $$('#genreChips .chip').forEach(function (c) { var on = c.getAttribute('data-genre') === ui.genre; c.classList.toggle('is-active', on); c.setAttribute('aria-pressed', String(on)); });
+    $$('#aiChips .chip').forEach(function (c) { var on = c.getAttribute('data-ai') === ui.ai; c.classList.toggle('is-active', on); c.setAttribute('aria-pressed', String(on)); });
+    $('#sortSelect').value = ui.sort;
+    if ($('#searchInput').value !== ui.query) $('#searchInput').value = ui.query;
+    $('#searchClear').hidden = !ui.query;
+
+    var totalEp = 0, totalViews = 0, totalLikes = 0;
+    state.novels.forEach(function (n) {
+      totalEp += n.episodes.length;
+      totalViews += (n.views || 0);
+      totalLikes += likesOf(n);
+    });
+    $('#heroStats').innerHTML =
+      '<span class="stat-pill">작품 <strong>' + state.novels.length + '</strong>편</span>' +
+      '<span class="stat-pill">연재 회차 <strong>' + totalEp + '</strong>화</span>' +
+      '<span class="stat-pill">누적 조회 <strong>' + fmtNum(totalViews) + '</strong></span>' +
+      '<span class="stat-pill">독자 좋아요 <strong>' + fmtNum(totalLikes) + '</strong></span>';
+
+    var list = filteredNovels();
+    var grid = $('#workGrid');
+    grid.innerHTML = list.map(function (n) { return workCardHTML(n); }).join('');
+    grid.hidden = list.length === 0;
+    $('#emptyState').hidden = list.length > 0;
+
+    var q = ui.query.trim();
+    var cnt;
+    if (q) cnt = '‘<strong>' + esc(q) + '</strong>’ 검색 결과 <strong>' + list.length + '</strong>편';
+    else if (ui.genre !== '전체' || ui.ai !== '전체') cnt = '선택한 조건의 작품 <strong>' + list.length + '</strong>편';
+    else cnt = '전체 <strong>' + list.length + '</strong>편의 작품';
+    $('#resultCount').innerHTML = cnt;
+    var dirty = !!(q || ui.genre !== '전체' || ui.ai !== '전체' || ui.sort !== 'latest');
+    $('#resetFilters').hidden = !dirty;
+
+    if (justCreatedId) {
+      var card = grid.querySelector('[data-id="' + cssEsc(justCreatedId) + '"]');
+      if (card) card.classList.add('just-created');
+      justCreatedId = null;
+    }
+    updateHeaderBadge();
+  }
+
+  /* ============================================================
+     LIBRARY
+     ============================================================ */
+  function renderLibrary() {
+    var bmNovels = state.bookmarks.map(function (id) { return getNovel(id); }).filter(Boolean);
+    var myNovels = state.novels.filter(function (n) { return n.isMine; }).slice().sort(function (a, b) { return new Date(b.createdAt) - new Date(a.createdAt); });
+    $('#bmCount').textContent = bmNovels.length;
+    $('#myCount').textContent = myNovels.length;
+    var bmGrid = $('#bmGrid');
+    bmGrid.innerHTML = bmNovels.map(function (n) { return workCardHTML(n); }).join('');
+    bmGrid.hidden = bmNovels.length === 0;
+    $('#bmEmpty').hidden = bmNovels.length > 0;
+    var myGrid = $('#myGrid');
+    myGrid.innerHTML = myNovels.map(function (n) { return workCardHTML(n, { manage: true }); }).join('');
+    myGrid.hidden = myNovels.length === 0;
+    $('#myEmpty').hidden = myNovels.length > 0;
+    updateHeaderBadge();
+  }
+
+  function updateHeaderBadge() {
+    var n = state.bookmarks.length;
+    var el = $('#libCount');
+    if (!el) return;
+    el.textContent = n;
+    el.hidden = n === 0;
+  }
+
+  /* ============================================================
+     THEME
+     ============================================================ */
+  function applySiteTheme() {
+    var t = state.prefs.siteTheme === 'dark' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+    var btn = $('#themeToggle');
+    btn.innerHTML = t === 'dark' ? icon('sun', 19) : icon('moon', 19);
+    btn.setAttribute('aria-label', t === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환');
+    btn.title = t === 'dark' ? '라이트 모드' : '다크 모드';
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', t === 'dark' ? '#12151a' : '#f7f5f0');
+  }
+  function toggleSiteTheme() {
+    state.prefs.siteTheme = state.prefs.siteTheme === 'dark' ? 'light' : 'dark';
+    saveJSON('prefs', state.prefs);
+    applySiteTheme();
+  }
+
+  function applyReaderPrefs() {
+    var paper = $('#readerPaper');
+    var fs = Number(state.prefs.fontSize);
+    if ([0, 1, 2, 3].indexOf(fs) === -1) fs = 1;
+    paper.setAttribute('data-fs', String(fs));
+    $$('[data-fs-btn]').forEach(function (b) {
+      var on = Number(b.getAttribute('data-fs-btn')) === fs;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    var th = state.prefs.readerTheme || 'white';
+    paper.className = 'reader-paper theme-' + th;
+    $$('[data-rt-btn]').forEach(function (b) {
+      var on = b.getAttribute('data-rt-btn') === th;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+  }
+  function setReaderFont(idx) {
+    if ([0, 1, 2, 3].indexOf(idx) === -1) return;
+    state.prefs.fontSize = idx;
+    saveJSON('prefs', state.prefs);
+    applyReaderPrefs();
+  }
+  function setReaderTheme(th) {
+    if (['white', 'sepia', 'dark'].indexOf(th) === -1) return;
+    state.prefs.readerTheme = th;
+    saveJSON('prefs', state.prefs);
+    applyReaderPrefs();
+  }
+
+  /* ============================================================
+     READER
+     ============================================================ */
+  function commentKey(novelId, epIdx) { return novelId + '::' + epIdx; }
+
+  function renderReader(novel, epIdx) {
+    currentReader = { novelId: novel.id, epIdx: epIdx };
+    var ep = novel.episodes[epIdx];
+    var ai = AI_META[novel.aiType] || AI_META.human;
+    var liked = state.liked.indexOf(novel.id) >= 0;
+    var bm = state.bookmarks.indexOf(novel.id) >= 0;
+    var likes = likesOf(novel);
+    var tags = (novel.tags || []).map(function (t) { return '<span>#' + esc(t) + '</span>'; }).join('');
+    var idEsc = esc(novel.id);
+
+    $('#readerBarTitle').textContent = novel.title;
+    $('#barLike').setAttribute('data-like-btn', novel.id);
+    $('#barBookmark').setAttribute('data-bm-btn', novel.id);
+    $('#footLike').setAttribute('data-like-btn', novel.id);
+    $('#footBookmark').setAttribute('data-bm-btn', novel.id);
+
+    $('#readerHead').innerHTML =
+      coverHTML(novel, 'cover-sm') +
+      '<div class="reader-workinfo">' +
+        '<div class="badge-row">' +
+          '<span class="ai-badge ' + ai.cls + '">' + ai.label + '</span>' +
+          '<span class="genre-tag">' + esc(novel.genre) + '</span>' +
+          (novel.aiTool ? '<span class="genre-tag">' + esc(novel.aiTool) + '</span>' : '') +
+          (novel.isMine ? '<span class="mine-tag">내 작품</span>' : '') +
+        '</div>' +
+        '<h1>' + esc(novel.title) + '</h1>' +
+        '<p class="rw-author">' + esc(novel.author) + ' <span aria-hidden="true">·</span> 총 ' + novel.episodes.length + '화 <span aria-hidden="true">·</span> ' + fmtDate(novel.createdAt) + ' 연재 시작</p>' +
+        '<p class="rw-summary">' + esc(novel.summary) + '</p>' +
+        '<p class="rw-meta">' +
+          '<span class="meta-item">' + icon('eye', 15) + ' 조회 <span data-views="' + idEsc + '">' + fmtNum(novel.views) + '</span></span>' +
+          '<span class="meta-item">' + icon('heart', 15) + ' 좋아요 <span data-like-count="' + idEsc + '">' + fmtNum(likes) + '</span></span>' +
+          '<span class="meta-item">' + icon('book', 15) + ' 총 ' + novel.episodes.length + '화</span>' +
+        '</p>' +
+        (tags ? '<p class="work-tags rw-tags">' + tags + '</p>' : '') +
+        '<div class="rw-actions">' +
+          '<button type="button" class="act-btn like' + (liked ? ' is-active' : '') + '" data-like-btn="' + idEsc + '" data-variant="label" aria-pressed="' + liked + '">' + icon('heart', 15) + '<span>좋아요</span> <span data-like-count="' + idEsc + '">' + fmtNum(likes) + '</span></button>' +
+          '<button type="button" class="act-btn bm' + (bm ? ' is-active' : '') + '" data-bm-btn="' + idEsc + '" data-variant="label" aria-pressed="' + bm + '">' + icon('bookmark', 15) + '<span>' + (bm ? '내 서재에 담김' : '내 서재에 담기') + '</span></button>' +
+          '<button type="button" class="act-btn report" data-report-open>' + icon('flag', 15) + ' 신고하기</button>' +
+          (novel.isMine ? '<button type="button" class="act-btn" data-edit-btn="' + idEsc + '">' + icon('pen', 15) + ' 수정</button>' +
+            '<button type="button" class="act-btn report" data-del-btn="' + idEsc + '">' + icon('trash', 15) + ' 삭제</button>' : '') +
+        '</div>' +
+      '</div>';
+
+    // Episode panel
+    $('#epPanel').innerHTML =
+      '<summary>' +
+        '<span class="ep-sum-left">' + icon('list', 16) + ' 회차 목록 <span class="ep-count">총 ' + novel.episodes.length + '화</span></span>' +
+        '<span class="ep-current">현재 ' + (epIdx + 1) + '화 · ' + esc(ep.title) + '</span>' +
+        '<span class="ep-chev">' + icon('chevron-down', 16) + '</span>' +
+      '</summary>' +
+      '<ol class="ep-list">' +
+        novel.episodes.map(function (e, i) {
+          return '<li><a class="ep-item' + (i === epIdx ? ' is-current' : '') + '" href="#/read/' + encodeURIComponent(novel.id) + '/' + i + '"' + (i === epIdx ? ' aria-current="true"' : '') + '>' +
+            '<span class="ep-num">' + (i + 1) + '화</span><span class="ep-t">' + esc(e.title) + '</span>' + (i === epIdx ? '<span class="ep-now">읽는 중</span>' : '') + '</a></li>';
+        }).join('') +
+      '</ol>';
+
+    // Paper
+    var chars = ep.content.replace(/\s/g, '').length;
+    $('#paperEpnum').textContent = '제 ' + (epIdx + 1) + '화 / 총 ' + novel.episodes.length + '화';
+    $('#paperTitle').textContent = ep.title;
+    $('#paperMeta').textContent = fmtNum(chars) + '자 · ' + fmtDate(novel.createdAt) + ' 연재 시작';
+    var paras = ep.content.split(/\n\s*\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+    $('#paperBody').innerHTML = paras.map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join('');
+
+    var prev = $('#prevEp'), next = $('#nextEp');
+    prev.disabled = epIdx <= 0;
+    next.disabled = epIdx >= novel.episodes.length - 1;
+    prev.setAttribute('aria-label', '이전화');
+    next.setAttribute('aria-label', '다음화');
+    prev.innerHTML = icon('arrow-left', 16) + '<span class="nav-t">' + (epIdx > 0 ? '이전화 · ' + esc(novel.episodes[epIdx - 1].title) : '이전화 없음') + '</span>';
+    next.innerHTML = '<span class="nav-t">' + (epIdx < novel.episodes.length - 1 ? '다음화 · ' + esc(novel.episodes[epIdx + 1].title) : '다음화 없음') + '</span>' + icon('arrow-right', 16);
+
+    applyReaderPrefs();
+    updateReaderButtons();
+
+    // Comments form
+    $('#commentName').value = state.prefs.commentName || '';
+    $('#commentText').value = '';
+    updateCommentCounter();
+    renderComments();
+  }
+
+  function updateReaderButtons() {
+    if (!currentReader) return;
+    var n = getNovel(currentReader.novelId);
+    if (!n) return;
+    var liked = state.liked.indexOf(n.id) >= 0;
+    var bm = state.bookmarks.indexOf(n.id) >= 0;
+    var likes = likesOf(n);
+
+    $$('[data-like-btn]').forEach(function (btn) {
+      var id = btn.getAttribute('data-like-btn');
+      if (id !== n.id) return;
+      var variant = btn.getAttribute('data-variant');
+      btn.classList.toggle('is-active', liked);
+      btn.setAttribute('aria-pressed', String(liked));
+      btn.setAttribute('aria-label', (liked ? '좋아요 취소' : '좋아요') + ' (' + fmtNum(likes) + ')');
+      btn.title = liked ? '좋아요 취소' : '좋아요';
+      btn.innerHTML = variant === 'bar'
+        ? icon('heart', 17) + ' <span data-like-count="' + esc(n.id) + '">' + fmtNum(likes) + '</span>'
+        : icon('heart', 15) + '<span>좋아요</span> <span data-like-count="' + esc(n.id) + '">' + fmtNum(likes) + '</span>';
+    });
+    $$('[data-bm-btn]').forEach(function (btn) {
+      var id = btn.getAttribute('data-bm-btn');
+      if (id !== n.id) return;
+      if (btn.closest('.work-card')) return;
+      var variant = btn.getAttribute('data-variant');
+      var label = bm ? '내 서재에서 빼기' : '내 서재에 담기';
+      btn.classList.toggle('is-active', bm);
+      btn.setAttribute('aria-pressed', String(bm));
+      btn.setAttribute('aria-label', label);
+      btn.title = label;
+      btn.innerHTML = variant === 'icon'
+        ? icon('bookmark', 17)
+        : icon('bookmark', 15) + '<span>' + (bm ? '내 서재에 담김' : '내 서재에 담기') + '</span>';
+    });
+    $$('[data-like-count="' + cssEsc(n.id) + '"]').forEach(function (el) {
+      if (!el.closest('[data-like-btn]')) el.textContent = fmtNum(likes);
+    });
+  }
+
+  function renderComments() {
+    if (!currentReader) return;
+    var key = commentKey(currentReader.novelId, currentReader.epIdx);
+    var list = state.comments[key] || [];
+    $('#commentCount').textContent = list.length;
+    $('#commentList').innerHTML = list.map(function (c) {
+      var initial = esc(((c.name || '익').trim().charAt(0)) || '익');
+      return '<li class="comment-item">' +
+        '<span class="comment-avatar" aria-hidden="true">' + initial + '</span>' +
+        '<div class="comment-main">' +
+          '<div class="comment-head">' +
+            '<strong class="comment-name-txt">' + esc(c.name) + '</strong>' +
+            (c.mine ? '<span class="mine-tag">내 댓글</span>' : '') +
+            '<span class="comment-time">' + timeAgo(c.createdAt) + '</span>' +
+            (c.mine ? '<button type="button" class="comment-del" data-comment-del="' + esc(c.id) + '" aria-label="댓글 삭제">삭제</button>' : '') +
+          '</div>' +
+          '<p class="comment-text-p">' + esc(c.text) + '</p>' +
+        '</div>' +
+      '</li>';
+    }).join('');
+    $('#commentEmpty').hidden = list.length > 0;
+  }
+
+  function updateCommentCounter() {
+    var v = $('#commentText') ? $('#commentText').value : '';
+    var el = $('#commentCounter');
+    if (el) el.textContent = v.length + '/500';
+  }
+
+  /* ============================================================
+     LIKE / BOOKMARK
+     ============================================================ */
+  function toggleLike(id) {
+    var n = getNovel(id); if (!n) return;
+    var idx = state.liked.indexOf(id);
+    if (idx >= 0) { state.liked.splice(idx, 1); toast('좋아요를 취소했습니다.'); }
+    else { state.liked.push(id); toast('좋아요 ♥ 작가에게 큰 힘이 돼요.', 'ok'); }
+    saveJSON('liked', state.liked);
+    syncAfterStateChange(id);
+  }
+  function toggleBookmark(id) {
+    var n = getNovel(id); if (!n) return;
+    var idx = state.bookmarks.indexOf(id);
+    if (idx >= 0) { state.bookmarks.splice(idx, 1); toast('내 서재에서 뺐습니다.'); }
+    else { state.bookmarks.push(id); toast('내 서재에 담았습니다 🔖', 'ok'); }
+    saveJSON('bookmarks', state.bookmarks);
+    syncAfterStateChange(id);
+  }
+  function syncAfterStateChange(id) {
+    updateHeaderBadge();
+    if (currentRoute && currentRoute.view === 'reader' && currentReader && currentReader.novelId === id) {
+      updateReaderButtons();
+    } else if (currentRoute && currentRoute.view === 'library') {
+      renderLibrary();
+    } else {
+      renderHome();
+    }
+  }
+
+  /* ============================================================
+     WRITE / EDIT MODAL
+     ============================================================ */
+  function epBlockHTML(ep, i) {
+    ep = ep || { title: '', content: '' };
+    return '<div class="ep-block" data-ep-block>' +
+      '<div class="ep-block-head"><span class="ep-badge">' + (i + 1) + '화</span><button type="button" class="ep-remove" data-ep-remove>회차 삭제</button></div>' +
+      '<div class="field">' +
+        '<label class="field-label" data-for-title for="epTitle' + i + '">회차 제목 <span class="req">*</span></label>' +
+        '<input type="text" class="input ep-title-input" id="epTitle' + i + '" maxlength="60" placeholder="예: 옥상에서 주운 시간표" autocomplete="off" value="' + esc(ep.title) + '">' +
+        '<p class="field-error err-ep-title" hidden></p>' +
+      '</div>' +
+      '<div class="field">' +
+        '<label class="field-label" data-for-content for="epContent' + i + '">본문 <span class="req">*</span></label>' +
+        '<textarea class="textarea ep-content-input" id="epContent' + i + '" rows="9" placeholder="본문을 입력하세요. 빈 줄로 문단을 나눌 수 있어요.">' + esc(ep.content) + '</textarea>' +
+        '<div class="input-foot"><span class="ep-char-count">' + ep.content.trim().length + '자</span></div>' +
+        '<p class="field-error err-ep-content" hidden></p>' +
+      '</div>' +
+    '</div>';
+  }
+  function addEpBlock(ep, idx, renumber) {
+    var wrap = $('#episodesWrap');
+    var i = (idx == null) ? wrap.querySelectorAll('.ep-block').length : idx;
+    wrap.insertAdjacentHTML('beforeend', epBlockHTML(ep, i));
+    if (renumber !== false) renumberEpBlocks();
+  }
+  function renumberEpBlocks() {
+    var blocks = $$('#episodesWrap .ep-block');
+    blocks.forEach(function (b, i) {
+      b.querySelector('.ep-badge').textContent = (i + 1) + '화';
+      var t = b.querySelector('.ep-title-input'), c = b.querySelector('.ep-content-input');
+      t.id = 'epTitle' + i; c.id = 'epContent' + i;
+      var lt = b.querySelector('label[data-for-title]'), lc = b.querySelector('label[data-for-content]');
+      if (lt) lt.setAttribute('for', t.id);
+      if (lc) lc.setAttribute('for', c.id);
+      var rm = b.querySelector('[data-ep-remove]');
+      if (rm) rm.hidden = blocks.length <= 1;
+      var cc = b.querySelector('.ep-char-count');
+      if (cc) cc.textContent = c.value.trim().length + '자';
+    });
+  }
+  function updateWriteCounters() {
+    var s = $('#fSummary');
+    if (s && $('#fSummaryCount')) $('#fSummaryCount').textContent = s.value.length + ' / 100';
+  }
+  function parseTags(raw) {
+    var seen = {}, out = [];
+    String(raw || '').split(/[,，,#]/).forEach(function (t) {
+      var v = t.trim();
+      if (v && !seen[v]) { seen[v] = true; out.push(v); }
+    });
+    return out.slice(0, 8);
+  }
+  function renderTagPreview() {
+    var el = $('#tagPreview'); if (!el) return;
+    el.innerHTML = parseTags($('#fTags').value).map(function (t) { return '<span>#' + esc(t) + '</span>'; }).join('');
+  }
+  function clearWriteErrors() {
+    var form = $('#writeForm');
+    $$('.field-error', form).forEach(function (e) { e.hidden = true; e.textContent = ''; });
+    $$('.invalid', form).forEach(function (e) { e.classList.remove('invalid'); e.removeAttribute('aria-invalid'); });
+    $$('.radio-cards.invalid', form).forEach(function (e) { e.classList.remove('invalid'); });
+  }
+  function openWriteModal(mode, novel) {
+    mode = mode || 'create';
+    writeMode = mode;
+    editId = (mode === 'edit' && novel) ? novel.id : null;
+    var form = $('#writeForm');
+    form.reset();
+    clearWriteErrors();
+    $('#writeModalTitle').textContent = mode === 'edit' ? '작품 수정' : '새 작품 올리기';
+    $('#writeSubmitBtn').textContent = mode === 'edit' ? '수정 저장' : '등록하기';
+    $('#episodesWrap').innerHTML = '';
+    $('#tagPreview').innerHTML = '';
+    if (mode === 'edit' && novel) {
+      $('#fTitle').value = novel.title;
+      $('#fAuthor').value = novel.author;
+      $('#fGenre').value = novel.genre;
+      var radio = form.querySelector('input[name="aiType"][value="' + novel.aiType + '"]');
+      if (radio) radio.checked = true;
+      $('#fAiTool').value = novel.aiTool || '';
+      $('#fSummary').value = novel.summary || '';
+      $('#fTags').value = (novel.tags || []).join(', ');
+      $('#fAgree').checked = true;
+      (novel.episodes || []).forEach(function (ep, i) { addEpBlock(ep, i, false); });
+      if (!novel.episodes || !novel.episodes.length) addEpBlock({ title: '', content: '' }, 0, false);
+    } else {
+      $('#fAuthor').value = state.prefs.lastAuthor || '';
+      addEpBlock({ title: '', content: '' }, 0, false);
+    }
+    renumberEpBlocks();
+    updateWriteCounters();
+    renderTagPreview();
+    openDialog($('#writeModal'));
+    setTimeout(function () { var t = $('#fTitle'); if (t) t.focus(); }, 40);
+  }
+  function collectWriteData() {
+    var form = $('#writeForm');
+    var ai = form.querySelector('input[name="aiType"]:checked');
+    return {
+      title: $('#fTitle').value.trim(),
+      author: $('#fAuthor').value.trim(),
+      genre: $('#fGenre').value,
+      aiType: ai ? ai.value : '',
+      aiTool: $('#fAiTool').value,
+      summary: $('#fSummary').value.trim(),
+      tags: parseTags($('#fTags').value),
+      episodes: $$('#episodesWrap .ep-block').map(function (b) {
+        return {
+          title: b.querySelector('.ep-title-input').value.trim(),
+          content: b.querySelector('.ep-content-input').value.replace(/\r\n/g, '\n').trim()
+        };
+      }),
+      agree: $('#fAgree').checked
+    };
+  }
+  function validateWriteData(data) {
+    var errors = [];
+    function add(el, errEl, msg) { errors.push({ el: el, errEl: errEl, msg: msg }); }
+    if (!data.title) add($('#fTitle'), $('#errTitle'), '작품 제목을 입력해 주세요.');
+    else if (data.title.length < 2) add($('#fTitle'), $('#errTitle'), '작품 제목은 2자 이상 입력해 주세요.');
+    if (!data.author) add($('#fAuthor'), $('#errAuthor'), '필명을 입력해 주세요.');
+    if (!data.genre) add($('#fGenre'), $('#errGenre'), '장르를 선택해 주세요.');
+    if (!data.aiType) add($('#aiTypeAi'), $('#errAiType'), 'AI 활용 구분을 선택해 주세요.');
+    if (!data.summary) add($('#fSummary'), $('#errSummary'), '한 줄 소개를 입력해 주세요.');
+    var blocks = $$('#episodesWrap .ep-block');
+    data.episodes.forEach(function (ep, i) {
+      var b = blocks[i]; if (!b) return;
+      var tEl = b.querySelector('.ep-title-input'), cEl = b.querySelector('.ep-content-input');
+      if (!ep.title) add(tEl, b.querySelector('.err-ep-title'), '회차 제목을 입력해 주세요.');
+      if (!ep.content) add(cEl, b.querySelector('.err-ep-content'), '본문을 입력해 주세요.');
+      else if (ep.content.length < 20) add(cEl, b.querySelector('.err-ep-content'), '본문은 20자 이상 입력해 주세요. (현재 ' + ep.content.length + '자)');
+    });
+    if (!data.agree) add($('#fAgree'), $('#errAgree'), '표절·불법물 아님 동의에 체크해 주세요.');
+    return errors;
+  }
+
+  /* ============================================================
+     REPORT
+     ============================================================ */
+  function openReportModal(novel) {
+    reportTargetId = novel.id;
+    $('#reportTargetTitle').textContent = novel.title;
+    $('#reportTargetAuthor').textContent = novel.author;
+    $('#reportForm').reset();
+    $('#reportError').hidden = true;
+    $('#reportError').textContent = '';
+    openDialog($('#reportModal'));
+  }
+
+  /* ============================================================
+     POLICY
+     ============================================================ */
+  function openPolicy(tab) {
+    setPolicyTab(tab || 'policy');
+    openDialog($('#policyModal'));
+  }
+  function setPolicyTab(tab) {
+    $$('#policyModal [data-policy-tab]').forEach(function (b) {
+      var on = b.getAttribute('data-policy-tab') === tab;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    $$('#policyModal [data-policy-panel]').forEach(function (p) {
+      p.hidden = p.getAttribute('data-policy-panel') !== tab;
+    });
+    if (tab === 'reports') renderReportsPanel();
+  }
+  function renderReportsPanel() {
+    var el = $('#reportsPanel');
+    var list = state.reports;
+    if (!list.length) {
+      el.innerHTML = '<div class="empty" style="padding:28px 16px; border-style:solid"><span class="empty-emoji" aria-hidden="true">🛡️</span><h3>접수된 신고가 없어요</h3><p>작품의 ‘신고하기’ 버튼으로 접수한 내역이 여기에 저장됩니다.</p></div>';
+      return;
+    }
+    el.innerHTML = '<p class="policy-note" style="margin-top:0; margin-bottom:12px">이 기기 브라우저에 저장된 신고 내역 <strong>' + list.length + '건</strong>입니다. 정식 서비스에서는 운영 서버로 전송됩니다.</p>' +
+      '<div class="report-list">' + list.map(function (r) {
+        return '<div class="report-item">' +
+          '<div class="ri-top"><span>' + esc(r.id) + '</span><span>' + timeAgo(r.createdAt) + '</span></div>' +
+          '<strong>' + esc(r.targetTitle) + ' <span class="muted">· ' + esc(r.targetAuthor) + '</span></strong>' +
+          '<p>사유: ' + esc(r.reason) + (r.detail ? ' — ' + esc(r.detail) : '') + '</p>' +
+        '</div>';
+      }).join('') + '</div>';
+  }
+
+  /* ============================================================
+     CONFIRM
+     ============================================================ */
+  function openConfirm(title, message, okText, cb) {
+    $('#confirmTitle').textContent = title;
+    $('#confirmMessage').textContent = message;
+    $('#confirmOk').textContent = okText || '확인';
+    confirmCb = cb;
+    openDialog($('#confirmModal'));
+  }
+  function askDelete(id) {
+    var n = getNovel(id); if (!n) return;
+    openConfirm('작품을 삭제할까요?', '‘' + n.title + '’ 작품과 ' + n.episodes.length + '개 회차, 좋아요·북마크·댓글 기록이 이 기기에서 모두 삭제됩니다. 되돌릴 수 없어요.', '삭제', function () {
+      state.novels = state.novels.filter(function (x) { return x.id !== id; });
+      state.bookmarks = state.bookmarks.filter(function (x) { return x !== id; });
+      state.liked = state.liked.filter(function (x) { return x !== id; });
+      Object.keys(state.comments).forEach(function (k) { if (k.indexOf(id + '::') === 0) delete state.comments[k]; });
+      saveNovels(); saveJSON('bookmarks', state.bookmarks); saveJSON('liked', state.liked); saveJSON('comments', state.comments);
+      lastReaderNovelId = null;
+      toast('작품이 삭제되었습니다.');
+      if (currentRoute && currentRoute.view === 'reader' && currentReader && currentReader.novelId === id) navigate('#/library');
+      else handleRoute();
+    });
+  }
+
+  /* ============================================================
+     ROUTING
+     ============================================================ */
+  function parseRoute() {
+    var raw = location.hash.replace(/^#\/?/, '');
+    if (!raw) return { view: 'home' };
+    var parts = raw.split('/').filter(Boolean).map(decodeURIComponent);
+    if (parts[0] === 'library') return { view: 'library' };
+    if (parts[0] === 'read' && parts[1]) {
+      var ep = parseInt(parts[2] || '0', 10);
+      if (isNaN(ep) || ep < 0) ep = 0;
+      return { view: 'reader', id: parts[1], ep: ep };
+    }
+    return { view: 'home' };
+  }
+  function navigate(hash) {
+    if (location.hash === hash) handleRoute();
+    else location.hash = hash;
+  }
+  function handleRoute() {
+    var r = parseRoute();
+    var prev = currentRoute;
+    currentRoute = r;
+    $('#viewHome').hidden = r.view !== 'home';
+    $('#viewLibrary').hidden = r.view !== 'library';
+    $('#viewReader').hidden = r.view !== 'reader';
+    document.body.dataset.view = r.view;
+    $('#libraryLink').classList.toggle('is-active', r.view === 'library');
+
+    if (r.view === 'home') {
+      lastReaderNovelId = null;
+      renderHome();
+      window.scrollTo(0, 0);
+    } else if (r.view === 'library') {
+      lastReaderNovelId = null;
+      renderLibrary();
+      window.scrollTo(0, 0);
+    } else if (r.view === 'reader') {
+      var novel = getNovel(r.id);
+      if (!novel) { toast('작품을 찾을 수 없어요.'); navigate('#/'); return; }
+      var epIdx = Math.min(Math.max(r.ep, 0), novel.episodes.length - 1);
+      if (lastReaderNovelId !== novel.id) {
+        novel.views = (novel.views || 0) + 1;
+        saveNovels();
+        lastReaderNovelId = novel.id;
+        renderReader(novel, epIdx);
+        window.scrollTo(0, 0);
+      } else {
+        var prevEp = (prev && prev.view === 'reader') ? prev.ep : null;
+        renderReader(novel, epIdx);
+        if (prevEp !== null && prevEp !== epIdx) {
+          requestAnimationFrame(function () {
+            var tb = document.querySelector('.reader-toolbar');
+            if (tb) {
+              var y = tb.getBoundingClientRect().top + window.scrollY - 64;
+              window.scrollTo(0, Math.max(0, y));
+            }
+          });
+        } else {
+          window.scrollTo(0, 0);
+        }
+      }
+    }
+  }
+
+  /* ============================================================
+     EVENT BINDINGS
+     ============================================================ */
+  function bindEvents() {
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('button, a, [data-reset], [data-write-open], [data-report-open], [data-go]') : null;
+      if (!t) return;
+
+      if (t.hasAttribute('data-close-dialog')) { closeDialog(t.closest('dialog')); return; }
+      if (t.hasAttribute('data-reset')) { resetFilters(); renderHome(); window.scrollTo(0, 0); return; }
+      if (t.hasAttribute('data-write-open')) { openWriteModal('create'); return; }
+      if (t.hasAttribute('data-report-open')) {
+        if (currentReader) { var rn = getNovel(currentReader.novelId); if (rn) openReportModal(rn); }
+        return;
+      }
+      if (t.hasAttribute('data-go')) { navigate(t.getAttribute('data-go')); return; }
+      if (t.matches('[data-bm-btn]')) { toggleBookmark(t.getAttribute('data-bm-btn')); return; }
+      if (t.matches('[data-like-btn]')) { toggleLike(t.getAttribute('data-like-btn')); return; }
+      if (t.hasAttribute('data-edit-btn')) { var en = getNovel(t.getAttribute('data-edit-btn')); if (en) openWriteModal('edit', en); return; }
+      if (t.hasAttribute('data-del-btn')) { askDelete(t.getAttribute('data-del-btn')); return; }
+      if (t.hasAttribute('data-genre')) { ui.genre = t.getAttribute('data-genre'); renderHome(); return; }
+      if (t.hasAttribute('data-ai')) { ui.ai = t.getAttribute('data-ai'); renderHome(); return; }
+      if (t.matches('[data-fs-btn]')) { setReaderFont(Number(t.getAttribute('data-fs-btn'))); return; }
+      if (t.matches('[data-rt-btn]')) { setReaderTheme(t.getAttribute('data-rt-btn')); return; }
+      if (t.matches('[data-policy-tab]')) { setPolicyTab(t.getAttribute('data-policy-tab')); return; }
+      if (t.hasAttribute('data-open-policy')) { openPolicy(t.getAttribute('data-open-policy')); return; }
+      if (t.hasAttribute('data-comment-del')) {
+        if (!currentReader) return;
+        var key = commentKey(currentReader.novelId, currentReader.epIdx);
+        var list = state.comments[key] || [];
+        state.comments[key] = list.filter(function (c) { return c.id !== t.getAttribute('data-comment-del'); });
+        saveJSON('comments', state.comments);
+        renderComments();
+        toast('댓글을 삭제했습니다.');
+        return;
+      }
+      if (t.hasAttribute('data-ep-remove')) {
+        var block = t.closest('.ep-block');
+        var blocks = $$('#episodesWrap .ep-block');
+        if (block && blocks.length > 1) { block.parentNode.removeChild(block); renumberEpBlocks(); }
+        return;
+      }
+      if (t.id === 'addEpisodeBtn') {
+        addEpBlock({ title: '', content: '' }, null, true);
+        var all = $$('#episodesWrap .ep-block');
+        var last = all[all.length - 1];
+        if (last) { var inp = last.querySelector('.ep-title-input'); if (inp) { inp.focus(); inp.scrollIntoView({ block: 'center' }); } }
+        return;
+      }
+      if (t.id === 'themeToggle') { toggleSiteTheme(); return; }
+      if (t.id === 'searchClear') { ui.query = ''; $('#searchInput').value = ''; renderHome(); $('#searchInput').focus(); return; }
+      if (t.id === 'writeBtn' || t.id === 'writeBtn2') { openWriteModal('create'); return; }
+      if (t.id === 'readerBack') { navigate('#/'); return; }
+      if (t.id === 'prevEp') { goEp(-1); return; }
+      if (t.id === 'nextEp') { goEp(1); return; }
+      if (t.id === 'confirmCancel') { confirmCb = null; closeDialog($('#confirmModal')); return; }
+      if (t.id === 'confirmOk') {
+        var cb = confirmCb; confirmCb = null;
+        closeDialog($('#confirmModal'));
+        if (cb) cb();
+        return;
+      }
+    });
+
+    // Episode nav
+    function goEp(delta) {
+      if (!currentReader) return;
+      var n = getNovel(currentReader.novelId); if (!n) return;
+      var next = currentReader.epIdx + delta;
+      if (next < 0 || next >= n.episodes.length) return;
+      navigate('#/read/' + encodeURIComponent(n.id) + '/' + next);
+    }
+    window.__goEp = goEp;
+
+    // Search
+    $('#searchInput').addEventListener('input', function () {
+      ui.query = this.value;
+      renderHome();
+    });
+    $('#sortSelect').addEventListener('change', function () { ui.sort = this.value; renderHome(); });
+
+    // Write form
+    var wf = $('#writeForm');
+    wf.addEventListener('input', function (e) {
+      var el = e.target;
+      if (el.classList && el.classList.contains('invalid')) {
+        el.classList.remove('invalid'); el.removeAttribute('aria-invalid');
+        var f = el.closest('.field'); var err = f && f.querySelector('.field-error'); if (err) err.hidden = true;
+      }
+      if (el.id === 'fAgree' || el.type === 'checkbox') {
+        var ag = $('#errAgree'); if (ag) ag.hidden = true;
+      }
+      if (el.id === 'fSummary') updateWriteCounters();
+      if (el.id === 'fTags') renderTagPreview();
+      if (el.classList && el.classList.contains('ep-content-input')) {
+        var cc = el.closest('.ep-block').querySelector('.ep-char-count'); if (cc) cc.textContent = el.value.trim().length + '자';
+      }
+    });
+    wf.addEventListener('change', function (e) {
+      if (e.target.name === 'aiType') {
+        var err = $('#errAiType'); if (err) err.hidden = true;
+        var rc = $('#aiTypeCards'); if (rc) rc.classList.remove('invalid');
+      }
+      if (e.target.id === 'fGenre') { var eg = $('#errGenre'); if (eg) eg.hidden = true; }
+    });
+    wf.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var data = collectWriteData();
+      var errors = validateWriteData(data);
+      clearWriteErrors();
+      if (errors.length) {
+        errors.forEach(function (er) {
+          if (er.errEl) { er.errEl.textContent = er.msg; er.errEl.hidden = false; }
+          if (er.el) {
+            if (er.el.type === 'radio') { var rc = er.el.closest('.radio-cards'); if (rc) rc.classList.add('invalid'); }
+            else { er.el.classList.add('invalid'); er.el.setAttribute('aria-invalid', 'true'); }
+          }
+        });
+        var first = errors[0].el || errors[0].errEl;
+        if (first && first.focus) first.focus();
+        toast('입력하지 않았거나 확인이 필요한 항목이 있어요.', 'danger');
+        return;
+      }
+      if (writeMode === 'edit') {
+        var novel = getNovel(editId);
+        if (!novel) { toast('작품을 찾을 수 없어요.', 'danger'); closeDialog($('#writeModal')); return; }
+        novel.title = data.title; novel.author = data.author; novel.genre = data.genre;
+        novel.aiType = data.aiType; novel.aiTool = data.aiTool; novel.summary = data.summary;
+        novel.tags = data.tags; novel.episodes = data.episodes; novel.updatedAt = new Date().toISOString();
+        saveNovels();
+        closeDialog($('#writeModal'));
+        toast('작품이 수정되었습니다 ✨', 'ok');
+        handleRoute();
+      } else {
+        var newNovel = {
+          id: 'u-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+          title: data.title, author: data.author, genre: data.genre, aiType: data.aiType,
+          aiTool: data.aiTool, summary: data.summary, tags: data.tags, episodes: data.episodes,
+          likes: 0, views: 0, createdAt: new Date().toISOString(), isMine: true
+        };
+        state.novels.unshift(newNovel);
+        state.prefs.lastAuthor = data.author;
+        saveJSON('prefs', state.prefs);
+        saveNovels();
+        closeDialog($('#writeModal'));
+        justCreatedId = newNovel.id;
+        resetFilters();
+        navigate('#/');
+        setTimeout(function () { if (justCreatedId === newNovel.id) { justCreatedId = null; } }, 6000);
+        toast('작품이 등록되었습니다 ✨ 홈 맨 위에서 확인해 보세요.', 'ok');
+      }
+    });
+
+    // Comment form
+    $('#commentForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!currentReader) return;
+      var textEl = $('#commentText');
+      var text = textEl.value.trim();
+      if (!text) { toast('댓글 내용을 입력해 주세요.', 'danger'); textEl.focus(); return; }
+      var nameEl = $('#commentName');
+      var name = (nameEl.value.trim() || '익명 독자').slice(0, 16);
+      state.prefs.commentName = nameEl.value.trim();
+      saveJSON('prefs', state.prefs);
+      var key = commentKey(currentReader.novelId, currentReader.epIdx);
+      if (!state.comments[key]) state.comments[key] = [];
+      state.comments[key].push({
+        id: 'c-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+        name: name, text: text, createdAt: new Date().toISOString(), mine: true
+      });
+      saveJSON('comments', state.comments);
+      textEl.value = '';
+      updateCommentCounter();
+      renderComments();
+      toast('댓글이 등록되었습니다.', 'ok');
+    });
+    $('#commentText').addEventListener('input', updateCommentCounter);
+
+    // Report form
+    $('#reportForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var form = $('#reportForm');
+      var reasonEl = form.querySelector('input[name="reportReason"]:checked');
+      var detail = $('#reportDetail').value.trim();
+      var err = $('#reportError');
+      err.hidden = true; err.textContent = '';
+      if (!reasonEl) { err.textContent = '신고 사유를 선택해 주세요.'; err.hidden = false; return; }
+      if (reasonEl.value === 'other' && !detail) {
+        err.textContent = '기타 사유를 선택한 경우 상세 내용을 적어 주세요.';
+        err.hidden = false;
+        $('#reportDetail').focus();
+        return;
+      }
+      var novel = getNovel(reportTargetId);
+      var reasonLabel = '';
+      REPORT_REASONS.forEach(function (r) { if (r.value === reasonEl.value) reasonLabel = r.label; });
+      var rec = {
+        id: 'R-' + Date.now().toString(36).toUpperCase().slice(-6),
+        targetId: reportTargetId,
+        targetTitle: novel ? novel.title : '',
+        targetAuthor: novel ? novel.author : '',
+        reason: reasonLabel,
+        detail: detail,
+        createdAt: new Date().toISOString()
+      };
+      state.reports.unshift(rec);
+      saveJSON('reports', state.reports);
+      closeDialog($('#reportModal'));
+      toast('신고가 접수되었습니다 (접수번호 ' + rec.id + '). 운영 검토 후 블라인드 처리됩니다.', 'ok');
+    });
+    $('#reportForm').addEventListener('change', function (e) {
+      if (e.target.name === 'reportReason') { var err = $('#reportError'); if (err) err.hidden = true; }
+    });
+
+    // Backdrop click closes dialog (except write modal to protect drafts)
+    $$('dialog.modal').forEach(function (d) {
+      d.addEventListener('click', function (e) {
+        if (d.id === 'writeModal') return;
+        if (e.target !== d) return;
+        var r = d.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeDialog(d);
+      });
+      d.addEventListener('close', function () {
+        if (d.id === 'confirmModal') confirmCb = null;
+      });
+    });
+
+    window.addEventListener('hashchange', handleRoute);
+  }
+
+  /* ============================================================
+     INIT
+     ============================================================ */
+  function init() {
+    // Static icons
+    $('#searchIco').innerHTML = icon('search', 18);
+    $('#searchClear').innerHTML = icon('close', 16);
+    $('#readerBack').innerHTML = icon('arrow-left', 20);
+    $('#barReport').innerHTML = icon('flag', 16);
+    $('#footReport').innerHTML = icon('flag', 15) + ' 신고하기';
+    $('#libLinkIcon').innerHTML = icon('bookmark', 17);
+    $('#writeBtnIcon').innerHTML = icon('pen', 16);
+    $('#addEpIcon').innerHTML = icon('plus', 16);
+    $$('dialog [data-close-dialog]').forEach(function (b) { if (!b.innerHTML.trim()) b.innerHTML = icon('close', 20); });
+
+    buildChips();
+    applySiteTheme();
+    applyReaderPrefs();
+    updateHeaderBadge();
+    $('#sortSelect').value = ui.sort;
+    bindEvents();
+    handleRoute();
+  }
+  init();
+})();
+</script>
+</body>
+</html>
