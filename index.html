@@ -701,6 +701,11 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
 .section-tab.is-active{background:var(--accent); color:var(--accent-contrast); box-shadow:0 6px 14px -6px color-mix(in srgb, var(--accent) 70%, transparent)}
 .section-tab .st-ico{font-size:18px; line-height:1}
 .section-tab .st-label{display:block; white-space:nowrap}
+@media (max-width: 520px){
+  .section-tab{font-size:12px; padding:5px 2px}
+  .section-tab .st-label{white-space:normal; overflow-wrap:anywhere; line-height:1.2}
+  html[lang="ja"] .section-tab{font-size:11px}
+}
 
 /* ---------- AI 드라마 · 영화 (YouTube links) ---------- */
 .vid-head{padding:16px; margin-bottom:12px; display:flex; flex-direction:column; gap:10px}
@@ -868,6 +873,7 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
 @media (max-width: 430px){
   .section-tab{font-size:11.5px; min-height:50px; padding:5px 1px}
   .section-tab .st-label{letter-spacing:-.03em}
+  html[lang="ja"] .section-tab{font-size:10.5px}
 }
 </style>
 </head>
@@ -956,7 +962,7 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
       <nav class="home-tabs" aria-label="메인 섹션" data-i18n-aria="메인 섹션">
         <div class="section-tabs" role="tablist" aria-label="AI 소설 · AI 드라마·영화 · 자유게시판 · 인기 순위 전환" data-i18n-aria="AI 소설 · AI 드라마·영화 · 자유게시판 · 인기 순위 전환">
           <button type="button" class="section-tab is-active" id="tabNovels" data-main-tab="novels" role="tab" aria-selected="true" aria-controls="panelNovels"><span class="st-ico" aria-hidden="true">📖</span><span class="st-label" data-i18n="AI 소설">AI 소설</span></button>
-          <button type="button" class="section-tab" id="tabVideos" data-main-tab="videos" role="tab" aria-selected="false" aria-controls="panelVideos"><span class="st-ico" aria-hidden="true">🎬</span><span class="st-label" data-i18n="드라마·영화">드라마·영화</span></button>
+          <button type="button" class="section-tab" id="tabVideos" data-main-tab="videos" role="tab" aria-selected="false" aria-controls="panelVideos"><span class="st-ico" aria-hidden="true">🎬</span><span class="st-label" data-i18n="AI 드라마·영화">AI 드라마·영화</span></button>
           <button type="button" class="section-tab" id="tabBoard" data-main-tab="board" role="tab" aria-selected="false" aria-controls="panelBoard"><span class="st-ico" aria-hidden="true">💬</span><span class="st-label" data-i18n="자유게시판">자유게시판</span></button>
           <button type="button" class="section-tab" id="tabRanking" data-main-tab="ranking" role="tab" aria-selected="false" aria-controls="panelRanking"><span class="st-ico" aria-hidden="true">🏆</span><span class="st-label" data-i18n="인기 순위">인기 순위</span></button>
         </div>
@@ -2225,7 +2231,7 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
 
     /* 💬 자유게시판 (Community) */
     'AI 소설 · AI 드라마·영화 · 자유게시판 · 인기 순위 전환': 'Switch between AI Novels, AI Drama & Film, Community, and Rankings',
-    '드라마·영화': 'Drama & Film',
+    'AI 드라마·영화': 'AI Drama & Film',
     '자유게시판': 'Community',
     '💬 자유게시판': '💬 Community',
     '자유': 'Free',
@@ -2722,7 +2728,7 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
     '로그아웃했어요. 익명 모드로 계속 이용할 수 있어요.': 'ログアウトしました。匿名モードで引き続き利用できます。',
     '로그아웃에 실패했어요.': 'ログアウトに失敗しました。',
     'AI 소설 · AI 드라마·영화 · 자유게시판 · 인기 순위 전환': 'AI小説・AIドラマ・映画・掲示板・人気ランキングの切替',
-    '드라마·영화': 'ドラマ・映画',
+    'AI 드라마·영화': 'AIドラマ・映画',
     '자유게시판': '掲示板',
     '💬 자유게시판': '💬 掲示板',
     '자유': '雑談',
@@ -3217,7 +3223,7 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
     '로그아웃했어요. 익명 모드로 계속 이용할 수 있어요.': '已退出登录。可以继续以匿名模式使用。',
     '로그아웃에 실패했어요.': '退出登录失败。',
     'AI 소설 · AI 드라마·영화 · 자유게시판 · 인기 순위 전환': '切换 AI 小说·AI 剧集·电影·自由论坛·人气排行',
-    '드라마·영화': '剧集·电影',
+    'AI 드라마·영화': 'AI剧集·电影',
     '자유게시판': '自由论坛',
     '💬 자유게시판': '💬 自由论坛',
     '자유': '闲聊',
@@ -3712,7 +3718,7 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
     '로그아웃했어요. 익명 모드로 계속 이용할 수 있어요.': 'Sesión cerrada. Puedes seguir usando el sitio de forma anónima.',
     '로그아웃에 실패했어요.': 'Error al cerrar sesión.',
     'AI 소설 · AI 드라마·영화 · 자유게시판 · 인기 순위 전환': 'Cambiar entre Novelas IA, Drama y cine IA, Foro y Ranking',
-    '드라마·영화': 'Drama y cine',
+    'AI 드라마·영화': 'Drama IA',
     '자유게시판': 'Foro',
     '💬 자유게시판': '💬 Foro',
     '자유': 'General',
