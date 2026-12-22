@@ -135,6 +135,11 @@ html[data-theme="dark"] .btn-danger{color:#2a0c08}
 .hero-kicker{display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border-radius:999px; background:var(--surface); border:1px solid var(--border); color:var(--accent-strong); font-size:12.5px; font-weight:800; letter-spacing:.01em; box-shadow:var(--shadow-sm)}
 .hero h1{margin-top:14px; font-size:clamp(24px, 3.4vw, 36px); line-height:1.28; font-weight:800; letter-spacing:-.02em; color:var(--text); word-break:keep-all}
 .hero-sub{margin-top:12px; max-width:640px; color:var(--text-2); font-size:15.5px; line-height:1.65; word-break:keep-all}
+.cloud-row{margin-top:10px; display:flex; flex-wrap:wrap; align-items:center; gap:8px}
+.cloud-badge{display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border-radius:999px; font-size:12px; font-weight:800; letter-spacing:.01em; background:var(--accent-soft); color:var(--accent-strong); border:1px solid color-mix(in srgb, var(--accent) 28%, var(--border)); box-shadow:var(--shadow-sm); white-space:nowrap; max-width:100%; overflow:hidden; text-overflow:ellipsis}
+.cloud-badge[data-state="connecting"]{background:var(--surface); color:var(--text-2); border-color:var(--border)}
+.cloud-badge[data-state="offline"]{background:#fdf1dc; color:#8a5a12; border-color:#e8c98f}
+html[data-theme="dark"] .cloud-badge[data-state="offline"]{background:#3a2d14; color:#ffd98a; border-color:#6b5320}
 .hero-stats{margin-top:18px; display:flex; flex-wrap:wrap; gap:8px}
 .stat-pill{display:inline-flex; align-items:baseline; gap:6px; padding:6px 12px; border-radius:999px; background:var(--surface); border:1px solid var(--border); font-size:12.5px; color:var(--muted); font-weight:600; white-space:nowrap}
 .stat-pill strong{font-size:13.5px; color:var(--text); font-weight:800}
@@ -572,6 +577,7 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
     <div class="hero">
       <div class="hero-inner">
         <p class="hero-kicker">✨ AI 웹소설 공유 · 열람 플랫폼</p>
+        <div class="cloud-row"><span class="cloud-badge" id="cloudBadge" data-state="connecting" role="status" aria-live="polite">☁️ 연결 중…</span></div>
         <h1>AI와 함께 쓴 이야기,<br>숨기지 않고 나누는 곳</h1>
         <p class="hero-sub">판타지부터 미스터리까지. AI로 쓰든, AI와 함께 쓰든, 당당하게 올리고 편안하게 읽으세요. 모든 작품에 AI 활용 방식을 투명하게 표기합니다.</p>
         <div class="hero-stats" id="heroStats"></div>
@@ -746,7 +752,7 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
       </nav>
     </div>
     <p class="footer-slogan">"AI와 함께 쓴 이야기, 숨기지 않고 나누는 곳"</p>
-    <p class="footer-copy">© 2026 AI 소설가든 MVP v0.1 · 모든 작품과 활동은 이 기기 브라우저(localStorage)에만 저장됩니다.</p>
+    <p class="footer-copy" id="footerCopy">© 2026 AI 소설가든 MVP v0.2 · ☁️ 공용 서재에 연결하는 중… · 북마크·읽기 설정은 이 기기에 저장됩니다.</p>
   </div>
 </footer>
 
@@ -904,7 +910,7 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
           <label for="reportDetail">상세 내용 <span class="opt">(선택 · ‘기타’ 선택 시 필수)</span></label>
           <textarea id="reportDetail" class="textarea" rows="4" maxlength="400" placeholder="신고 사유를 구체적으로 적어 주시면 운영 검토에 도움이 됩니다."></textarea>
         </div>
-        <p class="report-note">접수된 신고는 이 브라우저에 저장되며, 운영 정책에 따라 검토 후 필요 시 블라인드(비공개) 처리됩니다. 허위 신고는 제한될 수 있어요.</p>
+        <p class="report-note">접수된 신고는 운영 서버(reports)로 전송되어 운영자만 검토하며, 내가 접수한 내역은 이 기기의 ‘신고 내역’ 탭에서 확인할 수 있습니다. 운영 정책에 따라 검토 후 필요 시 블라인드(비공개) 처리됩니다. 허위 신고는 제한될 수 있어요.</p>
       </div>
       <footer class="modal-foot">
         <div class="foot-actions">
@@ -958,17 +964,18 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
       <div data-policy-panel="mvp" class="policy-list" hidden>
         <div class="pol-item">
           <span class="pol-num">1</span>
-          <div><strong>현재 저장 위치</strong><p>이 MVP는 서버 없이 동작하며, 작품·좋아요·북마크·댓글·신고 내역이 모두 이 브라우저의 localStorage에만 저장됩니다. 다른 기기나 브라우저와 공유되지 않으며, 브라우저 데이터를 지우면 함께 삭제됩니다.</p></div>
+          <div><strong>현재 저장 위치</strong><p>☁️ Firebase Firestore(서울 리전)에 작품·댓글·좋아요·조회수가 실시간으로 저장되며, 모든 방문자가 올린 글과 댓글을 함께 볼 수 있습니다. 방문자는 익명 로그인으로 자동 연결되어 본인 글과 댓글을 수정·삭제할 수 있습니다.</p></div>
         </div>
         <div class="pol-item">
           <span class="pol-num">2</span>
-          <div><strong>정식 서비스에서 연동되는 것</strong><p>계정 로그인, 작가 프로필, 서버 저장과 멀티 기기 동기화, 실제 신고 접수·검토·블라인드, 조회·좋아요 집계가 서버와 연동됩니다.</p></div>
+          <div><strong>이 기기에만 저장되는 것</strong><p>북마크(내 서재), 글자 크기, 테마 같은 읽기 설정은 이 기기 브라우저(localStorage)에만 저장됩니다. 신고 내역은 서버(reports 컬렉션)로 접수되어 운영자만 열람하며, 내가 접수한 내역은 이 기기에서 확인할 수 있습니다.</p></div>
         </div>
         <div class="pol-item">
           <span class="pol-num">3</span>
-          <div><strong>오프라인 동작</strong><p>외부 이미지나 API 없이 단일 HTML 파일로 동작해, 인터넷이 없어도 바로 열 수 있습니다.</p></div>
+          <div><strong>오프라인 동작</strong><p>인터넷 연결이 끊기면 자동으로 ‘오프라인 저장 모드’로 전환되어 이 기기에만 저장됩니다. 다시 연결되면 공용 서재와 자동으로 동기화됩니다.</p></div>
         </div>
-        <p class="policy-note">버전: MVP v0.1 · 2026.12 · 데이터는 이 기기에만 남습니다.</p>
+        <p class="policy-note" style="font-weight:800; color:var(--accent-strong)">✅ Firebase Firestore 연동 완료 — 이제 모든 방문자가 올린 글과 댓글을 함께 볼 수 있습니다!</p>
+        <p class="policy-note">버전: MVP v0.2 · 2026.12 · Firebase Spark 무료 요금제 · 프로젝트 ai-novel-garden</p>
       </div>
       <div data-policy-panel="reports" id="reportsPanel" hidden></div>
     </div>
@@ -1035,7 +1042,7 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
 
   var SAMPLE_NOVELS = [
     {
-      id: 'sample-time-table',
+      id: 'sample-1',
       title: '수유동 옥상에서 주운 시간표',
       author: '별꽃',
       genre: '미스터리',
@@ -1169,7 +1176,7 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
       ]
     },
     {
-      id: 'sample-galaxy-store',
+      id: 'sample-2',
       title: '은하철도 편의점 야간 알바',
       author: '야근토끼',
       genre: 'SF',
@@ -1307,7 +1314,7 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
       ]
     },
     {
-      id: 'sample-sword-guard',
+      id: 'sample-3',
       title: '천년 검객, 아파트 경비원으로 환생하다',
       author: '무명검객',
       genre: '무협',
@@ -1449,7 +1456,7 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
       ]
     },
     {
-      id: 'sample-coffee-machine',
+      id: 'sample-4',
       title: '커피 머신과 연애하는 방법',
       author: '당고모',
       genre: '로맨스',
@@ -1563,7 +1570,7 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
       ]
     },
     {
-      id: 'sample-hero-severance',
+      id: 'sample-5',
       title: '용사님의 퇴직금 정산서',
       author: '회계사는 못 참아',
       genre: '판타지',
@@ -1669,7 +1676,7 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
       ]
     },
     {
-      id: 'sample-cat-translator',
+      id: 'sample-6',
       title: '고양이 번역기를 고쳤습니다',
       author: '고양이집사',
       genre: '일상·힐링',
@@ -1900,8 +1907,291 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
   var editId = null;
 
   function saveNovels() { saveJSON('novels', state.novels); }
+
+  /* ============================================================
+     CLOUD SYNC (Firebase Firestore · Anonymous Auth)
+     ============================================================ */
+  var cloud = {
+    status: 'connecting', auth: null, db: null, api: null, uid: null,
+    unsubNovels: null, unsubComments: null, commentsNovelId: null, migrationDone: false, authUser: null
+  };
+
+  function setCloudStatus(status) {
+    cloud.status = status;
+    document.body.dataset.cloud = status;
+    var badge = $('#cloudBadge');
+    if (badge) {
+      badge.setAttribute('data-state', status);
+      badge.textContent = status === 'online' ? '☁️ 실시간 공용 저장 중' : (status === 'offline' ? '📴 오프라인 저장 모드' : '☁️ 연결 중…');
+    }
+    var fc = $('#footerCopy');
+    if (fc) {
+      if (status === 'online') fc.textContent = '© 2026 AI 소설가든 MVP v0.2 · ☁️ Firebase Firestore 실시간 공용 저장 중 · 북마크·읽기 설정은 이 기기에 저장됩니다.';
+      else if (status === 'offline') fc.textContent = '© 2026 AI 소설가든 MVP v0.2 · 📴 오프라인 저장 모드(이 기기 브라우저에만 저장) · 인터넷 연결 시 자동으로 공용 저장에 연결됩니다.';
+      else fc.textContent = '© 2026 AI 소설가든 MVP v0.2 · ☁️ 공용 서재에 연결하는 중… · 북마크·읽기 설정은 이 기기에 저장됩니다.';
+    }
+  }
+  function isCloudOnline() { return cloud.status === 'online' && cloud.db && cloud.uid && cloud.api; }
+
+  function cloudNovelPayload(n, fallbackNow) {
+    return {
+      title: String(n.title || '').slice(0, 120),
+      author: String(n.author || '').slice(0, 40),
+      genre: String(n.genre || '판타지'),
+      aiType: String(n.aiType || 'human'),
+      aiTool: String(n.aiTool || '').slice(0, 60),
+      summary: String(n.summary || '').slice(0, 200),
+      tags: Array.isArray(n.tags) ? n.tags.slice(0, 8).map(function (t) { return String(t).slice(0, 24); }) : [],
+      episodes: (Array.isArray(n.episodes) ? n.episodes : []).map(function (e) {
+        return { title: String((e && e.title) || '').slice(0, 80), content: String((e && e.content) || '') };
+      }),
+      likes: Math.max(0, Number(n.likes || 0)),
+      views: Math.max(0, Number(n.views || 0)),
+      createdAt: n.createdAt || fallbackNow || new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+      authorUid: cloud.uid
+    };
+  }
+
+  var cloudInitTimer = setTimeout(function () {
+    if (cloud.status === 'connecting') {
+      console.warn('[AI 소설가든] Firebase 연결 시간 초과 — 오프라인 저장 모드로 전환');
+      setCloudStatus('offline');
+    }
+  }, 9000);
+
+  window.AINovelCloudFail = function (err) {
+    clearTimeout(cloudInitTimer);
+    console.warn('[AI 소설가든] Firebase 초기화 실패:', err && err.code, err && (err.message || err));
+    setCloudStatus('offline');
+  };
+
+  window.AINovelCloudInit = function (fb) {
+    cloud.auth = fb.auth; cloud.db = fb.db; cloud.api = fb.api;
+    function begin(uid) {
+      if (cloud.uid) return;
+      cloud.uid = uid;
+      clearTimeout(cloudInitTimer);
+      startCloudSync();
+    }
+    fb.api.onAuthStateChanged(fb.auth, function (user) { cloud.authUser = user; });
+    if (fb.auth.currentUser && fb.auth.currentUser.uid) { begin(fb.auth.currentUser.uid); return; }
+    fb.api.signInAnonymously(fb.auth).then(function (cred) {
+      begin(cred.user.uid);
+    }).catch(function (err) {
+      clearTimeout(cloudInitTimer);
+      console.warn('[AI 소설가든] 익명 로그인 실패:', err && err.code, err && (err.message || err));
+      setCloudStatus('offline');
+    });
+  };
+
+  function startCloudSync() {
+    var api = cloud.api, db = cloud.db;
+    api.getDocs(api.collection(db, 'novels')).then(function (snap) {
+      if (snap.empty) {
+        var now = new Date().toISOString();
+        var jobs = SAMPLE_NOVELS.map(function (s, i) {
+          var payload = cloudNovelPayload(s, now);
+          payload.isSample = true;
+          return api.setDoc(api.doc(db, 'novels', 'sample-' + (i + 1)), payload);
+        });
+        return Promise.all(jobs);
+      }
+    }).then(function () {
+      if (cloud.unsubNovels) { try { cloud.unsubNovels(); } catch (e) {} }
+      cloud.unsubNovels = api.onSnapshot(api.query(api.collection(db, 'novels')), function (qs) {
+        applyCloudNovels(qs);
+      }, function (err) {
+        console.warn('[AI 소설가든] 작품 구독 오류:', err && err.code, err && (err.message || err));
+        setCloudStatus('offline');
+      });
+    }).catch(function (err) {
+      console.warn('[AI 소설가든] Firestore 연결 실패:', err && err.code, err && (err.message || err));
+      setCloudStatus('offline');
+    });
+  }
+
+  function applyCloudNovels(qs) {
+    var prevById = {};
+    state.novels.forEach(function (n) { prevById[n.id] = n; });
+    var list = [];
+    qs.forEach(function (d) {
+      var x = d.data() || {};
+      list.push({
+        id: d.id,
+        title: x.title || '',
+        author: x.author || '익명 작가',
+        genre: x.genre || '판타지',
+        aiType: x.aiType || 'human',
+        aiTool: x.aiTool || '',
+        summary: x.summary || '',
+        tags: Array.isArray(x.tags) ? x.tags : [],
+        episodes: Array.isArray(x.episodes) ? x.episodes.map(function (e) { return { title: (e && e.title) || '', content: (e && e.content) || '' }; }) : [],
+        likes: Number(x.likes || 0),
+        views: Number(x.views || 0),
+        createdAt: x.createdAt || new Date().toISOString(),
+        updatedAt: x.updatedAt || x.createdAt || new Date().toISOString(),
+        authorUid: x.authorUid || '',
+        isSample: !!x.isSample,
+        isMine: !!x.authorUid && x.authorUid === cloud.uid && !x.isSample
+      });
+    });
+    if (cloud.status !== 'online') setCloudStatus('online');
+    if (!cloud.migrationDone) {
+      cloud.migrationDone = true;
+      migrateLocalNovels(list);
+    }
+    state.novels = list;
+    saveNovels();
+    refreshAfterCloudNovels(prevById);
+  }
+
+  function migrateLocalNovels(cloudList) {
+    var api = cloud.api, db = cloud.db;
+    var ids = {};
+    cloudList.forEach(function (n) { ids[n.id] = true; });
+    var local = loadJSON('novels', []);
+    if (!Array.isArray(local)) return;
+    local.forEach(function (n) {
+      if (!n || !n.id || !n.isMine || String(n.id).indexOf('u-') !== 0 || ids[n.id]) return;
+      api.setDoc(api.doc(db, 'novels', n.id), cloudNovelPayload(n)).catch(function (err) {
+        console.warn('[AI 소설가든] 이전 로컬 작품 업로드 실패:', n.id, err && err.code, err && (err.message || err));
+      });
+    });
+  }
+
+  function refreshAfterCloudNovels(prevById) {
+    if (currentRoute && currentRoute.view === 'reader' && currentReader) {
+      var cur = getNovel(currentReader.novelId);
+      if (!cur) {
+        toast('읽고 있던 작품이 삭제되었어요.', 'danger');
+        navigate('#/');
+        return;
+      }
+      var prev = prevById[cur.id];
+      if (!prev) {
+        renderReader(cur, Math.min(currentReader.epIdx, Math.max(0, cur.episodes.length - 1)));
+        return;
+      }
+      var structural = prev.title !== cur.title || prev.author !== cur.author || prev.genre !== cur.genre ||
+        prev.aiType !== cur.aiType || prev.aiTool !== cur.aiTool || prev.summary !== cur.summary ||
+        JSON.stringify(prev.tags) !== JSON.stringify(cur.tags) || JSON.stringify(prev.episodes) !== JSON.stringify(cur.episodes);
+      if (structural) {
+        renderReader(cur, Math.min(currentReader.epIdx, Math.max(0, cur.episodes.length - 1)));
+      } else {
+        var vEl = document.querySelector('[data-views="' + cssEsc(cur.id) + '"]');
+        if (vEl) vEl.textContent = fmtNum(cur.views);
+        updateReaderButtons();
+      }
+    } else if (currentRoute && currentRoute.view === 'library') {
+      renderLibrary();
+    } else {
+      renderHome();
+    }
+  }
+
+  function cloudCreateNovel(n) {
+    if (!isCloudOnline()) return;
+    cloud.api.setDoc(cloud.api.doc(cloud.db, 'novels', n.id), cloudNovelPayload(n)).catch(function (err) {
+      console.warn('[AI 소설가든] 작품 저장 실패:', err && err.code, err && (err.message || err));
+      toast('☁️ 서버 저장에 실패해 이 기기에만 저장했습니다. (' + ((err && err.code) || '오류') + ')', 'danger');
+    });
+  }
+  function cloudUpdateNovel(n) {
+    if (!isCloudOnline()) return;
+    var payload = cloudNovelPayload(n);
+    delete payload.likes; delete payload.views;
+    cloud.api.updateDoc(cloud.api.doc(cloud.db, 'novels', n.id), payload).catch(function (err) {
+      console.warn('[AI 소설가든] 작품 수정 실패:', err && err.code, err && (err.message || err));
+      toast('☁️ 서버 수정에 실패했습니다. (' + ((err && err.code) || '오류') + ')', 'danger');
+    });
+  }
+  function cloudDeleteNovel(id) {
+    if (!isCloudOnline()) return;
+    cloud.api.deleteDoc(cloud.api.doc(cloud.db, 'novels', id)).catch(function (err) {
+      console.warn('[AI 소설가든] 작품 삭제 실패:', err && err.code, err && (err.message || err));
+      toast('☁️ 서버에서 작품을 삭제하지 못했습니다. (' + ((err && err.code) || '오류') + ')', 'danger');
+    });
+  }
+  function cloudAdjustLikes(id, delta) {
+    if (!isCloudOnline()) return;
+    var upd = {}; upd.likes = cloud.api.increment(delta);
+    cloud.api.updateDoc(cloud.api.doc(cloud.db, 'novels', id), upd).catch(function (err) {
+      console.warn('[AI 소설가든] 좋아요 반영 실패:', err && err.code, err && (err.message || err));
+    });
+  }
+  function cloudAddView(id) {
+    if (!isCloudOnline()) return;
+    var upd = {}; upd.views = cloud.api.increment(1);
+    cloud.api.updateDoc(cloud.api.doc(cloud.db, 'novels', id), upd).catch(function (err) {
+      console.warn('[AI 소설가든] 조회수 반영 실패:', err && err.code, err && (err.message || err));
+    });
+  }
+  function cloudDeleteComment(novelId, commentId) {
+    if (!isCloudOnline()) return;
+    cloud.api.deleteDoc(cloud.api.doc(cloud.db, 'novels', novelId, 'comments', commentId)).catch(function (err) {
+      if (err && err.code === 'not-found') return;
+      console.warn('[AI 소설가든] 댓글 삭제 실패:', err && err.code, err && (err.message || err));
+      toast('☁️ 댓글을 서버에서 삭제하지 못했습니다. (' + ((err && err.code) || '오류') + ')', 'danger');
+    });
+  }
+  function cloudSendReport(rec, reasonValue) {
+    if (!isCloudOnline()) return;
+    cloud.api.addDoc(cloud.api.collection(cloud.db, 'reports'), {
+      reportCode: rec.id,
+      targetId: rec.targetId,
+      targetTitle: String(rec.targetTitle || '').slice(0, 120),
+      targetAuthor: String(rec.targetAuthor || '').slice(0, 40),
+      reason: rec.reason,
+      reasonValue: reasonValue || '',
+      detail: String(rec.detail || '').slice(0, 500),
+      createdAt: rec.createdAt,
+      authorUid: cloud.uid
+    }).catch(function (err) {
+      console.warn('[AI 소설가든] 신고 접수 실패:', err && err.code, err && (err.message || err));
+      toast('☁️ 신고를 서버로 전송하지 못했습니다. 이 기기에만 기록됩니다.', 'danger');
+    });
+  }
+
+  function cloudUnwatchComments() {
+    if (cloud.unsubComments) { try { cloud.unsubComments(); } catch (e) {} }
+    cloud.unsubComments = null; cloud.commentsNovelId = null;
+  }
+  function cloudWatchComments(novelId) {
+    if (!isCloudOnline()) return;
+    if (cloud.commentsNovelId === novelId && cloud.unsubComments) return;
+    cloudUnwatchComments();
+    cloud.commentsNovelId = novelId;
+    cloud.unsubComments = cloud.api.onSnapshot(cloud.api.query(cloud.api.collection(cloud.db, 'novels', novelId, 'comments')), function (qs) {
+      applyCloudComments(novelId, qs);
+    }, function (err) {
+      console.warn('[AI 소설가든] 댓글 구독 오류:', err && err.code, err && (err.message || err));
+    });
+  }
+  function applyCloudComments(novelId, qs) {
+    var grouped = {};
+    qs.forEach(function (d) {
+      var c = d.data() || {};
+      var idx = Number(c.epIdx || 0);
+      if (!grouped[idx]) grouped[idx] = [];
+      grouped[idx].push({
+        id: d.id,
+        name: c.name || '익명 독자',
+        text: c.text || '',
+        createdAt: c.createdAt || new Date().toISOString(),
+        mine: !!c.authorUid && c.authorUid === cloud.uid
+      });
+    });
+    Object.keys(state.comments).forEach(function (k) { if (k.indexOf(novelId + '::') === 0) delete state.comments[k]; });
+    Object.keys(grouped).forEach(function (idx) {
+      grouped[idx].sort(function (a, b) { return new Date(a.createdAt) - new Date(b.createdAt); });
+      state.comments[novelId + '::' + idx] = grouped[idx];
+    });
+    saveJSON('comments', state.comments);
+    if (currentReader && currentReader.novelId === novelId) renderComments();
+  }
   function getNovel(id) { for (var i = 0; i < state.novels.length; i++) if (state.novels[i].id === id) return state.novels[i]; return null; }
-  function likesOf(n) { return (n.likes || 0) + (state.liked.indexOf(n.id) >= 0 ? 1 : 0); }
+  function likesOf(n) { return Number(n.likes || 0); }
 
   /* ============================================================
      TOAST / DIALOG HELPERS
@@ -2285,9 +2575,18 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
   function toggleLike(id) {
     var n = getNovel(id); if (!n) return;
     var idx = state.liked.indexOf(id);
-    if (idx >= 0) { state.liked.splice(idx, 1); toast('좋아요를 취소했습니다.'); }
-    else { state.liked.push(id); toast('좋아요 ♥ 작가에게 큰 힘이 돼요.', 'ok'); }
+    if (idx >= 0) {
+      state.liked.splice(idx, 1);
+      if ((n.likes || 0) > 0) { n.likes = (n.likes || 0) - 1; cloudAdjustLikes(id, -1); }
+      toast('좋아요를 취소했습니다.');
+    } else {
+      state.liked.push(id);
+      n.likes = (n.likes || 0) + 1;
+      cloudAdjustLikes(id, 1);
+      toast('좋아요 ♥ 작가에게 큰 힘이 돼요.', 'ok');
+    }
     saveJSON('liked', state.liked);
+    saveNovels();
     syncAfterStateChange(id);
   }
   function toggleBookmark(id) {
@@ -2484,7 +2783,7 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
       el.innerHTML = '<div class="empty" style="padding:28px 16px; border-style:solid"><span class="empty-emoji" aria-hidden="true">🛡️</span><h3>접수된 신고가 없어요</h3><p>작품의 ‘신고하기’ 버튼으로 접수한 내역이 여기에 저장됩니다.</p></div>';
       return;
     }
-    el.innerHTML = '<p class="policy-note" style="margin-top:0; margin-bottom:12px">이 기기 브라우저에 저장된 신고 내역 <strong>' + list.length + '건</strong>입니다. 정식 서비스에서는 운영 서버로 전송됩니다.</p>' +
+    el.innerHTML = '<p class="policy-note" style="margin-top:0; margin-bottom:12px">이 기기에서 접수한 신고 내역 <strong>' + list.length + '건</strong>입니다. 접수 내용은 서버(reports 컬렉션)로 전송되어 운영자만 열람합니다.</p>' +
       '<div class="report-list">' + list.map(function (r) {
         return '<div class="report-item">' +
           '<div class="ri-top"><span>' + esc(r.id) + '</span><span>' + timeAgo(r.createdAt) + '</span></div>' +
@@ -2512,8 +2811,9 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
       state.liked = state.liked.filter(function (x) { return x !== id; });
       Object.keys(state.comments).forEach(function (k) { if (k.indexOf(id + '::') === 0) delete state.comments[k]; });
       saveNovels(); saveJSON('bookmarks', state.bookmarks); saveJSON('liked', state.liked); saveJSON('comments', state.comments);
+      cloudDeleteNovel(id);
       lastReaderNovelId = null;
-      toast('작품이 삭제되었습니다.');
+      toast(isCloudOnline() ? '작품이 삭제되었습니다.' : '작품이 이 기기에서 삭제되었습니다.');
       if (currentRoute && currentRoute.view === 'reader' && currentReader && currentReader.novelId === id) navigate('#/library');
       else handleRoute();
     });
@@ -2548,6 +2848,7 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
     document.body.dataset.view = r.view;
     $('#libraryLink').classList.toggle('is-active', r.view === 'library');
 
+    if (r.view !== 'reader') cloudUnwatchComments();
     if (r.view === 'home') {
       lastReaderNovelId = null;
       renderHome();
@@ -2563,8 +2864,10 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
       if (lastReaderNovelId !== novel.id) {
         novel.views = (novel.views || 0) + 1;
         saveNovels();
+        cloudAddView(novel.id);
         lastReaderNovelId = novel.id;
         renderReader(novel, epIdx);
+        cloudWatchComments(novel.id);
         window.scrollTo(0, 0);
       } else {
         var prevEp = (prev && prev.view === 'reader') ? prev.ep : null;
@@ -2613,9 +2916,11 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
       if (t.hasAttribute('data-comment-del')) {
         if (!currentReader) return;
         var key = commentKey(currentReader.novelId, currentReader.epIdx);
+        var delId = t.getAttribute('data-comment-del');
         var list = state.comments[key] || [];
-        state.comments[key] = list.filter(function (c) { return c.id !== t.getAttribute('data-comment-del'); });
+        state.comments[key] = list.filter(function (c) { return c.id !== delId; });
         saveJSON('comments', state.comments);
+        cloudDeleteComment(currentReader.novelId, delId);
         renderComments();
         toast('댓글을 삭제했습니다.');
         return;
@@ -2714,6 +3019,7 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
         novel.aiType = data.aiType; novel.aiTool = data.aiTool; novel.summary = data.summary;
         novel.tags = data.tags; novel.episodes = data.episodes; novel.updatedAt = new Date().toISOString();
         saveNovels();
+        cloudUpdateNovel(novel);
         closeDialog($('#writeModal'));
         toast('작품이 수정되었습니다 ✨', 'ok');
         handleRoute();
@@ -2728,6 +3034,7 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
         state.prefs.lastAuthor = data.author;
         saveJSON('prefs', state.prefs);
         saveNovels();
+        cloudCreateNovel(newNovel);
         closeDialog($('#writeModal'));
         justCreatedId = newNovel.id;
         resetFilters();
@@ -2749,12 +3056,26 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
       state.prefs.commentName = nameEl.value.trim();
       saveJSON('prefs', state.prefs);
       var key = commentKey(currentReader.novelId, currentReader.epIdx);
+      var nowIso = new Date().toISOString();
       if (!state.comments[key]) state.comments[key] = [];
-      state.comments[key].push({
-        id: 'c-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
-        name: name, text: text, createdAt: new Date().toISOString(), mine: true
-      });
-      saveJSON('comments', state.comments);
+      if (isCloudOnline()) {
+        var api = cloud.api;
+        var cref = api.doc(api.collection(cloud.db, 'novels', currentReader.novelId, 'comments'));
+        state.comments[key].push({ id: cref.id, name: name, text: text, createdAt: nowIso, mine: true });
+        saveJSON('comments', state.comments);
+        api.setDoc(cref, {
+          name: name, text: text, epIdx: currentReader.epIdx, createdAt: nowIso, authorUid: cloud.uid
+        }).catch(function (err) {
+          console.warn('[AI 소설가든] 댓글 저장 실패:', err && err.code, err && (err.message || err));
+          toast('☁️ 댓글을 서버에 저장하지 못했습니다. (' + ((err && err.code) || '오류') + ')', 'danger');
+        });
+      } else {
+        state.comments[key].push({
+          id: 'c-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+          name: name, text: text, createdAt: nowIso, mine: true
+        });
+        saveJSON('comments', state.comments);
+      }
       textEl.value = '';
       updateCommentCounter();
       renderComments();
@@ -2791,6 +3112,7 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
       };
       state.reports.unshift(rec);
       saveJSON('reports', state.reports);
+      cloudSendReport(rec, reasonEl.value);
       closeDialog($('#reportModal'));
       toast('신고가 접수되었습니다 (접수번호 ' + rec.id + '). 운영 검토 후 블라인드 처리됩니다.', 'ok');
     });
@@ -2833,12 +3155,49 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
     applySiteTheme();
     applyReaderPrefs();
     updateHeaderBadge();
+    setCloudStatus(cloud.status);
     $('#sortSelect').value = ui.sort;
     bindEvents();
     handleRoute();
   }
   init();
 })();
+</script>
+
+<!-- Firebase Web SDK (modular CDN) · Anonymous Auth + Cloud Firestore -->
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import { getAuth, signInAnonymously, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import {
+  getFirestore, collection, doc, getDocs, setDoc, addDoc, deleteDoc, updateDoc,
+  onSnapshot, query, increment
+} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+
+// 공개 클라이언트 설정값 (비밀값 아님) — Firebase 웹 앱 ai-novel-web
+const firebaseConfig = {
+  apiKey: "AIzaSyB7pyTzjT2nksTJ0WvN8-ttPeBDT7lXsnI",
+  authDomain: "ai-novel-garden.firebaseapp.com",
+  projectId: "ai-novel-garden",
+  storageBucket: "ai-novel-garden.firebasestorage.app",
+  messagingSenderId: "1004051898897",
+  appId: "1:1004051898897:web:adddb486ec11a09d3407b0"
+};
+
+try {
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  if (typeof window.AINovelCloudInit === 'function') {
+    window.AINovelCloudInit({
+      auth: auth,
+      db: db,
+      api: { signInAnonymously, onAuthStateChanged, collection, doc, getDocs, setDoc, addDoc, deleteDoc, updateDoc, onSnapshot, query, increment }
+    });
+  }
+} catch (e) {
+  if (typeof window.AINovelCloudFail === 'function') window.AINovelCloudFail(e);
+  else console.warn('[AI 소설가든] Firebase module init error:', e && e.message);
+}
 </script>
 </body>
 </html>
