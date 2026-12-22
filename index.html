@@ -652,6 +652,7 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
   .lang-toggle .lt-flag{font-size:15px}
   .lang-toggle .lt-caret{margin-left:0}
   .lang-menu{min-width:156px}
+  .translate-tip{font-size:11.5px; padding:7px 10px; margin:-2px 0 12px; line-height:1.45}
 }
 @media (max-width: 520px){
   .brand{gap:0}
@@ -663,6 +664,7 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
 
 /* ---------- Main section tabs ---------- */
 .home-tabs{margin:0 0 14px}
+.translate-tip{margin:-4px 0 14px; padding:8px 12px; border-radius:11px; background:var(--accent-soft); border:1px solid color-mix(in srgb, var(--accent) 22%, transparent); color:var(--accent-strong); font-size:12.5px; font-weight:600; line-height:1.5; text-align:center; word-break:keep-all; overflow-wrap:anywhere}
 .section-tabs{display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:6px; padding:6px; border-radius:16px; background:var(--surface); border:1px solid var(--border); box-shadow:var(--shadow-sm)}
 .section-tab{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:56px; padding:6px 4px; border-radius:11px; font-size:13.5px; font-weight:800; color:var(--text-2); line-height:1.25; text-align:center; word-break:keep-all; transition:background-color .14s, color .14s, box-shadow .14s}
 .section-tab:hover{background:var(--surface-2); color:var(--text)}
@@ -929,6 +931,7 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
           <button type="button" class="section-tab" id="tabRanking" data-main-tab="ranking" role="tab" aria-selected="false" aria-controls="panelRanking"><span class="st-ico" aria-hidden="true">🏆</span><span class="st-label" data-i18n="인기 순위">인기 순위</span></button>
         </div>
       </nav>
+      <p class="translate-tip" id="translateTip" role="note" data-i18n="🌐 다른 언어 작품은 작품·게시글 안의 'Google 번역' 버튼으로 바로 읽어 보세요!">🌐 다른 언어 작품은 작품·게시글 안의 'Google 번역' 버튼으로 바로 읽어 보세요!</p>
       <div id="panelNovels" class="home-panel" role="tabpanel" aria-labelledby="tabNovels">
       <div class="controls card">
         <div class="controls-top">
@@ -2223,7 +2226,8 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
     '🇰🇷 한국어 (ko)': '🇰🇷 Korean (ko)',
     '한국어': 'Korean',
     '자동 감지 결과': 'Auto-detected',
-    '언어 선택': 'Select language'
+    '언어 선택': 'Select language',
+    '🌐 다른 언어 작품은 작품·게시글 안의 \'Google 번역\' 버튼으로 바로 읽어 보세요!': '🌐 Tip: Tap "Translate" inside any novel or post to read it in your language via Google Translate.'
   };
 
   /* JA — 日本語 (한국어 원문 키 기준) */
@@ -2695,7 +2699,8 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
     '🇰🇷 한국어 (ko)': '🇰🇷 韓国語 (ko)',
     '한국어': '韓国語',
     '자동 감지 결과': '自動検出結果',
-    '언어 선택': '言語を選択'
+    '언어 선택': '言語を選択',
+    '🌐 다른 언어 작품은 작품·게시글 안의 \'Google 번역\' 버튼으로 바로 읽어 보세요!': '🌐 ヒント：他の言語の作品・投稿は、各ページの「翻訳」ボタンで Google 翻訳から読めます。'
   };
 
   /* ZH — 中文（简体，한국어 원문 키 기준） */
@@ -3167,7 +3172,8 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
     '🇰🇷 한국어 (ko)': '🇰🇷 韩语 (ko)',
     '한국어': '韩语',
     '자동 감지 결과': '自动检测结果',
-    '언어 선택': '选择语言'
+    '언어 선택': '选择语言',
+    '🌐 다른 언어 작품은 작품·게시글 안의 \'Google 번역\' 버튼으로 바로 읽어 보세요!': '🌐 提示：其他语言的作品与帖子，点击页面内的“翻译”按钮即可用 Google 翻译阅读。'
   };
 
   /* ES — Español (claves en coreano) */
@@ -3639,7 +3645,8 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
     '🇰🇷 한국어 (ko)': '🇰🇷 Coreano (ko)',
     '한국어': 'Coreano',
     '자동 감지 결과': 'Resultado de la detección automática',
-    '언어 선택': 'Seleccionar idioma'
+    '언어 선택': 'Seleccionar idioma',
+    '🌐 다른 언어 작품은 작품·게시글 안의 \'Google 번역\' 버튼으로 바로 읽어 보세요!': '🌐 Consejo: Usa el botón "Traducir" en cada novela o publicación para leerla con Google Translate.'
   };
 
   var LANGS = ['ko', 'en', 'ja', 'zh', 'es'];
