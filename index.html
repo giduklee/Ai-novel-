@@ -123,6 +123,44 @@ html[data-theme="dark"] .btn-danger{color:#2a0c08}
 .lib-count{display:inline-flex; align-items:center; justify-content:center; min-width:20px; height:20px; padding:0 5px; border-radius:999px; background:var(--accent-soft); color:var(--accent-strong); font-size:11.5px; font-weight:800; line-height:1}
 .lib-link.is-active{background:var(--accent-soft); color:var(--accent-strong)}
 
+/* ---------- Google Auth (선택적 로그인) ---------- */
+.auth-wrap{position:relative; display:inline-flex; align-items:center}
+.auth-btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; height:40px; padding:0 12px; border-radius:12px; border:1px solid var(--border-strong); background:var(--surface); color:var(--text); font-size:13.5px; font-weight:700; white-space:nowrap; transition:border-color .15s, background-color .15s, color .15s}
+.auth-btn:hover{border-color:var(--accent); color:var(--accent-strong); background:var(--accent-soft)}
+.auth-btn.is-busy{opacity:.6; pointer-events:none}
+.auth-g{display:inline-flex; width:17px; height:17px; flex:0 0 auto}
+.auth-g svg{width:17px; height:17px}
+.auth-profile{display:inline-flex; align-items:center; gap:6px; height:40px; padding:0 9px 0 5px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--text); font-size:13.5px; font-weight:700; white-space:nowrap; max-width:150px; transition:border-color .15s, background-color .15s}
+.auth-profile:hover{border-color:var(--accent); background:var(--accent-soft)}
+.auth-profile[hidden], .auth-btn[hidden]{display:none}
+.auth-avatar-wrap{position:relative; display:inline-flex; width:30px; height:30px; flex:0 0 auto}
+.auth-avatar-fallback{position:absolute; inset:0; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; background:var(--accent); color:#fff; font-size:13px; font-weight:800; line-height:1}
+.auth-avatar{position:absolute; inset:0; width:100%; height:100%; border-radius:50%; object-fit:cover; border:1px solid var(--border); background:var(--surface)}
+.auth-name{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0}
+.auth-caret{flex:0 0 auto; color:var(--muted); display:inline-flex}
+.auth-menu{position:absolute; top:calc(100% + 8px); right:0; width:min(288px, calc(100vw - 24px)); background:var(--surface); border:1px solid var(--border); border-radius:16px; box-shadow:var(--shadow-lg); padding:10px; z-index:70; color:var(--text)}
+.auth-menu[hidden]{display:none}
+.auth-menu-head{display:flex; align-items:center; gap:10px; padding:6px 6px 10px; border-bottom:1px solid var(--border)}
+.auth-menu-head .auth-avatar-wrap{width:38px; height:38px}
+.auth-menu-head .auth-avatar-fallback{font-size:15px}
+.auth-menu-id{min-width:0; display:flex; flex-direction:column; gap:1px}
+.auth-menu-id strong{font-size:14px; font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.auth-menu-id span{font-size:12px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.auth-menu-list{display:flex; flex-direction:column; gap:2px; padding-top:8px}
+.auth-menu-item{display:flex; align-items:center; gap:8px; width:100%; padding:9px 10px; border-radius:10px; font-size:13.5px; font-weight:700; color:var(--text); text-align:left; text-decoration:none}
+.auth-menu-item:hover{background:var(--surface-2)}
+.auth-menu-item .ico-slot{display:inline-flex; color:var(--muted)}
+.auth-menu-item.danger{color:var(--danger)}
+.auth-menu-item.danger .ico-slot{color:var(--danger)}
+.auth-menu-sep{height:1px; background:var(--border); margin:6px 2px}
+.auth-my-list{display:flex; flex-direction:column; gap:10px}
+.auth-my-sec h4{font-size:12.5px; font-weight:800; color:var(--muted); margin:0 0 6px; letter-spacing:.02em}
+.auth-my-item{display:flex; align-items:center; gap:8px; width:100%; padding:10px 12px; border-radius:11px; border:1px solid var(--border); background:var(--bg); font-size:13.5px; font-weight:700; text-align:left; color:var(--text)}
+.auth-my-item:hover{border-color:var(--accent); background:var(--accent-soft)}
+.auth-my-item span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.auth-my-item small{margin-left:auto; flex:0 0 auto; color:var(--muted); font-size:11.5px; font-weight:700}
+.auth-my-empty{font-size:13px; color:var(--muted); padding:10px 4px; line-height:1.55}
+
 /* ---------- Hero ---------- */
 .hero{
   position:relative; overflow:hidden;
@@ -555,6 +593,10 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
   .lib-link .lib-count{position:absolute; top:0; right:-1px; min-width:16px; height:16px; font-size:10px; padding:0 3px}
   .icon-btn{width:38px; height:38px}
   .header-write{height:38px; padding:0 11px; font-size:13px}
+  .auth-btn{width:38px; height:38px; padding:0}
+  .auth-btn .auth-btn-label{display:none}
+  .auth-profile{height:38px; padding:0 4px; max-width:38px}
+  .auth-profile .auth-name, .auth-profile .auth-caret{display:none}
 }
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001ms !important; transition-duration:.001ms !important}
@@ -700,6 +742,29 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
       </a>
       <button type="button" class="icon-btn" id="themeToggle" aria-label="다크 모드로 전환"></button>
       <button type="button" class="btn btn-primary header-write" id="writeBtn"><span id="writeBtnIcon"></span><span id="writeBtnLabel">글 올리기</span></button>
+      <div class="auth-wrap" id="authWrap">
+        <button type="button" class="auth-btn" id="authLoginBtn" aria-label="Google 로그인 (선택)" title="Google 로그인 (선택)">
+          <span class="auth-g" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.3 4.2-4.2 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>
+          <span class="auth-btn-label">로그인</span>
+        </button>
+        <button type="button" class="auth-profile" id="authProfileBtn" aria-haspopup="true" aria-expanded="false" aria-label="내 계정 메뉴" hidden>
+          <span id="authAvatarSlot"></span>
+          <span class="auth-name" id="authName"></span>
+          <span class="auth-caret" id="authCaret" aria-hidden="true"></span>
+        </button>
+        <div class="auth-menu" id="authMenu" role="menu" aria-label="계정 메뉴" hidden>
+          <div class="auth-menu-head">
+            <span id="authMenuAvatar"></span>
+            <div class="auth-menu-id"><strong id="authMenuName"></strong><span id="authMenuEmail"></span></div>
+          </div>
+          <div class="auth-menu-list">
+            <a class="auth-menu-item" id="authMenuLibrary" href="#/library" role="menuitem"><span class="ico-slot" id="authMenuLibIcon"></span><span>내 서재</span></a>
+            <button type="button" class="auth-menu-item" id="authMenuMyWorks" role="menuitem"><span class="ico-slot" id="authMenuWorksIcon"></span><span>내 글·영상 보기</span></button>
+            <div class="auth-menu-sep"></div>
+            <button type="button" class="auth-menu-item danger" id="authLogoutBtn" role="menuitem"><span class="ico-slot" id="authLogoutIcon"></span><span>로그아웃</span></button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </header>
@@ -955,6 +1020,7 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
         <button type="button" class="link-btn" data-open-policy="policy">AI 창작물 정책 안내</button>
         <button type="button" class="link-btn" data-open-policy="mvp">MVP 안내</button>
         <button type="button" class="link-btn" data-open-policy="reports">신고 접수 내역</button>
+        <button type="button" class="link-btn" data-open-privacy>개인정보처리방침</button>
       </nav>
     </div>
     <p class="footer-slogan">"AI와 함께 쓴 이야기, 숨기지 않고 나누는 곳"</p>
@@ -1185,6 +1251,71 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
       </div>
       <div data-policy-panel="reports" id="reportsPanel" hidden></div>
     </div>
+  </div>
+</dialog>
+
+<!-- ============ PRIVACY MODAL ============ -->
+<dialog class="modal" id="privacyModal" aria-labelledby="privacyTitle">
+  <div class="modal-card">
+    <header class="modal-head">
+      <div>
+        <p class="modal-kicker">🔒 개인정보</p>
+        <h2 id="privacyTitle">개인정보처리방침</h2>
+      </div>
+      <button type="button" class="icon-btn" data-close-dialog aria-label="닫기"></button>
+    </header>
+    <div class="modal-body">
+      <div class="policy-list">
+        <p class="policy-note" style="margin-top:0">AI 소설가든은 <strong>선택적 Google 로그인</strong>을 제공하며, 아래와 같이 개인정보를 최소한으로만 처리합니다. 로그인하지 않아도(익명 이용) 소설·영상 보기, 좋아요, 댓글, 글·영상 올리기를 모두 이용할 수 있습니다.</p>
+        <div class="pol-item">
+          <span class="pol-num">1</span>
+          <div><strong>수집 항목 — Google 로그인 시에만</strong><p>이름(표시 이름), 이메일 주소, 프로필 사진 URL을 Google 계정에서 제공받습니다. 이 정보는 로그인한 본인임을 확인하고 계정 메뉴를 보여 주는 <strong>로그인 목적 외에는 사용하지 않으며</strong>, 이메일은 공개 글·영상·댓글에 절대 노출되지 않습니다. Google 비밀번호는 수집하지 않습니다.</p></div>
+        </div>
+        <div class="pol-item">
+          <span class="pol-num">2</span>
+          <div><strong>저장 위치</strong><p>Google Firebase의 인증(Authentication) 및 Cloud Firestore에 저장되며, 데이터는 <strong>서울 리전(asia-northeast3)</strong>에 보관됩니다. 작품·댓글·영상 링크도 같은 Firestore에 저장되어 모든 방문자가 함께 볼 수 있습니다.</p></div>
+        </div>
+        <div class="pol-item">
+          <span class="pol-num">3</span>
+          <div><strong>제3자 제공 없음</strong><p>수집한 개인정보를 광고·마케팅을 포함한 어떠한 제3자에게도 판매·제공·공유하지 않습니다. Google 계정 인증은 Google의 로그인 화면에서 직접 이루어집니다.</p></div>
+        </div>
+        <div class="pol-item">
+          <span class="pol-num">4</span>
+          <div><strong>보관 및 삭제</strong><p>로그인 정보는 로그아웃 전까지 유지되며, 계정 메뉴의 ‘로그아웃’으로 언제든 로그아웃할 수 있습니다. 본인이 올린 글·영상은 ‘내 서재’나 각 작품·영상 화면에서 직접 수정·삭제할 수 있습니다. 계정 및 개인정보 삭제 요청이나 문의는 <strong>fulfill8888@gmail.com</strong>으로 보내 주세요.</p></div>
+        </div>
+        <div class="pol-item">
+          <span class="pol-num">5</span>
+          <div><strong>쿠키·로컬스토리지</strong><p>로그인 유지를 위해 Firebase 인증 정보가 브라우저에 저장됩니다. 그 밖에 북마크(내 서재), 글자 크기, 테마, 최근 필명 같은 읽기 설정은 이 기기 브라우저(localStorage)에만 저장되며 서버로 보내지 않습니다.</p></div>
+        </div>
+        <p class="policy-note">로그인은 선택 사항이며, Google 로그인을 하지 않아도 익명 이용으로 모든 기능을 사용할 수 있습니다.</p>
+      </div>
+    </div>
+    <footer class="modal-foot">
+      <span class="form-required-note">최종 업데이트: 2026. 12.</span>
+      <div class="foot-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-close-dialog>확인</button>
+      </div>
+    </footer>
+  </div>
+</dialog>
+
+<!-- ============ MY WORKS MODAL ============ -->
+<dialog class="modal" id="myWorksModal" aria-labelledby="myWorksTitle">
+  <div class="modal-card">
+    <header class="modal-head">
+      <div>
+        <p class="modal-kicker">✍️ 내 활동</p>
+        <h2 id="myWorksTitle">내 글·영상</h2>
+      </div>
+      <button type="button" class="icon-btn" data-close-dialog aria-label="닫기"></button>
+    </header>
+    <div class="modal-body" id="myWorksBody"></div>
+    <footer class="modal-foot">
+      <div class="foot-actions">
+        <a class="btn btn-outline btn-sm" href="#/library" data-close-dialog>🔖 내 서재로 가기</a>
+        <button type="button" class="btn btn-primary btn-sm" data-close-dialog>닫기</button>
+      </div>
+    </footer>
   </div>
 </dialog>
 
@@ -2139,7 +2270,8 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
     eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
     book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
-    plus: '<path d="M12 5v14M5 12h14"/>'
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>'
   };
   function icon(name, size) {
     var s = size || 18;
@@ -2226,7 +2358,7 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
   var cloud = {
     status: 'connecting', auth: null, db: null, api: null, uid: null,
     unsubNovels: null, unsubComments: null, commentsNovelId: null, migrationDone: false, authUser: null,
-    unsubVideos: null
+    unsubVideos: null, syncStarted: false
   };
 
   function setCloudStatus(status) {
@@ -2282,19 +2414,52 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
   window.AINovelCloudInit = function (fb) {
     cloud.auth = fb.auth; cloud.db = fb.db; cloud.api = fb.api;
     function begin(uid) {
-      if (cloud.uid) return;
+      if (!uid || cloud.uid === uid) return;
+      var first = !cloud.syncStarted;
       cloud.uid = uid;
+      cloud.syncStarted = true;
       clearTimeout(cloudInitTimer);
+      if (!first) cloudUnwatchComments();
       startCloudSync();
     }
-    fb.api.onAuthStateChanged(fb.auth, function (user) { cloud.authUser = user; });
-    if (fb.auth.currentUser && fb.auth.currentUser.uid) { begin(fb.auth.currentUser.uid); return; }
-    fb.api.signInAnonymously(fb.auth).then(function (cred) {
-      begin(cred.user.uid);
-    }).catch(function (err) {
-      clearTimeout(cloudInitTimer);
-      console.warn('[AI 소설가든] 익명 로그인 실패:', err && err.code, err && (err.message || err));
-      setCloudStatus('offline');
+    function anonSignIn() {
+      fb.api.signInAnonymously(fb.auth).then(function (cred) {
+        begin(cred.user && cred.user.uid);
+      }).catch(function (err) {
+        clearTimeout(cloudInitTimer);
+        console.warn('[AI 소설가든] 익명 로그인 실패:', err && err.code, err && (err.message || err));
+        setCloudStatus('offline');
+      });
+    }
+    fb.api.onAuthStateChanged(fb.auth, function (user) {
+      cloud.authUser = user;
+      if (user && user.uid) {
+        if (cloud.uid !== user.uid) begin(user.uid);
+        updateAuthUI();
+      } else {
+        if (cloud.uid) {
+          // Google 계정 로그아웃 → 계속 사이트를 이용할 수 있도록 익명 로그인으로 자동 복귀
+          cloud.uid = null;
+          anonSignIn();
+        }
+        updateAuthUI();
+      }
+    });
+    var ready = Promise.resolve(null);
+    if (typeof fb.api.getRedirectResult === 'function') {
+      ready = fb.api.getRedirectResult(fb.auth).catch(function (err) {
+        console.warn('[AI 소설가든] 리디렉션 로그인 오류:', err && err.code, err && (err.message || err));
+        if (typeof window.AINovelAuthError === 'function') window.AINovelAuthError(err);
+        return null;
+      });
+    }
+    ready.then(function () {
+      if (fb.auth.currentUser && fb.auth.currentUser.uid) {
+        begin(fb.auth.currentUser.uid);
+        updateAuthUI();
+      } else {
+        anonSignIn();
+      }
     });
   };
 
@@ -2394,6 +2559,7 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
       }
       var structural = prev.title !== cur.title || prev.author !== cur.author || prev.genre !== cur.genre ||
         prev.aiType !== cur.aiType || prev.aiTool !== cur.aiTool || prev.summary !== cur.summary ||
+        prev.isMine !== cur.isMine ||
         JSON.stringify(prev.tags) !== JSON.stringify(cur.tags) || JSON.stringify(prev.episodes) !== JSON.stringify(cur.episodes);
       if (structural) {
         renderReader(cur, Math.min(currentReader.epIdx, Math.max(0, cur.episodes.length - 1)));
@@ -2533,6 +2699,184 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
     if (!d) return;
     if (typeof d.close === 'function') { if (d.open) d.close(); }
     else d.removeAttribute('open');
+  }
+
+  /* ============================================================
+     GOOGLE AUTH (선택적 로그인 · 익명 로그인은 그대로 유지)
+     ============================================================ */
+  var authBusy = false;
+
+  function isGoogleUser(user) {
+    return !!(user && !user.isAnonymous && user.uid);
+  }
+  function googleDisplayName(user) {
+    if (!user) return '';
+    return String(user.displayName || '').trim();
+  }
+  function avatarHTML(user) {
+    var name = googleDisplayName(user);
+    var initial = (name || '?').trim().charAt(0).toUpperCase() || '?';
+    var img = user && user.photoURL
+      ? '<img class="auth-avatar" src="' + esc(user.photoURL) + '" alt="" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">'
+      : '';
+    return '<span class="auth-avatar-wrap"><span class="auth-avatar-fallback" aria-hidden="true">' + esc(initial) + '</span>' + img + '</span>';
+  }
+  function updateAuthUI() {
+    var loginBtn = $('#authLoginBtn'), profileBtn = $('#authProfileBtn'), menu = $('#authMenu');
+    if (!loginBtn || !profileBtn) return;
+    var user = cloud.authUser;
+    if (!isGoogleUser(user)) {
+      loginBtn.hidden = false;
+      loginBtn.classList.toggle('is-busy', authBusy);
+      profileBtn.hidden = true;
+      profileBtn.setAttribute('aria-expanded', 'false');
+      if (menu) menu.hidden = true;
+      return;
+    }
+    loginBtn.hidden = true;
+    profileBtn.hidden = false;
+    var nm = googleDisplayName(user) || 'Google 사용자';
+    $('#authAvatarSlot').innerHTML = avatarHTML(user);
+    $('#authName').textContent = nm;
+    profileBtn.setAttribute('aria-label', nm + ' 계정 메뉴');
+    $('#authMenuAvatar').innerHTML = avatarHTML(user);
+    $('#authMenuName').textContent = nm;
+    $('#authMenuEmail').textContent = user.email || '';
+  }
+  function setAuthBusy(v) {
+    authBusy = !!v;
+    var b = $('#authLoginBtn');
+    if (b) b.classList.toggle('is-busy', authBusy);
+  }
+  function toggleAuthMenu(force) {
+    var menu = $('#authMenu'), btn = $('#authProfileBtn');
+    if (!menu || !btn) return;
+    var next = typeof force === 'boolean' ? force : menu.hidden;
+    if (next && btn.hidden) next = false;
+    menu.hidden = !next;
+    btn.setAttribute('aria-expanded', String(next));
+  }
+  function authErrorMessage(err) {
+    var code = (err && err.code) || '';
+    if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') return 'Google 로그인 창이 닫혔어요.';
+    if (code === 'auth/popup-blocked') return '팝업이 차단되어 리디렉션 방식으로 로그인을 진행할게요…';
+    if (code === 'auth/network-request-failed') return '네트워크 오류로 Google 로그인에 실패했어요. 잠시 후 다시 시도해 주세요.';
+    if (code === 'auth/operation-not-allowed') return 'Google 로그인이 아직 설정되지 않았어요.';
+    if (code === 'auth/account-exists-with-different-credential') return '같은 이메일로 다른 방식의 계정이 이미 있어요. Google 계정으로 다시 시도해 주세요.';
+    if (code === 'auth/unauthorized-domain') return '이 도메인은 Google 로그인이 허용되지 않았어요.';
+    if (code === 'auth/credential-already-in-use') return '이미 다른 계정에 연결된 Google 계정이에요.';
+    return 'Google 로그인에 실패했어요.' + (code ? ' (' + code + ')' : '');
+  }
+  window.AINovelAuthError = function (err) {
+    var code = (err && err.code) || '';
+    if (code === 'auth/credential-already-in-use' || code === 'auth/email-already-in-use') {
+      // 리디렉션 계정 연결 중 이미 가입된 Google 계정 → 팝업으로 그 계정에 로그인 전환
+      if (cloud.auth && cloud.api && cloud.api.signInWithPopup && cloud.api.GoogleAuthProvider) {
+        var provider = new cloud.api.GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: 'select_account' });
+        cloud.api.signInWithPopup(cloud.auth, provider).then(function (res) {
+          toast(googleDisplayName(res && res.user) + ' 계정으로 로그인했어요.', 'ok');
+        }).catch(function (e2) { toast(authErrorMessage(e2), 'danger'); });
+      }
+      return;
+    }
+    if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') return;
+    toast(authErrorMessage(err), 'danger');
+  };
+
+  function startGoogleLogin() {
+    if (cloud.status === 'offline' || !cloud.auth || !cloud.api || !cloud.api.GoogleAuthProvider) {
+      toast(cloud.status === 'offline' ? '오프라인 모드에서는 Google 로그인을 사용할 수 없어요.' : '아직 연결 중이에요. 잠시 후 다시 눌러 주세요.');
+      return;
+    }
+    if (authBusy) return;
+    var auth = cloud.auth, api = cloud.api;
+    var provider = new api.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+    var cur = auth.currentUser;
+    if (isGoogleUser(cur)) { updateAuthUI(); return; }
+    var wasAnon = !!(cur && cur.isAnonymous);
+    setAuthBusy(true);
+    var p;
+    if (wasAnon) {
+      // 익명 계정에 Google 계정을 먼저 '연결' → 지금까지 올린 글·영상의 소유가 그대로 이어짐
+      p = api.linkWithPopup(cur, provider).catch(function (err) {
+        var code = (err && err.code) || '';
+        if (code === 'auth/credential-already-in-use' || code === 'auth/email-already-in-use') {
+          // 이미 가입돼 있는 Google 계정 → 그 계정으로 로그인 전환
+          return api.signInWithPopup(auth, provider);
+        }
+        throw err;
+      });
+    } else {
+      p = api.signInWithPopup(auth, provider);
+    }
+    p.then(function (result) {
+      var user = result && result.user;
+      if (user) {
+        cloud.authUser = user;
+        updateAuthUI();
+        var nm = googleDisplayName(user);
+        toast((nm ? nm + ' 계정으로 로그인했어요.' : 'Google 계정으로 로그인했어요.') + (wasAnon ? ' 익명으로 올린 글·영상도 그대로 이어집니다.' : ''), 'ok');
+      }
+    }).catch(function (err) {
+      var code = (err && err.code) || '';
+      if (code === 'auth/popup-blocked') {
+        toast(authErrorMessage(err));
+        try {
+          if (wasAnon && api.linkWithRedirect) api.linkWithRedirect(cur, provider);
+          else if (api.signInWithRedirect) api.signInWithRedirect(auth, provider);
+        } catch (e2) {
+          toast('팝업을 허용해 주시거나 브라우저 설정에서 팝업 차단을 해제해 주세요.', 'danger');
+        }
+      } else if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+        toast(authErrorMessage(err));
+      } else {
+        console.warn('[AI 소설가든] Google 로그인 실패:', code, err && (err.message || err));
+        toast(authErrorMessage(err), 'danger');
+      }
+    }).then(function () { setAuthBusy(false); });
+  }
+
+  function doGoogleLogout() {
+    toggleAuthMenu(false);
+    if (!cloud.auth || !cloud.api || !cloud.api.signOut) {
+      toast('오프라인 모드에서는 로그아웃할 수 없어요.');
+      return;
+    }
+    setAuthBusy(true);
+    cloud.api.signOut(cloud.auth).then(function () {
+      toast('로그아웃했어요. 익명 모드로 계속 이용할 수 있어요.', 'ok');
+    }).catch(function (err) {
+      console.warn('[AI 소설가든] 로그아웃 실패:', err && err.code, err && (err.message || err));
+      toast('로그아웃에 실패했어요.' + ((err && err.code) ? ' (' + err.code + ')' : ''), 'danger');
+    }).then(function () { setAuthBusy(false); });
+  }
+
+  function openMyWorksModal() {
+    var body = $('#myWorksBody');
+    if (!body) return;
+    var myNovels = state.novels.filter(function (n) { return n.isMine; });
+    var myVideos = state.videos.filter(function (v) { return v.isMine; });
+    if (!myNovels.length && !myVideos.length) {
+      body.innerHTML = '<div class="empty" style="padding:26px 14px; border-style:solid"><span class="empty-emoji" aria-hidden="true">📭</span><h3>아직 내 글이나 영상이 없어요</h3><p>지금 로그인한 계정으로 올린 소설·영상이 여기에 모여요. 첫 작품이나 영상을 올려 보세요.</p></div>';
+      openDialog($('#myWorksModal'));
+      return;
+    }
+    function sec(title, items, attr, kind) {
+      if (!items.length) return '';
+      return '<div class="auth-my-sec"><h4>' + title + ' (' + items.length + ')</h4>' +
+        items.map(function (it) {
+          var label = kind === 'video' ? (it.category || '영상') : (it.genre || '소설');
+          var sub = kind === 'video' ? '조회 ' + fmtNum(it.views) : '총 ' + (it.episodes ? it.episodes.length : 0) + '화';
+          return '<button type="button" class="auth-my-item" ' + attr + '="' + esc(it.id) + '"><span>' + esc(it.title) + '</span><small>' + esc(label) + ' · ' + sub + '</small></button>';
+        }).join('') + '</div>';
+    }
+    body.innerHTML = '<div class="auth-my-list">' +
+      sec('📖 내 소설', myNovels, 'data-my-open-novel', 'novel') +
+      sec('🎬 내 영상', myVideos, 'data-my-open-video', 'video') +
+      '</div>';
+    openDialog($('#myWorksModal'));
   }
 
   /* ============================================================
@@ -3004,7 +3348,7 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
       (novel.episodes || []).forEach(function (ep, i) { addEpBlock(ep, i, false); });
       if (!novel.episodes || !novel.episodes.length) addEpBlock({ title: '', content: '' }, 0, false);
     } else {
-      $('#fAuthor').value = state.prefs.lastAuthor || '';
+      $('#fAuthor').value = state.prefs.lastAuthor || googleDisplayName(cloud.authUser) || '';
       addEpBlock({ title: '', content: '' }, 0, false);
     }
     renumberEpBlocks();
@@ -3636,7 +3980,7 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
       $('#vfSummary').value = video.summary || '';
       $('#vfAgree').checked = true;
     } else {
-      $('#vfCreator').value = state.prefs.lastAuthor || '';
+      $('#vfCreator').value = state.prefs.lastAuthor || googleDisplayName(cloud.authUser) || '';
     }
     updateVideoPreview();
     updateVideoSummaryCount();
@@ -3818,6 +4162,23 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
       if (!t) return;
 
       if (t.hasAttribute('data-close-dialog')) { closeDialog(t.closest('dialog')); return; }
+      if (t.id === 'authLoginBtn') { startGoogleLogin(); return; }
+      if (t.id === 'authProfileBtn') { toggleAuthMenu(); return; }
+      if (t.id === 'authLogoutBtn') { doGoogleLogout(); return; }
+      if (t.id === 'authMenuMyWorks') { toggleAuthMenu(false); openMyWorksModal(); return; }
+      if (t.id === 'authMenuLibrary') { toggleAuthMenu(false); return; }
+      if (t.hasAttribute('data-open-privacy')) { openDialog($('#privacyModal')); return; }
+      if (t.hasAttribute('data-my-open-novel')) {
+        var mwn = getNovel(t.getAttribute('data-my-open-novel'));
+        if (mwn) { closeDialog($('#myWorksModal')); navigate('#/read/' + encodeURIComponent(mwn.id) + '/0'); }
+        return;
+      }
+      if (t.hasAttribute('data-my-open-video')) {
+        var mwv = getVideo(t.getAttribute('data-my-open-video'));
+        closeDialog($('#myWorksModal'));
+        if (mwv) openVideoModal(mwv.id);
+        return;
+      }
       if (t.hasAttribute('data-main-tab')) {
         var mt = t.getAttribute('data-main-tab');
         navigate(mt === 'videos' ? '#/videos' : (mt === 'ranking' ? '#/ranking' : '#/'));
@@ -4105,7 +4466,17 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
         if (t.parentNode && t.parentNode.classList) t.parentNode.classList.add('no-thumb');
       }
     }, true);
-    window.addEventListener('hashchange', handleRoute);
+    document.addEventListener('click', function (e) {
+      var wrap = $('#authWrap');
+      if (wrap && !wrap.contains(e.target)) toggleAuthMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        var m = $('#authMenu');
+        if (m && !m.hidden) { toggleAuthMenu(false); var pb = $('#authProfileBtn'); if (pb) pb.focus(); }
+      }
+    });
+    window.addEventListener('hashchange', function () { toggleAuthMenu(false); handleRoute(); });
   }
 
   /* ============================================================
@@ -4120,6 +4491,11 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
     $('#footReport').innerHTML = icon('flag', 15) + ' 신고하기';
     $('#libLinkIcon').innerHTML = icon('bookmark', 17);
     $('#writeBtnIcon').innerHTML = icon('pen', 16);
+    $('#authMenuLibIcon').innerHTML = icon('bookmark', 15);
+    $('#authMenuWorksIcon').innerHTML = icon('pen', 15);
+    $('#authLogoutIcon').innerHTML = icon('logout', 15);
+    $('#authCaret').innerHTML = icon('chevron-down', 14);
+    updateAuthUI();
     $('#addEpIcon').innerHTML = icon('plus', 16);
     $$('dialog [data-close-dialog]').forEach(function (b) { if (!b.innerHTML.trim()) b.innerHTML = icon('close', 20); });
 
@@ -4140,7 +4516,7 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
 <!-- Firebase Web SDK (modular CDN) · Anonymous Auth + Cloud Firestore -->
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-import { getAuth, signInAnonymously, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import { getAuth, signInAnonymously, onAuthStateChanged, GoogleAuthProvider, linkWithPopup, linkWithRedirect, signInWithPopup, signInWithRedirect, getRedirectResult, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import {
   getFirestore, collection, doc, getDocs, setDoc, addDoc, deleteDoc, updateDoc,
   onSnapshot, query, increment
@@ -4164,7 +4540,7 @@ try {
     window.AINovelCloudInit({
       auth: auth,
       db: db,
-      api: { signInAnonymously, onAuthStateChanged, collection, doc, getDocs, setDoc, addDoc, deleteDoc, updateDoc, onSnapshot, query, increment }
+      api: { signInAnonymously, onAuthStateChanged, GoogleAuthProvider, linkWithPopup, linkWithRedirect, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, collection, doc, getDocs, setDoc, addDoc, deleteDoc, updateDoc, onSnapshot, query, increment }
     });
   }
 } catch (e) {
