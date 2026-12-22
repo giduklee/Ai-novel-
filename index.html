@@ -438,6 +438,7 @@ html[data-theme="dark"] .ai-human{background:#3a2c12; color:#f3c777}
 
 /* ---------- ☕ 창작자 직접 후원 ---------- */
 .support-tag{display:inline-flex; align-items:center; justify-content:center; font-size:11.5px; line-height:1; padding:3px 6px; border-radius:999px; background:#fff3d6; border:1px solid #ecd08c; color:#8a5a1e; font-weight:800}
+.game-tag{display:inline-flex; align-items:center; justify-content:center; font-size:11.5px; line-height:1; padding:3px 6px; border-radius:999px; background:#e7f1ff; border:1px solid #b9cdf2; color:#24508f; font-weight:800}
 .support-card{max-width:760px; margin:18px auto 0; padding:16px 18px; display:flex; flex-direction:column; gap:10px; border-color:#ead7a8; background:linear-gradient(180deg,#fffaf0 0%, var(--surface) 100%)}
 .support-card[hidden]{display:none}
 .support-head{display:flex; align-items:center; gap:8px; font-size:15px; font-weight:800; color:var(--text); margin:0; line-height:1.4}
@@ -449,6 +450,7 @@ html[data-theme="dark"] .ai-human{background:#3a2c12; color:#f3c777}
 .support-btn.primary:hover{background:#ffeab8; border-color:#d9b251}
 .support-note{margin:0; font-size:11.5px; line-height:1.55; color:var(--muted); word-break:keep-all; overflow-wrap:anywhere}
 html[data-theme="dark"] .support-tag{background:#3a2c12; border-color:#6b5320; color:#f3c777}
+html[data-theme="dark"] .game-tag{background:#1a2940; border-color:#34507c; color:#9fc1f5}
 html[data-theme="dark"] .support-card{border-color:#5a4a25; background:linear-gradient(180deg,#241f14 0%, var(--surface) 100%)}
 html[data-theme="dark"] .support-btn.primary{background:#3a2c12; border-color:#6b5320; color:#f3c777}
 @media (max-width:640px){
@@ -456,6 +458,13 @@ html[data-theme="dark"] .support-btn.primary{background:#3a2c12; border-color:#6
   .support-actions{width:100%}
   .support-btn{flex:1 1 140px}
 }
+.video-extras{display:flex; flex-direction:column; gap:12px; margin-top:14px}
+.video-extras[hidden]{display:none}
+.video-game-box{display:flex; flex-direction:column; align-items:flex-start; gap:6px; padding:12px 14px; border-radius:12px; border:1px solid var(--border); background:var(--bg)}
+.video-game-btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:40px; max-width:100%; padding:8px 16px; border-radius:11px; background:var(--accent); color:var(--accent-contrast); font-size:14px; font-weight:800; line-height:1.35; text-align:center; text-decoration:none; box-shadow:0 6px 14px -6px color-mix(in srgb, var(--accent) 70%, transparent); transition:background-color .14s}
+.video-game-btn:hover{background:var(--accent-strong)}
+.video-game-note{margin:0; font-size:11.5px; line-height:1.55; color:var(--muted); word-break:keep-all; overflow-wrap:anywhere}
+.video-extras .video-support-card{margin:0; padding:14px 15px; max-width:none}
 
 /* ---------- Footer ---------- */
 .site-footer{margin-top:auto; border-top:1px solid var(--border); background:var(--surface)}
@@ -1559,6 +1568,7 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
       <p class="video-embed-note" data-i18n="원작자가 ‘외부 퍼가기 허용’을 끈 영상은 ‘유튜브에서 보기 ↗’로 바로 시청할 수 있어요.">원작자가 ‘외부 퍼가기 허용’을 끈 영상은 ‘유튜브에서 보기 ↗’로 바로 시청할 수 있어요.</p>
       <div class="video-detail-head" id="videoDetailHead"></div>
       <div class="video-detail-actions" id="videoDetailActions"></div>
+      <div class="video-extras" id="videoExtras" hidden></div>
     </div>
   </div>
 </dialog>
@@ -1626,6 +1636,19 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
               <div class="input-foot"><span id="vfSummaryCount">0 / 100</span></div>
               <p class="field-error" id="errVfSummary" hidden></p>
             </div>
+          </div>
+          <div class="field">
+            <label for="vfDownloadUrl"><span data-i18n="🎮 다운로드 / 플레이 링크 (선택)">🎮 다운로드 / 플레이 링크 (선택)</span></label>
+            <input type="url" id="vfDownloadUrl" class="input" maxlength="300" placeholder="https://github.com/... · drive.google.com/... · itch.io/..." data-i18n-ph="https://github.com/... · drive.google.com/... · itch.io/..." autocomplete="off" inputmode="url" spellcheck="false">
+            <div class="input-foot"><span id="vfDownloadUrlCount">0 / 300</span></div>
+            <p class="field-error" id="errVfDownloadUrl" hidden></p>
+            <p class="input-foot" id="vfDownloadUrlNote" style="margin:0; justify-content:flex-start; text-align:left" data-i18n="※ 외부 링크·다운로드 파일은 AI 소설가든이 검사·보증하지 않습니다. 실행 전 악성코드 여부를 직접 확인하세요.">※ 외부 링크·다운로드 파일은 AI 소설가든이 검사·보증하지 않습니다. 실행 전 악성코드 여부를 직접 확인하세요.</p>
+          </div>
+          <div class="field">
+            <label for="vfSupportInfo"><span data-i18n="☕ 창작자 직접 후원 (선택)">☕ 창작자 직접 후원 (선택)</span></label>
+            <input type="text" id="vfSupportInfo" class="input" maxlength="200" placeholder="BTC / ETH / SOL 지갑 주소 또는 Ko-fi · Buy Me a Coffee 링크" data-i18n-ph="BTC / ETH / SOL 지갑 주소 또는 Ko-fi · Buy Me a Coffee 링크" autocomplete="off" inputmode="url" spellcheck="false">
+            <div class="input-foot"><span id="vfSupportInfoCount">0 / 200</span></div>
+            <p class="input-foot" id="vfSupportInfoNote" style="margin:0; justify-content:flex-start; text-align:left" data-i18n="※ 예: ETH(ERC20): 0x1234… 또는 https://ko-fi.com/아이디 · 공개 지갑 주소만 입력하세요. 시드 구문(복구 단어)·개인키는 절대 입력하지 말고, 후원 전용 지갑 사용을 권장합니다. (중개 없음·공개 노출)">※ 예: ETH(ERC20): 0x1234… 또는 https://ko-fi.com/아이디 · 공개 지갑 주소만 입력하세요. 시드 구문(복구 단어)·개인키는 절대 입력하지 말고, 후원 전용 지갑 사용을 권장합니다. (중개 없음·공개 노출)</p>
           </div>
           <div class="field agree-field">
             <label class="agree-row" for="vfAgree">
@@ -1776,6 +1799,14 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
     '후원 링크를 클립보드에 복사했습니다.': 'Copied the support link to the clipboard.',
     '복사하지 못했습니다. 직접 길게 눌러 복사해 주세요.': 'Could not copy. Please press and hold the text to copy it manually.',
     '작가 직접 후원': 'Direct creator support',
+    /* 🎮 영상 다운로드 링크·직접 후원 */
+    '🎮 다운로드 / 플레이 링크 (선택)': '🎮 Download / Play Link (optional)',
+    'https://github.com/... · drive.google.com/... · itch.io/...': 'https://github.com/... · drive.google.com/... · itch.io/...',
+    '※ 외부 링크·다운로드 파일은 AI 소설가든이 검사·보증하지 않습니다. 실행 전 악성코드 여부를 직접 확인하세요.': '※ AI Novel Garden does not inspect or endorse external links or downloaded files. Check for malware yourself before running them.',
+    '🎮 게임 다운로드 / 플레이 ↗': '🎮 Download / Play Game ↗',
+    '외부 파일 안전성 확인 책임은 이용자에게 있습니다.': 'You are responsible for checking the safety of external files.',
+    'http:// 또는 https://로 시작하는 올바른 링크만 입력할 수 있어요.': 'Only a valid link starting with http:// or https:// can be entered.',
+    '게임 다운로드 / 플레이 링크': 'Game download / play link',
     /* 문서·브랜드 */
     'AI 소설가든 — AI와 함께 쓴 이야기, 숨기지 않고 나누는 곳': 'AI Novel Garden — Stories Written with AI, Shared Openly',
     'AI 소설가든': 'AI Novel Garden',
@@ -2288,6 +2319,14 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
     '후원 링크를 클립보드에 복사했습니다.': '支援リンクをクリップボードにコピーしました。',
     '복사하지 못했습니다. 직접 길게 눌러 복사해 주세요.': 'コピーできませんでした。テキストを長押しして手動でコピーしてください。',
     '작가 직접 후원': '作者への直接支援',
+    /* 🎮 動画ダウンロードリンク・直接支援 */
+    '🎮 다운로드 / 플레이 링크 (선택)': '🎮 ダウンロード / プレイリンク（任意）',
+    'https://github.com/... · drive.google.com/... · itch.io/...': 'https://github.com/... · drive.google.com/... · itch.io/...',
+    '※ 외부 링크·다운로드 파일은 AI 소설가든이 검사·보증하지 않습니다. 실행 전 악성코드 여부를 직접 확인하세요.': '※ 外部リンク・ダウンロードファイルはAIノベルガーデンが検査・保証しません。実行前にマルウェアの有無を必ずご自身で確認してください。',
+    '🎮 게임 다운로드 / 플레이 ↗': '🎮 ゲームをダウンロード / プレイ ↗',
+    '외부 파일 안전성 확인 책임은 이용자에게 있습니다.': '外部ファイルの安全性の確認は利用者の責任となります。',
+    'http:// 또는 https://로 시작하는 올바른 링크만 입력할 수 있어요.': 'http:// または https:// で始まる有効なリンクのみ入力できます。',
+    '게임 다운로드 / 플레이 링크': 'ゲームのダウンロード / プレイリンク',
     'AI 소설가든 — AI와 함께 쓴 이야기, 숨기지 않고 나누는 곳': 'AIノベルガーデン — AIと書いた物語を、隠さず分かち合う場所',
     'AI 소설가든': 'AIノベルガーデン',
     'AI 소설가든 홈': 'AIノベルガーデン ホーム',
@@ -2775,6 +2814,14 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
     '후원 링크를 클립보드에 복사했습니다.': '已将赞助链接复制到剪贴板。',
     '복사하지 못했습니다. 직접 길게 눌러 복사해 주세요.': '复制失败。请长按文本手动复制。',
     '작가 직접 후원': '直接支持作者',
+    /* 🎮 视频下载链接·直接支持 */
+    '🎮 다운로드 / 플레이 링크 (선택)': '🎮 下载 / 游玩链接（可选）',
+    'https://github.com/... · drive.google.com/... · itch.io/...': 'https://github.com/... · drive.google.com/... · itch.io/...',
+    '※ 외부 링크·다운로드 파일은 AI 소설가든이 검사·보증하지 않습니다. 실행 전 악성코드 여부를 직접 확인하세요.': '※ AI 小说花园不检查、也不担保外部链接和下载文件。运行前请自行确认是否含有恶意软件。',
+    '🎮 게임 다운로드 / 플레이 ↗': '🎮 下载 / 游玩游戏 ↗',
+    '외부 파일 안전성 확인 책임은 이용자에게 있습니다.': '外部文件的安全确认由使用者自行负责。',
+    'http:// 또는 https://로 시작하는 올바른 링크만 입력할 수 있어요.': '只能输入以 http:// 或 https:// 开头的有效链接。',
+    '게임 다운로드 / 플레이 링크': '游戏下载 / 游玩链接',
     'AI 소설가든 — AI와 함께 쓴 이야기, 숨기지 않고 나누는 곳': 'AI小说花园 — 与AI共写的故事，毫不隐瞒地分享',
     'AI 소설가든': 'AI小说花园',
     'AI 소설가든 홈': 'AI小说花园首页',
@@ -3262,6 +3309,14 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
     '후원 링크를 클립보드에 복사했습니다.': 'Enlace de apoyo copiado al portapapeles.',
     '복사하지 못했습니다. 직접 길게 눌러 복사해 주세요.': 'No se pudo copiar. Mantén pulsado el texto para copiarlo manualmente.',
     '작가 직접 후원': 'Apoyo directo al creador',
+    /* 🎮 Enlace de descarga · apoyo directo en videos */
+    '🎮 다운로드 / 플레이 링크 (선택)': '🎮 Enlace de descarga / juego (opcional)',
+    'https://github.com/... · drive.google.com/... · itch.io/...': 'https://github.com/... · drive.google.com/... · itch.io/...',
+    '※ 외부 링크·다운로드 파일은 AI 소설가든이 검사·보증하지 않습니다. 실행 전 악성코드 여부를 직접 확인하세요.': '※ AI Novel Garden no revisa ni garantiza los enlaces externos ni los archivos descargados. Comprueba tú mismo si contienen malware antes de ejecutarlos.',
+    '🎮 게임 다운로드 / 플레이 ↗': '🎮 Descargar / Jugar juego ↗',
+    '외부 파일 안전성 확인 책임은 이용자에게 있습니다.': 'Verificar la seguridad de los archivos externos es responsabilidad del usuario.',
+    'http:// 또는 https://로 시작하는 올바른 링크만 입력할 수 있어요.': 'Solo se puede introducir un enlace válido que empiece por http:// o https://.',
+    '게임 다운로드 / 플레이 링크': 'Enlace de descarga / juego',
     'AI 소설가든 — AI와 함께 쓴 이야기, 숨기지 않고 나누는 곳': 'AI Novel Garden — Historias escritas con IA, compartidas sin ocultar nada',
     'AI 소설가든': 'AI Novel Garden',
     'AI 소설가든 홈': 'Inicio de AI Novel Garden',
@@ -6025,11 +6080,23 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
       return (u.protocol === 'http:' || u.protocol === 'https:') && !!u.hostname;
     } catch (e) { return false; }
   }
-  function renderSupportCard(novel) {
-    var sec = $('#supportCard');
-    if (!sec) return;
-    var raw = normalizeSupportInfo(novel && novel.supportInfo);
-    if (!raw) { sec.hidden = true; sec.innerHTML = ''; return; }
+  function normalizeDownloadUrl(v) {
+    return String(v == null ? '' : v)
+      .replace(/[\u0000-\u001F\u007F]+/g, ' ')
+      .replace(/\s{2,}/g, ' ')
+      .trim()
+      .slice(0, 300);
+  }
+  function isSafeDownloadLink(s) {
+    var v = String(s || '').trim();
+    if (!/^https?:\/\//i.test(v)) return false;
+    try {
+      var u = new URL(v);
+      return (u.protocol === 'http:' || u.protocol === 'https:') && !!u.hostname;
+    } catch (e) { return false; }
+  }
+  function supportCardHTML(raw, idPrefix) {
+    var p = idPrefix || 'support';
     var isLink = isSafeSupportLink(raw);
     var valAttr = esc(raw);
     var actions = '';
@@ -6039,12 +6106,36 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
     } else {
       actions += '<button type="button" class="support-btn primary" data-support-copy="1" data-support-kind="address" data-support-value="' + valAttr + '">' + esc(T('📋 주소 복사')) + '</button>';
     }
-    sec.innerHTML =
-      '<h2 class="support-head" id="supportCardTitle">' + esc(T('☕ 작가 직접 응원하기')) + '</h2>' +
-      '<p class="support-addr" id="supportAddr">' + esc(raw) + '</p>' +
+    return '<h2 class="support-head" id="' + p + 'CardTitle">' + esc(T('☕ 작가 직접 응원하기')) + '</h2>' +
+      '<p class="support-addr" id="' + p + 'Addr">' + esc(raw) + '</p>' +
       '<div class="support-actions">' + actions + '</div>' +
-      '<p class="support-note" id="supportNote">' + esc(T('AI 소설가든은 후원을 중개·보관하지 않습니다. 송금 전 주소·네트워크를 꼭 확인하세요.')) + '</p>';
+      '<p class="support-note" id="' + p + 'Note">' + esc(T('AI 소설가든은 후원을 중개·보관하지 않습니다. 송금 전 주소·네트워크를 꼭 확인하세요.')) + '</p>';
+  }
+  function renderSupportCard(novel) {
+    var sec = $('#supportCard');
+    if (!sec) return;
+    var raw = normalizeSupportInfo(novel && novel.supportInfo);
+    if (!raw) { sec.hidden = true; sec.innerHTML = ''; return; }
+    sec.innerHTML = supportCardHTML(raw, 'support');
     sec.hidden = false;
+  }
+  function renderVideoExtras(video) {
+    var wrap = $('#videoExtras');
+    if (!wrap) return;
+    var dl = normalizeDownloadUrl(video && video.downloadUrl);
+    var sup = normalizeSupportInfo(video && video.supportInfo);
+    var html = '';
+    if (dl && isSafeDownloadLink(dl)) {
+      html += '<div class="video-game-box" id="videoGameBox">' +
+        '<a class="video-game-btn" id="videoGameLink" href="' + esc(dl) + '" target="_blank" rel="noopener noreferrer">' + esc(T('🎮 게임 다운로드 / 플레이 ↗')) + '</a>' +
+        '<p class="video-game-note" id="videoGameNote">' + esc(T('외부 파일 안전성 확인 책임은 이용자에게 있습니다.')) + '</p>' +
+        '</div>';
+    }
+    if (sup) {
+      html += '<section class="support-card video-support-card" id="videoSupportCard">' + supportCardHTML(sup, 'videoSupport') + '</section>';
+    }
+    wrap.innerHTML = html;
+    wrap.hidden = !html;
   }
   function copySupportText(value, kind) {
     var text = String(value || '');
@@ -6662,6 +6753,8 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
       category: String(v.category || 'AI 드라마').slice(0, 30),
       aiTool: String(v.aiTool || '').slice(0, 40),
       summary: String(v.summary || '').slice(0, 200),
+      downloadUrl: normalizeDownloadUrl(v.downloadUrl),
+      supportInfo: normalizeSupportInfo(v.supportInfo),
       likes: Math.max(0, Number(v.likes || 0)),
       views: Math.max(0, Number(v.views || 0)),
       lang: videoLangKey(v),
@@ -6716,6 +6809,8 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
         category: x.category || 'AI 드라마',
         aiTool: x.aiTool || '',
         summary: x.summary || '',
+        downloadUrl: normalizeDownloadUrl(x.downloadUrl),
+        supportInfo: normalizeSupportInfo(x.supportInfo),
         likes: Number(x.likes || 0),
         views: Number(x.views || 0),
         createdAt: x.createdAt || new Date().toISOString(),
@@ -6855,6 +6950,8 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
         '<div class="badge-row">' +
           '<span class="ai-badge ai-ai">' + T('🎬 AI 영상') + '</span>' + toolTag +
           langFlagHTML(videoLangKey(v)) +
+          (isSafeDownloadLink(normalizeDownloadUrl(v.downloadUrl)) ? '<span class="game-tag" title="' + esc(T('게임 다운로드 / 플레이 링크')) + '" aria-label="' + esc(T('게임 다운로드 / 플레이 링크')) + '">🎮</span>' : '') +
+          (normalizeSupportInfo(v.supportInfo) ? '<span class="support-tag" title="' + esc(T('작가 직접 후원')) + '" aria-label="' + esc(T('작가 직접 후원')) + '">☕</span>' : '') +
           (v.isMine ? '<span class="mine-tag">' + T('내 영상') + '</span>' : '') +
         '</div>' +
         '<h3 class="video-title"><button type="button" data-video-open="' + idEsc + '">' + esc(v.title) + '</button></h3>' +
@@ -6939,6 +7036,7 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
         (v.isMine ? '<button type="button" class="act-btn" data-v-edit-btn="' + idEsc + '">' + icon('pen', 15) + ' ' + T('수정') + '</button>' +
           '<button type="button" class="act-btn report" data-v-del-btn="' + idEsc + '">' + icon('trash', 15) + ' ' + T('삭제') + '</button>' : '');
     }
+    renderVideoExtras(v);
   }
   function openVideoModal(id) {
     var v = getVideo(id);
@@ -7004,6 +7102,8 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
   function updateVideoSummaryCount() {
     var s = $('#vfSummary'); var c = $('#vfSummaryCount');
     if (s && c) c.textContent = s.value.length + ' / 100';
+    var d = $('#vfDownloadUrl'); if (d && $('#vfDownloadUrlCount')) $('#vfDownloadUrlCount').textContent = d.value.length + ' / 300';
+    var sup = $('#vfSupportInfo'); if (sup && $('#vfSupportInfoCount')) $('#vfSupportInfoCount').textContent = sup.value.length + ' / 200';
   }
   function updateVideoPreview() {
     var wrap = $('#vfPreview'); if (!wrap) return;
@@ -7037,6 +7137,8 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
       $('#vfCategory').value = video.category || '';
       $('#vfTool').value = video.aiTool || '';
       $('#vfSummary').value = video.summary || '';
+      $('#vfDownloadUrl').value = normalizeDownloadUrl(video.downloadUrl);
+      $('#vfSupportInfo').value = normalizeSupportInfo(video.supportInfo);
       $('#vfAgree').checked = true;
     } else {
       $('#vfCreator').value = state.prefs.lastAuthor || googleDisplayName(cloud.authUser) || '';
@@ -7056,6 +7158,8 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
       category: $('#vfCategory').value,
       aiTool: $('#vfTool').value,
       summary: $('#vfSummary').value.trim(),
+      downloadUrl: normalizeDownloadUrl($('#vfDownloadUrl').value),
+      supportInfo: normalizeSupportInfo($('#vfSupportInfo').value),
       agree: $('#vfAgree').checked
     };
   }
@@ -7069,6 +7173,7 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
     if (!data.creator) add($('#vfCreator'), $('#errVfCreator'), T('제작자 필명을 입력해 주세요.'));
     if (!data.category) add($('#vfCategory'), $('#errVfCategory'), T('분류를 선택해 주세요.'));
     if (!data.summary) add($('#vfSummary'), $('#errVfSummary'), T('한 줄 소개를 입력해 주세요.'));
+    if (data.downloadUrl && !isSafeDownloadLink(data.downloadUrl)) add($('#vfDownloadUrl'), $('#errVfDownloadUrl'), T('http:// 또는 https://로 시작하는 올바른 링크만 입력할 수 있어요.'));
     if (videoWriteMode === 'create' && !data.agree) add($('#vfAgree'), $('#errVfAgree'), T('본인 제작 또는 공개 영상 큐레이션 · 불법물 아님 동의에 체크해 주세요.'));
     return errors;
   }
@@ -7095,6 +7200,7 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
       if (!v) { toast(T('영상을 찾을 수 없어요.'), 'danger'); closeDialog($('#videoWriteModal')); return; }
       v.videoId = data.videoId; v.title = data.title; v.creator = data.creator;
       v.category = data.category; v.aiTool = data.aiTool; v.summary = data.summary;
+      v.downloadUrl = data.downloadUrl; v.supportInfo = data.supportInfo;
       v.updatedAt = new Date().toISOString();
       saveVideos();
       cloudUpdateVideo(v);
@@ -7106,6 +7212,7 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
         id: 'v-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
         videoId: data.videoId, title: data.title, creator: data.creator,
         category: data.category, aiTool: data.aiTool, summary: data.summary,
+        downloadUrl: data.downloadUrl, supportInfo: data.supportInfo,
         likes: 0, views: 0, createdAt: new Date().toISOString(), isMine: true
       };
       state.videos.unshift(nv);
@@ -7599,6 +7706,7 @@ html[data-theme="dark"] .rank-top-card.rank-3 .rank-pos{color:#f0b083}
         }
         if (el.id === 'vfUrl') { updateVideoPreview(); var eu = $('#errVfUrl'); if (eu) eu.hidden = true; }
         if (el.id === 'vfSummary') updateVideoSummaryCount();
+        if (el.id === 'vfDownloadUrl' || el.id === 'vfSupportInfo') updateVideoSummaryCount();
         if (el.id === 'vfAgree') { var ea = $('#errVfAgree'); if (ea) ea.hidden = true; }
       });
       vform.addEventListener('change', function (e) {
