@@ -527,7 +527,6 @@ html[data-theme="dark"] .support-btn.primary{background:#3a2c12; border-color:#6
 .video-game-btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:40px; max-width:100%; padding:8px 16px; border-radius:11px; background:var(--accent); color:var(--accent-contrast); font-size:14px; font-weight:800; line-height:1.35; text-align:center; text-decoration:none; box-shadow:0 6px 14px -6px color-mix(in srgb, var(--accent) 70%, transparent); transition:background-color .14s}
 .video-game-btn:hover{background:var(--accent-strong)}
 .video-game-note{margin:0; font-size:11.5px; line-height:1.55; color:var(--muted); word-break:keep-all; overflow-wrap:anywhere}
-.video-extras .video-support-card{margin:0; padding:14px 15px; max-width:none}
 
 /* ---------- Footer ---------- */
 .site-footer{margin-top:auto; border-top:1px solid var(--border); background:var(--surface)}
@@ -2034,12 +2033,6 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
             <div class="input-foot"><span id="vfDownloadUrlCount">0 / 300</span></div>
             <p class="field-error" id="errVfDownloadUrl" hidden></p>
             <p class="input-foot" id="vfDownloadUrlNote" style="margin:0; justify-content:flex-start; text-align:left" data-i18n="※ 외부 링크·다운로드 파일은 AI 소설가든이 검사·보증하지 않습니다. 실행 전 악성코드 여부를 직접 확인하세요.">※ 외부 링크·다운로드 파일은 AI 소설가든이 검사·보증하지 않습니다. 실행 전 악성코드 여부를 직접 확인하세요.</p>
-          </div>
-          <div class="field">
-            <label for="vfSupportInfo"><span data-i18n="☕ 창작자 직접 후원 (선택)">☕ 창작자 직접 후원 (선택)</span></label>
-            <input type="text" id="vfSupportInfo" class="input" maxlength="200" placeholder="BTC / ETH / SOL 지갑 주소 또는 Ko-fi · Buy Me a Coffee 링크" data-i18n-ph="BTC / ETH / SOL 지갑 주소 또는 Ko-fi · Buy Me a Coffee 링크" autocomplete="off" inputmode="url" spellcheck="false">
-            <div class="input-foot"><span id="vfSupportInfoCount">0 / 200</span></div>
-            <p class="input-foot" id="vfSupportInfoNote" style="margin:0; justify-content:flex-start; text-align:left" data-i18n="※ 예: ETH(ERC20): 0x1234… 또는 https://ko-fi.com/아이디 · 공개 지갑 주소만 입력하세요. 시드 구문(복구 단어)·개인키는 절대 입력하지 말고, 후원 전용 지갑 사용을 권장합니다. (중개 없음·공개 노출)">※ 예: ETH(ERC20): 0x1234… 또는 https://ko-fi.com/아이디 · 공개 지갑 주소만 입력하세요. 시드 구문(복구 단어)·개인키는 절대 입력하지 말고, 후원 전용 지갑 사용을 권장합니다. (중개 없음·공개 노출)</p>
           </div>
           <div class="field agree-field">
             <label class="agree-row" for="vfAgree">
@@ -6646,16 +6639,12 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
     var wrap = $('#videoExtras');
     if (!wrap) return;
     var dl = normalizeDownloadUrl(video && video.downloadUrl);
-    var sup = normalizeSupportInfo(video && video.supportInfo);
     var html = '';
     if (dl && isSafeDownloadLink(dl)) {
       html += '<div class="video-game-box" id="videoGameBox">' +
         '<a class="video-game-btn" id="videoGameLink" href="' + esc(dl) + '" target="_blank" rel="noopener noreferrer">' + esc(T('🎮 게임 다운로드 / 플레이 ↗')) + '</a>' +
         '<p class="video-game-note" id="videoGameNote">' + esc(T('외부 파일 안전성 확인 책임은 이용자에게 있습니다.')) + '</p>' +
         '</div>';
-    }
-    if (sup) {
-      html += '<section class="support-card video-support-card" id="videoSupportCard">' + supportCardHTML(sup, 'videoSupport') + '</section>';
     }
     wrap.innerHTML = html;
     wrap.hidden = !html;
@@ -7314,7 +7303,6 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
       aiTool: String(v.aiTool || '').slice(0, 40),
       summary: String(v.summary || '').slice(0, 200),
       downloadUrl: normalizeDownloadUrl(v.downloadUrl),
-      supportInfo: normalizeSupportInfo(v.supportInfo),
       duration: normalizeDuration(v.duration),
       likes: Math.max(0, Number(v.likes || 0)),
       views: Math.max(0, Number(v.views || 0)),
@@ -7371,7 +7359,6 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
         aiTool: x.aiTool || '',
         summary: x.summary || '',
         downloadUrl: normalizeDownloadUrl(x.downloadUrl),
-        supportInfo: normalizeSupportInfo(x.supportInfo),
         duration: normalizeDuration(x.duration),
         likes: Number(x.likes || 0),
         views: Number(x.views || 0),
@@ -7526,7 +7513,6 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
           '<span class="ai-badge ai-ai">' + T('🎬 AI 영상') + '</span>' + toolTag +
           langFlagHTML(videoLangKey(v)) +
           (isSafeDownloadLink(normalizeDownloadUrl(v.downloadUrl)) ? '<span class="game-tag" title="' + esc(T('게임 다운로드 / 플레이 링크')) + '" aria-label="' + esc(T('게임 다운로드 / 플레이 링크')) + '">🎮</span>' : '') +
-          (normalizeSupportInfo(v.supportInfo) ? '<span class="support-tag" title="' + esc(T('작가 직접 후원')) + '" aria-label="' + esc(T('작가 직접 후원')) + '">☕</span>' : '') +
           (v.isMine ? '<span class="mine-tag">' + T('내 영상') + '</span>' : '') +
         '</div>' +
         '<h3 class="video-title"><button type="button" data-video-open="' + idEsc + '">' + esc(v.title) + '</button></h3>' +
@@ -7679,7 +7665,6 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
     var s = $('#vfSummary'); var c = $('#vfSummaryCount');
     if (s && c) c.textContent = s.value.length + ' / 100';
     var d = $('#vfDownloadUrl'); if (d && $('#vfDownloadUrlCount')) $('#vfDownloadUrlCount').textContent = d.value.length + ' / 300';
-    var sup = $('#vfSupportInfo'); if (sup && $('#vfSupportInfoCount')) $('#vfSupportInfoCount').textContent = sup.value.length + ' / 200';
   }
   function updateVideoPreview() {
     var wrap = $('#vfPreview'); if (!wrap) return;
@@ -7714,7 +7699,6 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
       $('#vfTool').value = video.aiTool || '';
       $('#vfSummary').value = video.summary || '';
       $('#vfDownloadUrl').value = normalizeDownloadUrl(video.downloadUrl);
-      $('#vfSupportInfo').value = normalizeSupportInfo(video.supportInfo);
       $('#vfDuration').value = normalizeDuration(video.duration);
       $('#vfAgree').checked = true;
     } else {
@@ -7736,7 +7720,6 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
       aiTool: $('#vfTool').value,
       summary: $('#vfSummary').value.trim(),
       downloadUrl: normalizeDownloadUrl($('#vfDownloadUrl').value),
-      supportInfo: normalizeSupportInfo($('#vfSupportInfo').value),
       durationRaw: $('#vfDuration').value.trim(),
       duration: normalizeDuration($('#vfDuration').value),
       agree: $('#vfAgree').checked
@@ -7786,7 +7769,7 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
       if (!v) { toast(T('영상을 찾을 수 없어요.'), 'danger'); closeDialog($('#videoWriteModal')); return; }
       v.videoId = data.videoId; v.title = data.title; v.creator = data.creator;
       v.category = data.category; v.aiTool = data.aiTool; v.summary = data.summary;
-      v.downloadUrl = data.downloadUrl; v.supportInfo = data.supportInfo; v.duration = data.duration;
+      v.downloadUrl = data.downloadUrl; v.duration = data.duration;
       v.updatedAt = new Date().toISOString();
       saveVideos();
       cloudUpdateVideo(v);
@@ -7798,7 +7781,7 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
         id: 'v-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
         videoId: data.videoId, title: data.title, creator: data.creator,
         category: data.category, aiTool: data.aiTool, summary: data.summary,
-        downloadUrl: data.downloadUrl, supportInfo: data.supportInfo, duration: data.duration,
+        downloadUrl: data.downloadUrl, duration: data.duration,
         likes: 0, views: 0, createdAt: new Date().toISOString(), isMine: true
       };
       state.videos.unshift(nv);
@@ -8296,7 +8279,7 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
         }
         if (el.id === 'vfUrl') { updateVideoPreview(); var eu = $('#errVfUrl'); if (eu) eu.hidden = true; }
         if (el.id === 'vfSummary') updateVideoSummaryCount();
-        if (el.id === 'vfDownloadUrl' || el.id === 'vfSupportInfo') updateVideoSummaryCount();
+        if (el.id === 'vfDownloadUrl') updateVideoSummaryCount();
         if (el.id === 'vfAgree') { var ea = $('#errVfAgree'); if (ea) ea.hidden = true; }
       });
       vform.addEventListener('change', function (e) {
