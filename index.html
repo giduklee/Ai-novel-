@@ -795,6 +795,7 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
 .video-cat-badge{position:absolute; left:10px; top:10px; z-index:2; padding:2px 9px; border-radius:999px; background:rgba(10,14,22,.74); color:#fff; font-size:11.5px; font-weight:800; line-height:1.5; max-width:calc(100% - 20px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .video-play{position:absolute; left:50%; top:50%; z-index:2; transform:translate(-50%,-50%); width:56px; height:56px; border-radius:50%; background:rgba(14,18,26,.72); border:2px solid rgba(255,255,255,.9); color:#fff; display:flex; align-items:center; justify-content:center; transition:transform .15s ease, background-color .15s ease; box-shadow:0 8px 22px rgba(0,0,0,.35)}
 .video-play svg{margin-left:3px}
+.video-duration{position:absolute; right:8px; bottom:8px; z-index:3; display:inline-flex; align-items:center; background:rgba(0,0,0,.78); color:#fff; font-size:12px; font-weight:700; line-height:1.4; padding:2px 6px; border-radius:6px; font-variant-numeric:tabular-nums; letter-spacing:.01em; pointer-events:none}
 .video-thumb-btn:hover .video-play{transform:translate(-50%,-50%) scale(1.08); background:rgba(190,30,45,.92)}
 .video-body{padding:12px 14px 13px; display:flex; flex-direction:column; gap:4px; flex:1; min-width:0}
 .video-title{font-size:16px; font-weight:800; line-height:1.38; letter-spacing:-.01em; margin-top:2px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; word-break:keep-all}
@@ -1088,6 +1089,7 @@ html[lang="zh"] :is(.vid-desc, .vid-head h2, .board-desc, .board-head h2, .rank-
 .video-grid{grid-template-columns:repeat(auto-fill, minmax(288px, 1fr)); gap:18px}
 .video-card{border-radius:24px}
 .video-cat-badge{left:12px; top:12px; padding:4px 10px; background:rgba(10,14,12,.62); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px)}
+.video-duration{right:12px; bottom:12px; padding:3px 8px; border-radius:8px; -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px)}
 .video-play{width:60px; height:60px; border:1.5px solid rgba(255,255,255,.82); background:rgba(12,18,15,.46); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); box-shadow:0 8px 24px rgba(0,0,0,.28); transition:transform .18s var(--ease), background-color .18s var(--ease)}
 .video-thumb-btn:hover .video-play{background:var(--md-primary); border-color:transparent; transform:translate(-50%,-50%) scale(1.06)}
 .video-body{padding:14px 16px 16px; gap:5px}
@@ -1202,6 +1204,7 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
   .video-card{border-radius:20px}
   .video-body{padding:12px 14px 14px}
   .video-play{width:50px; height:50px}
+  .video-duration{right:10px; bottom:10px; font-size:11.5px; padding:2px 6px}
   .vid-head, .board-head{padding:16px; border-radius:20px}
   .vid-controls, .board-controls{padding:13px}
   .post-open{padding:14px 16px 15px}
@@ -2020,6 +2023,12 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
             </div>
           </div>
           <div class="field">
+            <label for="vfDuration"><span data-i18n="재생 시간">재생 시간</span> <span class="opt" data-i18n="(선택)">(선택)</span></label>
+            <input type="text" id="vfDuration" class="input" maxlength="10" placeholder="예: 03:45" data-i18n-ph="예: 03:45" autocomplete="off" inputmode="numeric" spellcheck="false">
+            <p class="input-foot" id="vfDurationNote" style="margin:0; justify-content:flex-start; text-align:left" data-i18n="재생 시간 (예: 03:45) · 카드 썸네일 우하단에 표시됩니다. 비워 두어도 됩니다.">재생 시간 (예: 03:45) · 카드 썸네일 우하단에 표시됩니다. 비워 두어도 됩니다.</p>
+            <p class="field-error" id="errVfDuration" hidden></p>
+          </div>
+          <div class="field">
             <label for="vfDownloadUrl"><span data-i18n="🎮 다운로드 / 플레이 링크 (선택)">🎮 다운로드 / 플레이 링크 (선택)</span></label>
             <input type="url" id="vfDownloadUrl" class="input" maxlength="300" placeholder="https://github.com/... · drive.google.com/... · itch.io/..." data-i18n-ph="https://github.com/... · drive.google.com/... · itch.io/..." autocomplete="off" inputmode="url" spellcheck="false">
             <div class="input-foot"><span id="vfDownloadUrlCount">0 / 300</span></div>
@@ -2168,6 +2177,11 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
      방문자가 올린 소설 제목·본문·댓글·영상 제목은 번역하지 않고 원문 그대로 표시한다.
      ============================================================ */
   var EN = {
+    /* ⏱️ 영상 재생 시간 */
+    '재생 시간': 'Duration',
+    '예: 03:45': 'e.g. 03:45',
+    '재생 시간 (예: 03:45) · 카드 썸네일 우하단에 표시됩니다. 비워 두어도 됩니다.': 'Duration (e.g. 03:45) · Shown at the bottom-right of the card thumbnail. Optional.',
+    '재생 시간은 03:45 또는 1:02:03 형식으로 입력해 주세요.': 'Enter the duration as 03:45 or 1:02:03.',
     /* ☕ 창작자 직접 후원 */
     '☕ 창작자 직접 후원 (선택)': '☕ Support the Creator Directly (optional)',
     'BTC / ETH / SOL 지갑 주소 또는 Ko-fi · Buy Me a Coffee 링크': 'BTC / ETH / SOL wallet address or a Ko-fi · Buy Me a Coffee link',
@@ -2690,6 +2704,11 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
 
   /* JA — 日本語 (한국어 원문 키 기준) */
   var JA = {
+    /* ⏱️ 영상 재생 시간 */
+    '재생 시간': '再生時間',
+    '예: 03:45': '例: 03:45',
+    '재생 시간 (예: 03:45) · 카드 썸네일 우하단에 표시됩니다. 비워 두어도 됩니다.': '再生時間 (例: 03:45) · カードのサムネイル右下に表示されます。空欄でも構いません。',
+    '재생 시간은 03:45 또는 1:02:03 형식으로 입력해 주세요.': '再生時間は 03:45 または 1:02:03 の形式で入力してください。',
     /* ☕ 作者への直接支援 */
     '☕ 창작자 직접 후원 (선택)': '☕ 作者への直接支援（任意）',
     'BTC / ETH / SOL 지갑 주소 또는 Ko-fi · Buy Me a Coffee 링크': 'BTC / ETH / SOL ウォレットアドレス、または Ko-fi · Buy Me a Coffee のリンク',
@@ -3187,6 +3206,11 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
 
   /* ZH — 中文（简体，한국어 원문 키 기준） */
   var ZH = {
+    /* ⏱️ 영상 재생 시간 */
+    '재생 시간': '播放时长',
+    '예: 03:45': '例: 03:45',
+    '재생 시간 (예: 03:45) · 카드 썸네일 우하단에 표시됩니다. 비워 두어도 됩니다.': '播放时长（例: 03:45）· 显示在卡片缩略图右下角，可留空。',
+    '재생 시간은 03:45 또는 1:02:03 형식으로 입력해 주세요.': '请按 03:45 或 1:02:03 的格式填写播放时长。',
     /* ☕ 直接支持作者 */
     '☕ 창작자 직접 후원 (선택)': '☕ 直接支持作者（可选）',
     'BTC / ETH / SOL 지갑 주소 또는 Ko-fi · Buy Me a Coffee 링크': 'BTC / ETH / SOL 钱包地址，或 Ko-fi · Buy Me a Coffee 链接',
@@ -3684,6 +3708,11 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
 
   /* ES — Español (claves en coreano) */
   var ES = {
+    /* ⏱️ 영상 재생 시간 */
+    '재생 시간': 'Duración',
+    '예: 03:45': 'ej. 03:45',
+    '재생 시간 (예: 03:45) · 카드 썸네일 우하단에 표시됩니다. 비워 두어도 됩니다.': 'Duración (ej. 03:45) · Se muestra en la esquina inferior derecha de la miniatura. Opcional.',
+    '재생 시간은 03:45 또는 1:02:03 형식으로 입력해 주세요.': 'Introduce la duración con el formato 03:45 o 1:02:03.',
     /* ☕ Apoyo directo al creador */
     '☕ 창작자 직접 후원 (선택)': '☕ Apoyar directamente al autor (opcional)',
     'BTC / ETH / SOL 지갑 주소 또는 Ko-fi · Buy Me a Coffee 링크': 'Dirección de billetera BTC / ETH / SOL o enlace de Ko-fi · Buy Me a Coffee',
@@ -5195,6 +5224,7 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
     close: '<path d="M18 6L6 18M6 6l12 12"/>',
     trash: '<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 11v6M14 11v6"/>',
     eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
     book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
@@ -7247,6 +7277,32 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
   function saveVideos() { saveJSON('videos', state.videos); }
   function getVideo(id) { for (var i = 0; i < state.videos.length; i++) if (state.videos[i].id === id) return state.videos[i]; return null; }
   function videoLikesOf(v) { return Number(v.likes || 0); }
+  /* 재생 시간 문자열 정규화 — '3:45' / '03:45' / '1:02:03' / '225'(초) → YouTube 배지 표기(M:SS 또는 H:MM:SS). 빈 값은 '' */
+  function formatDurationSec(total) {
+    total = Math.max(0, Math.floor(Number(total) || 0));
+    var h = Math.floor(total / 3600), m = Math.floor((total % 3600) / 60), sec = total % 60;
+    var ss = (sec < 10 ? '0' : '') + sec;
+    if (h > 0) return h + ':' + (m < 10 ? '0' : '') + m + ':' + ss;
+    return m + ':' + ss;
+  }
+  function normalizeDuration(raw) {
+    var s = String(raw == null ? '' : raw).trim().replace(/：/g, ':').replace(/\s+/g, '');
+    if (!s) return '';
+    if (/^\d{1,5}$/.test(s)) { var sec = parseInt(s, 10); return sec > 86400 ? '' : formatDurationSec(sec); }
+    var m = s.match(/^(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?$/);
+    if (!m) return '';
+    var total;
+    if (m[3] !== undefined) {
+      var hh = parseInt(m[1], 10), mm = parseInt(m[2], 10), s3 = parseInt(m[3], 10);
+      if (mm > 59 || s3 > 59) return '';
+      total = hh * 3600 + mm * 60 + s3;
+    } else {
+      var m2 = parseInt(m[1], 10), s2 = parseInt(m[2], 10);
+      if (s2 > 59) return '';
+      total = m2 * 60 + s2;
+    }
+    return total > 86400 ? '' : formatDurationSec(total);
+  }
 
   /* ---------- Cloud sync (Firestore `videos` collection) ---------- */
   function cloudVideoPayload(v) {
@@ -7259,6 +7315,7 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
       summary: String(v.summary || '').slice(0, 200),
       downloadUrl: normalizeDownloadUrl(v.downloadUrl),
       supportInfo: normalizeSupportInfo(v.supportInfo),
+      duration: normalizeDuration(v.duration),
       likes: Math.max(0, Number(v.likes || 0)),
       views: Math.max(0, Number(v.views || 0)),
       lang: videoLangKey(v),
@@ -7315,6 +7372,7 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
         summary: x.summary || '',
         downloadUrl: normalizeDownloadUrl(x.downloadUrl),
         supportInfo: normalizeSupportInfo(x.supportInfo),
+        duration: normalizeDuration(x.duration),
         likes: Number(x.likes || 0),
         views: Number(x.views || 0),
         createdAt: x.createdAt || new Date().toISOString(),
@@ -7461,6 +7519,7 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
         '<span class="video-thumb-fallback" aria-hidden="true">🎬</span>' +
         '<span class="video-cat-badge">' + esc(T(v.category)) + '</span>' +
         '<span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>' +
+        (normalizeDuration(v.duration) ? '<span class="video-duration" aria-hidden="true">' + esc(normalizeDuration(v.duration)) + '</span>' : '') +
       '</button>' +
       '<div class="video-body">' +
         '<div class="badge-row">' +
@@ -7547,6 +7606,7 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
         '<button type="button" class="act-btn like' + (liked ? ' is-active' : '') + '" data-v-like-btn="' + idEsc + '" aria-pressed="' + liked + '">' + icon('heart', 15) + '<span>' + T('좋아요') + '</span> <span data-video-likes="' + idEsc + '">' + fmtNum(v.likes) + '</span></button>' +
         '<a class="act-btn video-yt-link" href="' + esc(videoWatchURL(v.videoId)) + '" target="_blank" rel="noopener noreferrer">' + T('유튜브에서 보기 ↗') + '</a>' +
         '<span class="meta-item video-modal-meta">' + icon('eye', 15) + ' ' + T('조회') + ' <span data-video-views="' + idEsc + '">' + fmtNum(v.views) + '</span></span>' +
+        (normalizeDuration(v.duration) ? '<span class="meta-item video-modal-meta video-modal-duration" title="' + esc(T('재생 시간')) + '">' + icon('clock', 15) + ' ' + esc(T('재생 시간')) + ' <strong data-video-duration="' + idEsc + '">' + esc(normalizeDuration(v.duration)) + '</strong></span>' : '') +
         '<span class="video-actions-spacer"></span>' +
         '<button type="button" class="act-btn report" data-v-report-btn="' + idEsc + '">' + icon('flag', 15) + ' ' + T('신고하기') + '</button>' +
         (v.isMine ? '<button type="button" class="act-btn" data-v-edit-btn="' + idEsc + '">' + icon('pen', 15) + ' ' + T('수정') + '</button>' +
@@ -7655,6 +7715,7 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
       $('#vfSummary').value = video.summary || '';
       $('#vfDownloadUrl').value = normalizeDownloadUrl(video.downloadUrl);
       $('#vfSupportInfo').value = normalizeSupportInfo(video.supportInfo);
+      $('#vfDuration').value = normalizeDuration(video.duration);
       $('#vfAgree').checked = true;
     } else {
       $('#vfCreator').value = state.prefs.lastAuthor || googleDisplayName(cloud.authUser) || '';
@@ -7676,6 +7737,8 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
       summary: $('#vfSummary').value.trim(),
       downloadUrl: normalizeDownloadUrl($('#vfDownloadUrl').value),
       supportInfo: normalizeSupportInfo($('#vfSupportInfo').value),
+      durationRaw: $('#vfDuration').value.trim(),
+      duration: normalizeDuration($('#vfDuration').value),
       agree: $('#vfAgree').checked
     };
   }
@@ -7690,6 +7753,7 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
     if (!data.category) add($('#vfCategory'), $('#errVfCategory'), T('분류를 선택해 주세요.'));
     if (!data.summary) add($('#vfSummary'), $('#errVfSummary'), T('한 줄 소개를 입력해 주세요.'));
     if (data.downloadUrl && !isSafeDownloadLink(data.downloadUrl)) add($('#vfDownloadUrl'), $('#errVfDownloadUrl'), T('http:// 또는 https://로 시작하는 올바른 링크만 입력할 수 있어요.'));
+    if (data.durationRaw && !data.duration) add($('#vfDuration'), $('#errVfDuration'), T('재생 시간은 03:45 또는 1:02:03 형식으로 입력해 주세요.'));
     // 🛡️ 욕설·비속어 필터 — 제목·제작자 필명·한 줄 소개
     var badMsg = badWordNotice();
     if (data.title && checkBadWords(data.title)) add($('#vfTitle'), $('#errVfTitle'), badMsg, true);
@@ -7722,7 +7786,7 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
       if (!v) { toast(T('영상을 찾을 수 없어요.'), 'danger'); closeDialog($('#videoWriteModal')); return; }
       v.videoId = data.videoId; v.title = data.title; v.creator = data.creator;
       v.category = data.category; v.aiTool = data.aiTool; v.summary = data.summary;
-      v.downloadUrl = data.downloadUrl; v.supportInfo = data.supportInfo;
+      v.downloadUrl = data.downloadUrl; v.supportInfo = data.supportInfo; v.duration = data.duration;
       v.updatedAt = new Date().toISOString();
       saveVideos();
       cloudUpdateVideo(v);
@@ -7734,7 +7798,7 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
         id: 'v-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
         videoId: data.videoId, title: data.title, creator: data.creator,
         category: data.category, aiTool: data.aiTool, summary: data.summary,
-        downloadUrl: data.downloadUrl, supportInfo: data.supportInfo,
+        downloadUrl: data.downloadUrl, supportInfo: data.supportInfo, duration: data.duration,
         likes: 0, views: 0, createdAt: new Date().toISOString(), isMine: true
       };
       state.videos.unshift(nv);
