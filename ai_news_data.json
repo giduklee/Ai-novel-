@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-25T08:11:22Z",
- "generatedAtKst": "2026-12-25 17:11 KST",
- "attribution": "공식 발표 RSS·대한민국 정책브리핑 정책뉴스(공공누리 1유형)·NIST(US Gov Public Domain)·Qwen 공식 연구 피드 기반 요약·원문 링크 제공 (전문 미게재)",
- "copyright": "Summaries are short excerpts (<=160 chars) from official public RSS feeds, the Korea Policy Briefing OpenAPI (KOGL Type 1, attribution required), the U.S. NIST news feed (US Gov Public Domain) and the official Alibaba Qwen research feed; all rights belong to the original publishers (OpenAI, Google, Google DeepMind, Hugging Face, Ministry of Culture, Sports and Tourism of Korea, NIST, Alibaba Qwen).",
- "sourceCount": 7,
+ "generatedAt": "2026-12-25T08:33:06Z",
+ "generatedAtKst": "2026-12-25 17:33 KST",
+ "attribution": "공식 발표 RSS·대한민국 정책브리핑 정책뉴스(공공누리 1유형)·NIST(US Gov Public Domain)·Qwen 공식 연구 피드·xAI·일론 머스크(X 공개 발표) 기반 요약·원문 링크 제공 (전문 미게재)",
+ "copyright": "Summaries are short excerpts (<=160 chars) from official public RSS feeds, the Korea Policy Briefing OpenAPI (KOGL Type 1, attribution required), the U.S. NIST news feed (US Gov Public Domain), the official Alibaba Qwen research feed and public posts by xAI and Elon Musk on X; all rights belong to the original publishers (OpenAI, Google, Google DeepMind, Hugging Face, Ministry of Culture, Sports and Tourism of Korea, NIST, Alibaba Qwen, xAI, Elon Musk).",
+ "sourceCount": 8,
  "sources": [
   {
    "key": "openai",
@@ -48,6 +48,17 @@
    "url": "https://qwen.ai/research/rss",
    "fallbackFeed": "https://qwenlm.github.io/blog/index.xml",
    "home": "https://qwen.ai/research"
+  },
+  {
+   "key": "xai",
+   "name": "𝕏 xAI",
+   "url": "https://x.com/xai",
+   "home": "https://x.com/elonmusk",
+   "authors": [
+    "https://x.com/xai",
+    "https://x.com/elonmusk"
+   ],
+   "via": "xsearch public posts (short excerpts only)"
   }
  ],
  "status": {
@@ -83,6 +94,11 @@
    "http": 200,
    "url": "https://qwen.ai/research/rss"
   },
+  "xai": {
+   "ok": true,
+   "count": 5,
+   "file": "ai_news_x_posts.json"
+  },
   "korea_policy": {
    "ok": true,
    "scanned": 236,
@@ -93,6 +109,45 @@
   }
  },
  "items": [
+  {
+   "id": "xai-f80133bea1ff",
+   "source": "xai",
+   "sourceName": "𝕏 xAI",
+   "title": "Used Grok Bot to compress and speed up the video and add the sound track",
+   "titleKo": "머스크, Grok Bot으로 영상 압축·속도 개선하고 사운드트랙 입혔다",
+   "summary": "Elon Musk: used Grok Bot to compress and speed up the video and add the soundtrack.",
+   "summaryKo": "일론 머스크가 Grok Bot을 이용해 영상을 압축하고 속도를 높이는 한편 사운드트랙까지 입혔다고 X에 밝혔다. Grok Bot이 영상 후반 작업까지 맡은 사례다.",
+   "tag": "Grok Bot",
+   "link": "https://x.com/elonmusk/status/2136252695493132309",
+   "publishedAt": "2026-12-25T00:08:26Z",
+   "author": "@elonmusk"
+  },
+  {
+   "id": "xai-c36dea1e1ea1",
+   "source": "xai",
+   "sourceName": "𝕏 xAI",
+   "title": "We decided to go with the 1.8T looped model for Grok 4.8, as it far outperformed the 1.7T unlooped.",
+   "titleKo": "머스크, Grok 4.8엔 1.8T 루프드 모델 확정… 크리스마스 직후 베타 공개",
+   "summary": "The 1.8T looped model is in RL and climbing; a beta is due shortly after Christmas. The 3.6T looped model has started training, about 20 days to completion.",
+   "summaryKo": "1.7T 언루프드보다 성능이 크게 앞서 Grok 4.8에 1.8T 루프드 모델을 선택했다. 현재 RL 학습 중이며 크리스마스 직후 베타를 공개하고, 3.6T 루프드 모델은 학습을 시작해 약 20일 뒤 완료된다.",
+   "tag": "Grok 4.8",
+   "link": "https://x.com/elonmusk/status/2136222634945790377",
+   "publishedAt": "2026-12-24T22:08:59Z",
+   "author": "@elonmusk"
+  },
+  {
+   "id": "xai-c9bfe8554493",
+   "source": "xai",
+   "sourceName": "𝕏 xAI",
+   "title": "Give Grok @Bot your hardest jobs",
+   "titleKo": "머스크 “가장 어려운 일은 Grok Bot에게 맡겨라”",
+   "summary": "Elon Musk on X: “Give Grok @Bot your hardest jobs.”",
+   "summaryKo": "일론 머스크가 X에서 Grok Bot에 가장 어려운 작업을 맡기라고 권했다. 최근 연이어 Grok Bot 사용을 독려하는 짧은 게시물이다.",
+   "tag": "Grok Bot",
+   "link": "https://x.com/elonmusk/status/2136006621939810703",
+   "publishedAt": "2026-12-24T07:50:38Z",
+   "author": "@elonmusk"
+  },
   {
    "id": "korea_policy-3c7c73b42094",
    "source": "korea_policy",
@@ -131,6 +186,19 @@
    "tag": "Safety and Alignment",
    "link": "https://openai.com/index/surprising-agent-behavior-in-eim1",
    "publishedAt": "2026-12-23T00:00:00Z"
+  },
+  {
+   "id": "xai-017a1c5bb7e1",
+   "source": "xai",
+   "sourceName": "𝕏 xAI",
+   "title": "Gift Grok @Bot to your friends & family. They will love it!",
+   "titleKo": "머스크, Grok Bot 선물하기 홍보… “친구·가족에게 선물하세요”",
+   "summary": "Elon Musk promotes gifting Grok @Bot to friends and family.",
+   "summaryKo": "일론 머스크가 친구와 가족에게 Grok Bot을 선물하라고 X에 올렸다. “그들이 좋아할 것”이라며 Grok Bot 선물하기를 소개했다.",
+   "tag": "Grok Bot",
+   "link": "https://x.com/elonmusk/status/2135516928831574522",
+   "publishedAt": "2026-12-22T23:24:46Z",
+   "author": "@elonmusk"
   },
   {
    "id": "openai-aeb6ccc70b9b",
@@ -182,6 +250,19 @@
    "license": "공공누리 1유형",
    "licenseEn": "Korean original · KOGL Type 1",
    "lang": "ko"
+  },
+  {
+   "id": "xai-8c3995e65bb8",
+   "source": "xai",
+   "sourceName": "𝕏 xAI",
+   "title": "The 1.8T looped model finishes training this week. It’s legit.",
+   "titleKo": "머스크, Grok용 1.8T 루프드 모델 이번 주 학습 완료… 3.6T는 ‘교사·RL 평가자’",
+   "summary": "The 3.6T looped model starts training at the end of the week. Too big to serve efficiently, but it will be a great teacher / RL evaluator.",
+   "summaryKo": "Grok용 1.8T 루프드 모델이 이번 주 학습을 마친다. 3.6T 루프드 모델은 주말에 학습을 시작하는데, 효율적으로 서빙하기엔 너무 크지만 훌륭한 교사·RL 평가자 역할을 할 것이라고 밝혔다.",
+   "tag": "Grok 4.8",
+   "link": "https://x.com/elonmusk/status/2135246488980639990",
+   "publishedAt": "2026-12-22T05:30:08Z",
+   "author": "@elonmusk"
   },
   {
    "id": "openai-28d968d7b7b0",
