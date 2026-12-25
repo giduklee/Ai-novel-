@@ -549,11 +549,17 @@ body:has(dialog[open]){overflow:hidden}
 .modal-card{display:flex; flex-direction:column; width:100%; max-height:calc(100dvh - 24px); background:var(--surface); border:1px solid var(--border); border-radius:20px; box-shadow:var(--shadow-lg); overflow:hidden}
 dialog[open] .modal-card{animation:modalPop .18s ease-out}
 @keyframes modalPop{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:translateY(0)}}
-.modal-head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:18px 16px 12px 22px; border-bottom:1px solid var(--border)}
+.modal-head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:18px 16px 12px 22px; border-bottom:1px solid var(--border); flex-shrink:0}
 .modal-kicker{font-size:12px; font-weight:800; color:var(--accent-strong); letter-spacing:.04em; margin-bottom:2px}
 .modal-head h2{font-size:19px; font-weight:800; letter-spacing:-.01em}
-.modal-body{padding:18px 22px 22px; overflow-y:auto; -webkit-overflow-scrolling:touch}
-.modal-foot{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 20px; border-top:1px solid var(--border); background:var(--surface)}
+.modal-card > form{display:flex; flex-direction:column; flex:1 1 auto; min-height:0}
+.modal-body{flex:1 1 auto; min-height:0; padding:18px 22px 22px; overflow-y:auto; -webkit-overflow-scrolling:touch; scrollbar-gutter:stable; scrollbar-width:thin; scrollbar-color:var(--border-strong) transparent}
+.modal-body::-webkit-scrollbar{width:8px; height:8px}
+.modal-body::-webkit-scrollbar-track{background:transparent}
+.modal-body::-webkit-scrollbar-thumb{background:var(--border-strong); border-radius:999px; border:2px solid transparent; background-clip:padding-box}
+.modal-body::-webkit-scrollbar-thumb:hover{background:var(--md-outline)}
+.modal-body::-webkit-scrollbar-corner{background:transparent}
+.modal-foot{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 20px; border-top:1px solid var(--border); background:var(--surface); flex-shrink:0}
 .modal-foot .foot-actions{display:flex; gap:8px; margin-left:auto}
 .form-required-note{font-size:12px; color:var(--muted)}
 .form-grid{display:flex; flex-direction:column; gap:15px}
