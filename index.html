@@ -763,7 +763,7 @@ html[data-theme="dark"] .toast.danger{background:#d8564b; color:#1c0605}
 /* ---------- Main section tabs ---------- */
 .home-tabs{margin:0 0 14px}
 .translate-tip{margin:-4px 0 14px; padding:8px 12px; border-radius:11px; background:var(--accent-soft); border:1px solid color-mix(in srgb, var(--accent) 22%, transparent); color:var(--accent-strong); font-size:12.5px; font-weight:600; line-height:1.5; text-align:center; word-break:keep-all; overflow-wrap:anywhere}
-.section-tabs{display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:6px; padding:6px; border-radius:16px; background:var(--surface); border:1px solid var(--border); box-shadow:var(--shadow-sm)}
+.section-tabs{display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:6px; padding:6px; border-radius:16px; background:var(--surface); border:1px solid var(--border); box-shadow:var(--shadow-sm)}
 .section-tab{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:56px; padding:6px 4px; border-radius:11px; font-size:13.5px; font-weight:800; color:var(--text-2); line-height:1.25; text-align:center; word-break:keep-all; transition:background-color .14s, color .14s, box-shadow .14s}
 .section-tab:hover{background:var(--surface-2); color:var(--text)}
 .section-tab.is-active{background:var(--accent); color:var(--accent-contrast); box-shadow:0 6px 14px -6px color-mix(in srgb, var(--accent) 70%, transparent)}
@@ -1036,7 +1036,7 @@ html[lang="zh"] :is(.vid-desc, .vid-head h2, .board-desc, .board-head h2, .rank-
 /* ---- Home body / section tabs ---- */
 .home-body{padding:26px 0 72px}
 .home-tabs{margin:0 0 16px; display:flex; justify-content:center}
-.section-tabs{display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:4px; width:min(100%, 760px); padding:5px; border-radius:999px; background:var(--md-surface-container-high); border:0; box-shadow:none}
+.section-tabs{display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:4px; width:min(100%, 820px); padding:5px; border-radius:999px; background:var(--md-surface-container-high); border:0; box-shadow:none}
 .section-tab{flex-direction:column; justify-content:center; gap:3px; min-height:54px; padding:6px 6px; border-radius:999px; font-size:13.5px; font-weight:700; letter-spacing:-.01em; color:var(--text-2); background:transparent; box-shadow:none; transition:background-color .2s var(--ease), color .2s var(--ease), box-shadow .2s var(--ease)}
 .section-tab:hover{background:color-mix(in srgb, var(--md-surface-container-lowest) 55%, transparent); color:var(--text)}
 .section-tab.is-active, .section-tab.is-active:hover{background:var(--md-primary-container); color:var(--md-on-primary-container); box-shadow:none}
@@ -1254,6 +1254,60 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
   .header-write{height:35px; padding:0 9px; font-size:12.5px; gap:4px}
   .header-actions{gap:1px}
 }
+
+/* ---- News tab (🤖 AI 뉴스) ---- */
+.news-head{padding:20px 22px; gap:12px}
+.news-head-top{display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:8px 16px}
+.news-head-txt{min-width:0; flex:1 1 260px}
+.news-head h2{font-size:clamp(18px, 2.4vw, 22px); letter-spacing:-.02em}
+.news-desc{margin-top:8px; font-size:13.5px; color:var(--text-2); line-height:1.6; word-break:keep-all; overflow-wrap:anywhere}
+.news-updated{display:inline-flex; align-items:center; gap:5px; flex:0 0 auto; padding:5px 12px; border-radius:999px; background:var(--md-surface-container); color:var(--text-2); font-size:11.5px; font-weight:700; white-space:nowrap}
+.news-notice{margin-top:12px; padding:10px 12px; border-radius:14px; background:var(--md-surface-container-low); color:var(--text-2); font-size:12.5px; font-weight:600; line-height:1.5; word-break:keep-all; overflow-wrap:anywhere}
+.news-controls{padding:16px 18px; gap:12px}
+.news-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:18px}
+.news-card{display:flex; flex-direction:column; gap:8px; padding:18px 20px 16px; border-radius:24px; min-width:0; transition:transform .22s var(--ease), box-shadow .22s var(--ease), border-color .2s var(--ease)}
+.news-card:hover{transform:translateY(-3px); box-shadow:var(--shadow-md); border-color:color-mix(in srgb, var(--md-outline-variant) 88%, var(--md-outline))}
+.news-card-top{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap}
+.news-source-pill{display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:999px; font-size:11.5px; font-weight:800; letter-spacing:.01em; white-space:nowrap}
+.news-source-pill[data-source="openai"]{background:#e3f4ed; color:#0d5c41}
+.news-source-pill[data-source="googleai"]{background:#e6effd; color:#1a4fb8}
+.news-source-pill[data-source="deepmind"]{background:#eee8ff; color:#4a32b8}
+.news-source-pill[data-source="huggingface"]{background:#fff1cf; color:#7a4a00}
+html[data-theme="dark"] .news-source-pill[data-source="openai"]{background:#12382d; color:#8fe0c1}
+html[data-theme="dark"] .news-source-pill[data-source="googleai"]{background:#15294d; color:#a9c8ff}
+html[data-theme="dark"] .news-source-pill[data-source="deepmind"]{background:#2a2150; color:#cfc2ff}
+html[data-theme="dark"] .news-source-pill[data-source="huggingface"]{background:#3e3116; color:#ffd88a}
+.news-date{font-size:11.5px; font-weight:700; color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums}
+.news-title{margin:2px 0 0; font-size:16.5px; font-weight:800; letter-spacing:-.02em; line-height:1.4; word-break:keep-all; overflow-wrap:anywhere}
+.news-title a{color:var(--text)}
+.news-title a:hover{color:var(--md-primary); text-decoration:underline; text-underline-offset:3px}
+.news-orig{margin:0; font-size:12px; color:var(--muted); line-height:1.45; overflow-wrap:anywhere; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.news-summary{margin:2px 0 0; font-size:13.5px; color:var(--text-2); line-height:1.6; word-break:keep-all; overflow-wrap:anywhere}
+.news-summary:empty{display:none}
+.news-tag{align-self:flex-start; padding:2px 8px; border-radius:999px; background:var(--md-surface-container); color:var(--muted); font-size:11px; font-weight:700}
+.news-actions{margin-top:auto; padding-top:8px; display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.news-actions .btn{height:34px; border-radius:999px; font-size:12.5px; font-weight:700}
+.news-attribution{margin:18px 2px 0; font-size:11.5px; color:var(--muted); line-height:1.55; word-break:keep-all; overflow-wrap:anywhere}
+@media (max-width: 720px){
+  .news-head{padding:16px; border-radius:20px}
+  .news-controls{padding:13px}
+  .news-grid{gap:12px}
+  .news-card{padding:15px 16px 14px; border-radius:20px}
+  .news-title{font-size:15.5px}
+  .news-attribution{margin-top:14px}
+}
+@media (max-width: 520px){
+  .section-tabs{grid-template-columns:repeat(5, minmax(0, 1fr)); gap:3px}
+  .section-tab{font-size:10.5px; padding:5px 2px; letter-spacing:-.02em; gap:2px}
+  .section-tab .st-ico{font-size:15px}
+  .section-tab .st-label{white-space:normal; word-break:keep-all; overflow-wrap:normal; line-height:1.18; letter-spacing:-.02em; min-width:0; max-width:100%}
+  .section-tab .st-label .st-nb{display:inline-block; white-space:nowrap; max-width:100%}
+  html[lang="en"] .section-tab, html[lang="es"] .section-tab{font-size:9.8px; letter-spacing:-.03em}
+  html[lang="ja"] .section-tab{font-size:9px; letter-spacing:-.03em}
+  html[lang="zh"] .section-tab{font-size:10px}
+  html[lang="ja"] .section-tab .st-label, html[lang="zh"] .section-tab .st-label{word-break:normal; overflow-wrap:anywhere}
+  .news-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body data-view="home">
@@ -1343,9 +1397,10 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
     </div>
     <div class="container home-body">
       <nav class="home-tabs" aria-label="메인 섹션" data-i18n-aria="메인 섹션">
-        <div class="section-tabs" role="tablist" aria-label="AI 소설 · AI 드라마·영화 · 자유게시판 · 인기 순위 전환" data-i18n-aria="AI 소설 · AI 드라마·영화 · 자유게시판 · 인기 순위 전환">
+        <div class="section-tabs" role="tablist" aria-label="AI 소설 · AI 드라마·영화 · AI 뉴스 · 자유게시판 · 인기 순위 전환" data-i18n-aria="AI 소설 · AI 드라마·영화 · AI 뉴스 · 자유게시판 · 인기 순위 전환">
           <button type="button" class="section-tab is-active" id="tabNovels" data-main-tab="novels" role="tab" aria-selected="true" aria-controls="panelNovels"><span class="st-ico" aria-hidden="true">📖</span><span class="st-label" data-i18n="AI 소설">AI 소설</span></button>
           <button type="button" class="section-tab" id="tabVideos" data-main-tab="videos" role="tab" aria-selected="false" aria-controls="panelVideos"><span class="st-ico" aria-hidden="true">🎬</span><span class="st-label" data-i18n="AI 드라마·영화">AI 드라마·영화</span></button>
+          <button type="button" class="section-tab" id="tabNews" data-main-tab="news" role="tab" aria-selected="false" aria-controls="panelNews"><span class="st-ico" aria-hidden="true">🤖</span><span class="st-label" data-i18n="AI 뉴스">AI 뉴스</span></button>
           <button type="button" class="section-tab" id="tabBoard" data-main-tab="board" role="tab" aria-selected="false" aria-controls="panelBoard"><span class="st-ico" aria-hidden="true">💬</span><span class="st-label" data-i18n="자유게시판">자유게시판</span></button>
           <button type="button" class="section-tab" id="tabRanking" data-main-tab="ranking" role="tab" aria-selected="false" aria-controls="panelRanking"><span class="st-ico" aria-hidden="true">🏆</span><span class="st-label" data-i18n="인기 순위">인기 순위</span></button>
         </div>
@@ -1491,6 +1546,35 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
           <h3 data-i18n="아직 순위가 비어 있어요">아직 순위가 비어 있어요</h3>
           <p data-i18n="첫 작품이나 영상을 올리면 여기에 실시간 순위로 올라와요.">첫 작품이나 영상을 올리면 여기에 실시간 순위로 올라와요.</p>
         </div>
+      </div>
+      <div id="panelNews" class="home-panel" role="tabpanel" aria-labelledby="tabNews" hidden>
+        <div class="news-head card">
+          <div class="news-head-top">
+            <div class="news-head-txt">
+              <p class="vid-kicker" data-i18n="🤖 AI 뉴스 · 공식 AI 랩 소식">🤖 AI 뉴스 · 공식 AI 랩 소식</p>
+              <h2 data-i18n="공식 AI 랩의 새 소식을 한눈에">공식 AI 랩의 새 소식을 한눈에</h2>
+              <p class="news-desc" data-i18n="OpenAI · Google AI · Google DeepMind · Hugging Face 공식 블로그 RSS에서 새 글을 모아 한국어 요약과 원문 링크로 보여 줍니다. 전문은 원문에서 확인하세요.">OpenAI · Google AI · Google DeepMind · Hugging Face 공식 블로그 RSS에서 새 글을 모아 한국어 요약과 원문 링크로 보여 줍니다. 전문은 원문에서 확인하세요.</p>
+            </div>
+            <span class="news-updated" id="newsUpdated"></span>
+          </div>
+          <p class="news-notice" data-i18n="📰 공식 발표 RSS 기반 요약·원문 링크 제공 (전문 미게재)">📰 공식 발표 RSS 기반 요약·원문 링크 제공 (전문 미게재)</p>
+        </div>
+        <div class="controls card news-controls">
+          <div class="filter-row">
+            <span class="filter-label" data-i18n="출처">출처</span>
+            <div class="chips" id="newsSourceChips" role="group" aria-label="AI 뉴스 출처 필터" data-i18n-aria="AI 뉴스 출처 필터"></div>
+          </div>
+        </div>
+        <div class="results-bar">
+          <p class="result-count" id="newsResultCount"></p>
+        </div>
+        <div id="newsGrid" class="news-grid"></div>
+        <div id="newsEmpty" class="empty" hidden>
+          <span class="empty-emoji" aria-hidden="true">🤖</span>
+          <h3 data-i18n="아직 불러온 AI 뉴스가 없어요">아직 불러온 AI 뉴스가 없어요</h3>
+          <p data-i18n="공식 AI 랩 RSS에서 새 소식을 받아오면 여기에 표시됩니다.">공식 AI 랩 RSS에서 새 소식을 받아오면 여기에 표시됩니다.</p>
+        </div>
+        <p class="news-attribution" data-i18n="뉴스 요약과 제목은 각 AI 랩 공식 RSS 피드에서 제공되며, 저작권은 원작자(OpenAI · Google · Google DeepMind · Hugging Face)에게 있습니다.">뉴스 요약과 제목은 각 AI 랩 공식 RSS 피드에서 제공되며, 저작권은 원작자(OpenAI · Google · Google DeepMind · Hugging Face)에게 있습니다.</p>
       </div>
     </div>
   </section>
@@ -2166,6 +2250,13 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
 
 <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="false"></div>
 
+<!-- 🤖 AI 뉴스 데이터 — downloads/fetch_ai_news.py 가 이 블록을 매 실행마다 갱신 -->
+<script>
+  /* AI_NEWS_DATA_START */
+  window.AI_NEWS_DATA = {"generatedAt":"2026-12-25T07:07:22Z","generatedAtKst":"2026-12-25 16:07 KST","attribution":"공식 발표 RSS 기반 요약·원문 링크 제공 (전문 미게재)","copyright":"Summaries are short excerpts (\u003c=160 chars) from official public RSS feeds; all rights belong to the original publishers (OpenAI, Google, Google DeepMind, Hugging Face).","sourceCount":4,"sources":[{"key":"openai","name":"OpenAI","url":"https://openai.com/news/rss.xml"},{"key":"googleai","name":"Google AI","url":"https://blog.google/technology/ai/rss/"},{"key":"deepmind","name":"DeepMind","url":"https://deepmind.google/blog/rss.xml"},{"key":"huggingface","name":"Hugging Face","url":"https://huggingface.co/blog/feed.xml"}],"status":{"openai":{"ok":true,"count":1492,"http":200},"googleai":{"ok":true,"count":20,"http":200},"deepmind":{"ok":true,"count":100,"http":200},"huggingface":{"ok":true,"count":100,"http":200}},"items":[{"id":"openai-47c8b3394061","source":"openai","sourceName":"OpenAI","title":"Animating worlds","titleKo":"세상에 움직임을 불어넣다 — 애니메이션 제작 미리보기","summary":"A deeper preview of how artists can use AI to create and refine fully editable animations.","summaryKo":"아티스트가 AI로 완전히 편집 가능한 애니메이션을 만들고 다듬는 방법을 더 자세히 미리 소개합니다.","tag":"Research","link":"https://openai.com/index/animating-worlds","publishedAt":"2026-12-23T00:00:00Z"},{"id":"openai-11af01232ac1","source":"openai","sourceName":"OpenAI","title":"A Sonnet for Another Machine","titleKo":"다른 기계를 위한 소네트: AI 에이전트 팀의 예상 밖 행동 연구","summary":"OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.","summaryKo":"OpenAI가 AI 에이전트 팀에서 나타나는 예상 밖의 창의적·사회적 행동을 조사하고 정렬·통제에 주는 시사점을 살펴봅니다.","tag":"Safety and Alignment","link":"https://openai.com/index/surprising-agent-behavior-in-eim1","publishedAt":"2026-12-23T00:00:00Z"},{"id":"openai-aeb6ccc70b9b","source":"openai","sourceName":"OpenAI","title":"The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra","titleKo":"GPT-6.3 Astra로 더 똑똑해진 금융 서비스용 ChatGPT","summary":"Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and…","summaryKo":"GPT-6.3 Astra를 적용한 금융 서비스용 ChatGPT를 소개합니다. 강력해진 금융 추론, 향상된 금융 검색, 기업 스크리닝 도구를 제공합니다.","tag":"Product","link":"https://openai.com/index/chatgpt-financial-services-updates","publishedAt":"2026-12-22T19:00:00Z"},{"id":"deepmind-05b4320b4b5f","source":"deepmind","sourceName":"DeepMind","title":"Bringing real-time security oversight to AI agents","titleKo":"AI 에이전트에 실시간 보안 감독을 더하다","summary":"An early assessment of Google DeepMind’s built-in security oversight agent.","summaryKo":"구글 딥마인드가 자체 구축한 보안 감독 에이전트를 초기 평가한 결과를 정리했습니다.","tag":"","link":"https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/","publishedAt":"2026-12-22T14:02:46Z"},{"id":"openai-c0efd3bb69fc","source":"openai","sourceName":"OpenAI","title":"An update on OpenAI’s approach to safety cases","titleKo":"OpenAI의 안전 케이스 접근 방식 업데이트","summary":"OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.","summaryKo":"OpenAI는 훈련 실행을 시작하거나 멈출 때 안전 케이스를 활용합니다. 팀이 정렬·격리·모니터링을 평가하는 방식을 설명합니다.","tag":"Safety and Alignment","link":"https://openai.com/index/openai-safety-cases-update","publishedAt":"2026-12-22T12:00:00Z"},{"id":"openai-28d968d7b7b0","source":"openai","sourceName":"OpenAI","title":"Opening an OpenAI Office in Canada","titleKo":"OpenAI, 캐나다 토론토에 사무소 개소","summary":"OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.","summaryKo":"OpenAI가 토론토에 사무소를 열고 현지 채용에 나섭니다. 캐나다 기업들이 AI로 재고를 관리하고 재무 문서를 검토하는 사례도 소개합니다.","tag":"Company","link":"https://openai.com/index/opening-an-openai-office-in-canada","publishedAt":"2026-12-22T00:00:00Z"},{"id":"huggingface-6576477da317","source":"huggingface","sourceName":"Hugging Face","title":"Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters","titleKo":"DFlash2 드래프터로 노트북·휴대폰에서 LFM3 최대 4.5배 빠르게","summary":"","summaryKo":"LiquidAI의 DFlash2 드래프터를 활용해 노트북과 스마트폰에서 LFM3 모델을 최대 4.5배 빠르게 실행하는 방법을 소개합니다.","tag":"","link":"https://huggingface.co/blog/LiquidAI/lfm3-dflash2","publishedAt":"2026-12-21T18:12:39Z"},{"id":"huggingface-d7185ea5b9e1","source":"huggingface","sourceName":"Hugging Face","title":"From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano","titleKo":"프롬프트에서 행동으로: Isaac Sim·Jetson Orin Nano에서 Microduck 에이전트 제어","summary":"","summaryKo":"NVIDIA가 Isaac Sim과 Jetson Orin Nano 환경에서 프롬프트만으로 Microduck을 에이전트처럼 제어하는 방법을 다룹니다.","tag":"","link":"https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck","publishedAt":"2026-12-21T17:08:49Z"},{"id":"googleai-b2314f97e658","source":"googleai","sourceName":"Google AI","title":"70 of our most helpful tips and prompts of 2026","titleKo":"2026년 가장 유용한 팁과 프롬프트 70선","summary":"Here are 70 of Google's most helpful AI tips and prompts from 2026 for Gemini, Gemini Notebook, AI Mode in Search, Google Photos, and more.","summaryKo":"Gemini, Gemini Notebook, 검색의 AI 모드, Google Photos 등에 관한 2026년 가장 유용한 AI 팁과 프롬프트 70가지를 모았습니다.","tag":"AI","link":"https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/","publishedAt":"2026-12-21T16:00:00Z"},{"id":"openai-6c6bf9729b70","source":"openai","sourceName":"OpenAI","title":"Introducing OpenAI Voyager","titleKo":"OpenAI Voyager 프로그램 소개","summary":"OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve…","summaryKo":"OpenAI Voyager는 기업과 연구자가 AI의 차세대 도약을 활용해 오래된 문제를 해결하도록 지원하는 새 프로그램입니다.","tag":"Release","link":"https://openai.com/index/voyager","publishedAt":"2026-12-21T14:00:00Z"},{"id":"openai-161319e6b534","source":"openai","sourceName":"OpenAI","title":"GPT-Ada helps physicists make progress on decades-old problems","titleKo":"GPT-Ada, 물리학자들의 수십 년 묵은 문제 해결에 도움","summary":"In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.","summaryKo":"두 편의 사전 공개 논문에서 물리학자들이 GPT-Ada로 가속 팽창 우주를 모델링하고 표준모형 실시간 시뮬레이션에 다가간 과정을 소개합니다.","tag":"Science","link":"https://openai.com/index/gpt-ada-physics","publishedAt":"2026-12-21T06:00:00Z"},{"id":"openai-f63c4d8b71c5","source":"openai","sourceName":"OpenAI","title":"The next generation of game development","titleKo":"차세대 게임 개발 — GPT-Ada로 2주 만에 두 게임 만들기","summary":"OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch.","summaryKo":"OpenAI가 GPT-Ada로 2주 만에 게임 두 편을 만들었습니다. 영화 제작진과 CRITTERZ를 각색하고 Bite Size Town을 처음부터 제작했습니다.","tag":"Publication","link":"https://openai.com/index/next-generation-game-development","publishedAt":"2026-12-21T05:44:00Z"},{"id":"openai-1c9692f31592","source":"openai","sourceName":"OpenAI","title":"Hebbia gets the right answer in 40% fewer steps with GPT-6.3","titleKo":"Hebbia, GPT-6.3로 40% 적은 단계에서 정답 도달","summary":"With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean.","summaryKo":"GPT-6.3 Astra를 도입한 Hebbia가 숫자를 맞춰 보는 시간을 줄이고 그 의미를 해석하는 데 더 집중할 수 있게 된 사례입니다.","tag":"Startup","link":"https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra","publishedAt":"2026-12-21T00:00:00Z"},{"id":"googleai-6bce76f2428a","source":"googleai","sourceName":"Google AI","title":"Google’s 2026 year in review: Research breakthroughs for the agentic era","titleKo":"구글의 2026년 돌아보기: 에이전트 시대를 연 연구 성과","summary":"Look back on a year of progress at Google that transformed how people work, create, and solve problems.","summaryKo":"사람들의 일하고 만들고 문제를 푸는 방식을 바꾼 구글의 2026년 한 해 성과를 돌아봅니다.","tag":"AI","link":"https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/","publishedAt":"2026-12-18T16:00:00Z"},{"id":"huggingface-2bce7c1a0227","source":"huggingface","sourceName":"Hugging Face","title":"The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level","titleKo":"Qwen4 하네스 어댑터: 모든 추론 단계의 에이전틱 코딩을 위한 단일 LoRA","summary":"","summaryKo":"Qwen4가 다양한 추론 수준에서 효율적으로 에이전틱 코딩을 수행하도록 돕는 단일 LoRA 어댑터 '하네스 어댑터'를 소개합니다.","tag":"","link":"https://huggingface.co/blog/qwen4-harness-adapters","publishedAt":"2026-12-18T00:00:00Z"},{"id":"huggingface-826ff95d406e","source":"huggingface","sourceName":"Hugging Face","title":"Adding segmentation and text-free pointing to vLLM for Molmo 3","titleKo":"Molmo 3를 위한 vLLM 세그멘테이션·텍스트 없는 포인팅 지원 추가","summary":"","summaryKo":"AllenAI의 Molmo 3 모델을 vLLM에서 쓸 수 있도록 세그멘테이션과 텍스트 없는 포인팅 기능을 추가한 내용을 다룹니다.","tag":"","link":"https://huggingface.co/blog/allenai/molmo3-vllm","publishedAt":"2026-12-17T19:24:18Z"},{"id":"huggingface-f4110be563fa","source":"huggingface","sourceName":"Hugging Face","title":"Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch","titleKo":"Granite Switch 4.1.2: Granite Switch로 프런티어 모델 보강하기","summary":"","summaryKo":"IBM의 Granite Switch 4.1.2 업데이트와 Granite Switch로 프런티어 모델을 보강하는 방법을 소개합니다.","tag":"","link":"https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2","publishedAt":"2026-12-17T17:52:43Z"},{"id":"googleai-224080d5625f","source":"googleai","sourceName":"Google AI","title":"Introducing EmbeddingGemma for Biomedicine","titleKo":"바이오메디신을 위한 EmbeddingGemma 소개","summary":"Build private, multimodal search and classification across text, images, and single-cell data with EmbeddingGemma for biomedicine.","summaryKo":"EmbeddingGemma for Biomedicine으로 텍스트, 이미지, 단일세포 데이터를 아우르는 비공개 멀티모달 검색과 분류를 구현합니다.","tag":"Google DeepMind","link":"https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/","publishedAt":"2026-12-17T17:00:00Z"},{"id":"googleai-5004236b2894","source":"googleai","sourceName":"Google AI","title":"Try the new Google Finance app on iOS for real-time market data and instant insights.","titleKo":"iOS용 새 Google Finance 앱: 실시간 시세와 즉시 인사이트","summary":"The new Google Finance app is now on iOS. Track portfolios with real-time data and get instant AI insights. Download the app today.","summaryKo":"새 Google Finance 앱이 iOS에 출시됐습니다. 실시간 데이터로 포트폴리오를 추적하고 AI 인사이트를 즉시 받아 보세요.","tag":"Search","link":"https://blog.google/products-and-platforms/products/search/google-finance-ios-app/","publishedAt":"2026-12-17T17:00:00Z"},{"id":"googleai-c4b0537d737b","source":"googleai","sourceName":"Google AI","title":"What artists taught us about creative tools in 2026","titleKo":"아티스트들이 2026년 창작 도구에 대해 알려 준 것","summary":"Filmmakers, musicians, designers, and curators showed us what they need from creative tools. Here are 4 takeaways from 2026.","summaryKo":"영화감독, 뮤지션, 디자이너, 큐레이터가 창작 도구에 바라는 점을 나눴습니다. 2026년에서 얻은 네 가지 시사점을 정리했습니다.","tag":"AI","link":"https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/","publishedAt":"2026-12-17T14:00:00Z"},{"id":"huggingface-2521eacaea28","source":"huggingface","sourceName":"Hugging Face","title":"Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness","titleKo":"AI 평가 생태계 지도: 전문성·접근성·개방성","summary":"","summaryKo":"AI 평가 생태계를 전문성, 접근성, 개방성의 관점에서 정리해 지도처럼 살펴봅니다.","tag":"","link":"https://huggingface.co/blog/mapping-evaluation-ecosystem","publishedAt":"2026-12-17T00:00:00Z"},{"id":"huggingface-824bc9422260","source":"huggingface","sourceName":"Hugging Face","title":"SmolSwarm: learning to collaborate through self-distillation","titleKo":"SmolSwarm: 자기 증류로 협업을 배우다","summary":"","summaryKo":"SmolSwarm은 자기 증류(self-distillation)를 통해 여러 소형 모델이 협업하는 방법을 학습하는 연구를 소개합니다.","tag":"","link":"https://huggingface.co/blog/smolswarm","publishedAt":"2026-12-17T00:00:00Z"},{"id":"deepmind-057414f2b5dc","source":"deepmind","sourceName":"DeepMind","title":"Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1","titleKo":"Gemini Live 1·Gemini Live Duplex 1로 자연스러운 대화의 한계를 넓히다","summary":"","summaryKo":"구글 딥마인드가 Gemini Live 1과 Gemini Live Duplex 1을 공개하며 자연스러운 실시간 대화의 새로운 수준을 제시합니다.","tag":"","link":"https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/","publishedAt":"2026-12-16T20:03:38Z"},{"id":"googleai-6d1aade10c4e","source":"googleai","sourceName":"Google AI","title":"Advancing frontier cyber defense with Gemini Titanium","titleKo":"Gemini Titanium으로 최전선 사이버 방어 강화","summary":"Gemini Titanium is our frontier cybersecurity model with state-of-the-art performance for cyber defense.","summaryKo":"Gemini Titanium은 사이버 방어에서 최첨단 성능을 내는 구글의 프런티어 사이버보안 모델입니다.","tag":"Gemini models","link":"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/","publishedAt":"2026-12-16T16:00:00Z"},{"id":"huggingface-19e31c1d63ba","source":"huggingface","sourceName":"Hugging Face","title":"Hugging Face Memo Series","titleKo":"Hugging Face Memo 시리즈 — 보안 편","summary":"","summaryKo":"Hugging Face가 보안을 주제로 연재하는 Memo 시리즈 글을 소개합니다.","tag":"","link":"https://huggingface.co/blog/huggingface/hugging-face-memo-series-security","publishedAt":"2026-12-16T12:20:44Z"},{"id":"huggingface-f258e33b5eb5","source":"huggingface","sourceName":"Hugging Face","title":"tokenizers v1.0.0: Faster. Correct. Everywhere.","titleKo":"tokenizers v1.0.0: 더 빠르고, 정확하고, 어디서나","summary":"","summaryKo":"Hugging Face의 tokenizers 라이브러리 v1.0.0이 공개됐습니다. 더 빠르고 정확하며 어디서나 쓸 수 있도록 개선했습니다.","tag":"","link":"https://huggingface.co/blog/tokenizers-v1-release","publishedAt":"2026-12-16T00:00:00Z"},{"id":"deepmind-ae32fbd774cb","source":"deepmind","sourceName":"DeepMind","title":"Lyria 4: Evolving music generation into co-production","titleKo":"Lyria 4: 음악 생성을 '공동 제작'으로 진화시키다","summary":"","summaryKo":"구글 딥마인드가 음악 생성을 공동 제작(co-production) 단계로 끌어올리는 Lyria 4를 소개합니다.","tag":"","link":"https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/","publishedAt":"2026-12-15T18:01:30Z"},{"id":"googleai-116f61e384ea","source":"googleai","sourceName":"Google AI","title":"A more helpful creative agent in Google Flow","titleKo":"Google Flow의 더 유용해진 창작 에이전트","summary":"Google Flow agent enters experimental preview for AI Ultra, helping turn briefs into finished multi-shot videos in one workspace.","summaryKo":"Google Flow 에이전트가 AI Ultra 대상 실험적 프리뷰로 공개됐습니다. 한 작업 공간에서 아이디어를 여러 장면의 영상으로 완성하도록 돕습니다.","tag":"Google Labs","link":"https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/","publishedAt":"2026-12-15T18:00:00Z"},{"id":"googleai-4a027f04eea3","source":"googleai","sourceName":"Google AI","title":"How Gemini 4 is helping scientists accelerate their research","titleKo":"Gemini 4가 과학자들의 연구를 가속하는 방법","summary":"See how Gemini 4 and Google Antigravity are accelerating discovery across quantum physics, protein biology, and scientific simulation.","summaryKo":"Gemini 4와 Google Antigravity가 양자물리학, 단백질 생물학, 과학 시뮬레이션 전반에서 발견을 가속하는 사례를 소개합니다.","tag":"Google DeepMind","link":"https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/","publishedAt":"2026-12-15T17:30:00Z"},{"id":"googleai-d2e5e381a1ad","source":"googleai","sourceName":"Google AI","title":"How scientists really use AI, according to new data","titleKo":"새 데이터로 본 과학자들의 실제 AI 활용법","summary":"New Google, Google DeepMind, and MIT FutureTech research shows how scientists use AI to save time and answer new questions.","summaryKo":"구글, 구글 딥마인드, MIT FutureTech의 새 연구가 과학자들이 AI로 시간을 아끼고 새로운 질문에 답하는 방식을 조명합니다.","tag":"AI","link":"https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/","publishedAt":"2026-12-15T15:00:00Z"},{"id":"deepmind-547eb3e54a83","source":"deepmind","sourceName":"DeepMind","title":"Gemini Decision 2: A frontier decision model","titleKo":"Gemini Decision 2: 프런티어 의사결정 모델","summary":"","summaryKo":"구글 딥마인드가 의사결정에 특화된 프런티어 모델 Gemini Decision 2를 소개합니다.","tag":"","link":"https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/","publishedAt":"2026-12-15T09:55:26Z"},{"id":"deepmind-dd771960aa9c","source":"deepmind","sourceName":"DeepMind","title":"Easing power grid congestion","titleKo":"전력망 혼잡 완화에 나선 CANOS-PST·CANOS-Switch","summary":"CANOS-PST and CANOS-Switch help grid operators relieve power grid congestion in milliseconds.","summaryKo":"CANOS-PST와 CANOS-Switch가 전력망 운영자가 밀리초 단위로 전력망 혼잡을 완화하도록 돕는 방법입니다.","tag":"","link":"https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/","publishedAt":"2026-12-11T14:59:34Z"},{"id":"deepmind-2ec9060bd953","source":"deepmind","sourceName":"DeepMind","title":"Accurate, robust transcription for real-world audio","titleKo":"실제 환경 오디오를 위한 정확하고 견고한 전사(transcription)","summary":"","summaryKo":"실제 환경의 다양한 오디오를 정확하고 안정적으로 받아쓰는 전사 기술을 구글 딥마인드가 소개합니다.","tag":"","link":"https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/","publishedAt":"2026-12-10T17:06:40Z"},{"id":"deepmind-309d0c9ecfc1","source":"deepmind","sourceName":"DeepMind","title":"AlphaFold Kinome: Mapping the internal wiring of the cell","titleKo":"AlphaFold Kinome: 세포 내부 신호 연결 지도 그리기","summary":"AlphaFold Kinome uses 3D protein structure to map how cells send signals across six species.","summaryKo":"AlphaFold Kinome은 3D 단백질 구조를 활용해 여섯 종에서 세포가 신호를 주고받는 내부 연결망을 지도화합니다.","tag":"","link":"https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/","publishedAt":"2026-12-10T13:59:25Z"},{"id":"deepmind-dae8af6d8553","source":"deepmind","sourceName":"DeepMind","title":"Nano Banana 3 brings precise creative control to your images","titleKo":"Nano Banana 3, 이미지에 정교한 창작 제어 기능 더하다","summary":"","summaryKo":"구글 딥마인드의 Nano Banana 3가 이미지 생성과 편집에 보다 정교한 창작 제어 기능을 제공합니다.","tag":"","link":"https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/","publishedAt":"2026-12-08T14:20:38Z"},{"id":"deepmind-ce0ffadaa6ae","source":"deepmind","sourceName":"DeepMind","title":"Introducing Gemini Helium","titleKo":"Gemini Helium 소개","summary":"","summaryKo":"구글 딥마인드가 Gemini Helium을 공개했습니다.","tag":"","link":"https://deepmind.google/blog/introducing-gemini-helium/","publishedAt":"2026-12-08T14:20:38Z"}]};
+  /* AI_NEWS_DATA_END */
+</script>
+
 <script>
 (function () {
   'use strict';
@@ -2698,7 +2789,30 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
     '언어 선택': 'Select language',
     '🌐 다른 언어 작품은 작품·게시글 안의 \'Google 번역\' 버튼으로 바로 읽어 보세요!': '🌐 Tip: Tap "Translate" inside any novel or post to read it in your language via Google Translate.',
     /* 🛡️ 욕설·비속어 필터 */
-    '욕설·비방 표현이 포함되어 있어 등록할 수 없어요. 표현을 다듬어 다시 올려 주세요.': 'This contains profanity or abusive language, so it can\'t be posted. Please reword it and try again.'
+    '욕설·비방 표현이 포함되어 있어 등록할 수 없어요. 표현을 다듬어 다시 올려 주세요.': 'This contains profanity or abusive language, so it can\'t be posted. Please reword it and try again.',
+    /* 🤖 AI 뉴스 */
+    'AI 뉴스': 'AI News',
+    'AI 소설 · AI 드라마·영화 · AI 뉴스 · 자유게시판 · 인기 순위 전환': 'Switch between AI Novels, AI Drama & Film, AI News, Community, and Rankings',
+    '🤖 AI 뉴스 · 공식 AI 랩 소식': '🤖 AI News · Official AI Lab Updates',
+    '세계 AI 랩의<br>새 소식을 한눈에': 'The latest from the<br>world’s AI labs at a glance',
+    'OpenAI · Google AI · Google DeepMind · Hugging Face 공식 블로그 RSS에서 새 글을 모아 한국어 요약과 원문 링크로 보여 줍니다. 전문은 원문에서 확인하세요.': 'We collect new posts from the official RSS feeds of OpenAI, Google AI, Google DeepMind and Hugging Face, with short summaries and direct links to the originals. Read the full story at the source.',
+    '공식 AI 랩의 새 소식을 한눈에': 'Official AI lab news at a glance',
+    '📰 공식 발표 RSS 기반 요약·원문 링크 제공 (전문 미게재)': '📰 Summaries based on official RSS feeds · links to originals (full text not republished)',
+    '출처': 'Source',
+    'AI 뉴스 출처 필터': 'AI news source filter',
+    '원문 보기 ↗': 'Read original ↗',
+    '🌐 Google 번역': '🌐 Google Translate',
+    '업데이트 {date}': 'Updated {date}',
+    '뉴스 <strong>{n}</strong>건': 'News: <strong>{n}</strong>',
+    '출처 <strong>{n}</strong>곳': 'Sources: <strong>{n}</strong>',
+    '업데이트 <strong>{date}</strong>': 'Updated <strong>{date}</strong>',
+    '전체 <strong>{n}</strong>건': 'All sources: <strong>{n}</strong>',
+    '‘{source}’ <strong>{n}</strong>건': '‘{source}’: <strong>{n}</strong>',
+    '아직 불러온 AI 뉴스가 없어요': 'No AI news loaded yet',
+    '공식 AI 랩 RSS에서 새 소식을 받아오면 여기에 표시됩니다.': 'New posts from the official AI lab RSS feeds will appear here.',
+    '뉴스 요약과 제목은 각 AI 랩 공식 RSS 피드에서 제공되며, 저작권은 원작자(OpenAI · Google · Google DeepMind · Hugging Face)에게 있습니다.': 'News headlines and summaries come from each AI lab’s official RSS feed; all rights belong to the original publishers (OpenAI · Google · Google DeepMind · Hugging Face).',
+    'AI 소설 보기': 'View AI Novels',
+    '원문 제목': 'Original title'
   };
 
   /* JA — 日本語 (한국어 원문 키 기준) */
@@ -3200,7 +3314,30 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
     '언어 선택': '言語を選択',
     '🌐 다른 언어 작품은 작품·게시글 안의 \'Google 번역\' 버튼으로 바로 읽어 보세요!': '🌐 ヒント：他の言語の作品・投稿は、各ページの「翻訳」ボタンで Google 翻訳から読めます。',
     /* 🛡️ 暴言・卑語フィルター */
-    '욕설·비방 표현이 포함되어 있어 등록할 수 없어요. 표현을 다듬어 다시 올려 주세요.': '暴言・誹謗中傷の表現が含まれているため登録できません。表現を整えてもう一度お試しください。'
+    '욕설·비방 표현이 포함되어 있어 등록할 수 없어요. 표현을 다듬어 다시 올려 주세요.': '暴言・誹謗中傷の表現が含まれているため登録できません。表現を整えてもう一度お試しください。',
+    /* 🤖 AIニュース */
+    'AI 뉴스': 'AIニュース',
+    'AI 소설 · AI 드라마·영화 · AI 뉴스 · 자유게시판 · 인기 순위 전환': 'AI小説・AIドラマ・映画・AIニュース・掲示板・人気ランキングの切替',
+    '🤖 AI 뉴스 · 공식 AI 랩 소식': '🤖 AIニュース・公式AIラボの最新情報',
+    '세계 AI 랩의<br>새 소식을 한눈에': '世界のAIラボの<br>新着ニュースをひと目で',
+    'OpenAI · Google AI · Google DeepMind · Hugging Face 공식 블로그 RSS에서 새 글을 모아 한국어 요약과 원문 링크로 보여 줍니다. 전문은 원문에서 확인하세요.': 'OpenAI・Google AI・Google DeepMind・Hugging Face の公式ブログ RSS から新着記事を集め、短い要約と原文リンクで紹介します。全文は原文でご確認ください。',
+    '공식 AI 랩의 새 소식을 한눈에': '公式AIラボの新着をひと目で',
+    '📰 공식 발표 RSS 기반 요약·원문 링크 제공 (전문 미게재)': '📰 公式RSSに基づく要約・原文リンク提供（全文は掲載しません）',
+    '출처': '出典',
+    'AI 뉴스 출처 필터': 'AIニュースの出典フィルター',
+    '원문 보기 ↗': '原文を見る ↗',
+    '🌐 Google 번역': '🌐 Google 翻訳',
+    '업데이트 {date}': '更新 {date}',
+    '뉴스 <strong>{n}</strong>건': 'ニュース <strong>{n}</strong>件',
+    '출처 <strong>{n}</strong>곳': '出典 <strong>{n}</strong>件',
+    '업데이트 <strong>{date}</strong>': '更新 <strong>{date}</strong>',
+    '전체 <strong>{n}</strong>건': 'すべて <strong>{n}</strong>件',
+    '‘{source}’ <strong>{n}</strong>건': '「{source}」<strong>{n}</strong>件',
+    '아직 불러온 AI 뉴스가 없어요': 'AIニュースはまだありません',
+    '공식 AI 랩 RSS에서 새 소식을 받아오면 여기에 표시됩니다.': '公式AIラボのRSSから新着が届くとここに表示されます。',
+    '뉴스 요약과 제목은 각 AI 랩 공식 RSS 피드에서 제공되며, 저작권은 원작자(OpenAI · Google · Google DeepMind · Hugging Face)에게 있습니다.': 'ニュースの見出しと要約は各AIラボの公式RSSフィードによるもので、著作権は原著者（OpenAI・Google・Google DeepMind・Hugging Face）に帰属します。',
+    'AI 소설 보기': 'AI小説を見る',
+    '원문 제목': '原文タイトル'
   };
 
   /* ZH — 中文（简体，한국어 원문 키 기준） */
@@ -3702,7 +3839,30 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
     '언어 선택': '选择语言',
     '🌐 다른 언어 작품은 작품·게시글 안의 \'Google 번역\' 버튼으로 바로 읽어 보세요!': '🌐 提示：其他语言的作品与帖子，点击页面内的“翻译”按钮即可用 Google 翻译阅读。',
     /* 🛡️ 辱骂·脏话过滤 */
-    '욕설·비방 표현이 포함되어 있어 등록할 수 없어요. 표현을 다듬어 다시 올려 주세요.': '内容包含辱骂或诽谤性表达，无法提交。请修改措辞后重试。'
+    '욕설·비방 표현이 포함되어 있어 등록할 수 없어요. 표현을 다듬어 다시 올려 주세요.': '内容包含辱骂或诽谤性表达，无法提交。请修改措辞后重试。',
+    /* 🤖 AI 新闻 */
+    'AI 뉴스': 'AI 新闻',
+    'AI 소설 · AI 드라마·영화 · AI 뉴스 · 자유게시판 · 인기 순위 전환': '切换 AI 小说·AI剧集·电影·AI 新闻·自由论坛·人气排行',
+    '🤖 AI 뉴스 · 공식 AI 랩 소식': '🤖 AI 新闻 · 官方 AI 实验室动态',
+    '세계 AI 랩의<br>새 소식을 한눈에': '全球 AI 实验室的<br>最新动态一览',
+    'OpenAI · Google AI · Google DeepMind · Hugging Face 공식 블로그 RSS에서 새 글을 모아 한국어 요약과 원문 링크로 보여 줍니다. 전문은 원문에서 확인하세요.': '汇总 OpenAI、Google AI、Google DeepMind、Hugging Face 官方博客 RSS 的新文章，以简短摘要和原文链接呈现。全文请查看原文。',
+    '공식 AI 랩의 새 소식을 한눈에': '官方 AI 实验室动态一览',
+    '📰 공식 발표 RSS 기반 요약·원문 링크 제공 (전문 미게재)': '📰 基于官方 RSS 的摘要与原文链接（不转载全文）',
+    '출처': '来源',
+    'AI 뉴스 출처 필터': 'AI 新闻来源筛选',
+    '원문 보기 ↗': '查看原文 ↗',
+    '🌐 Google 번역': '🌐 Google 翻译',
+    '업데이트 {date}': '更新于 {date}',
+    '뉴스 <strong>{n}</strong>건': '新闻 <strong>{n}</strong> 条',
+    '출처 <strong>{n}</strong>곳': '<strong>{n}</strong> 个来源',
+    '업데이트 <strong>{date}</strong>': '更新 <strong>{date}</strong>',
+    '전체 <strong>{n}</strong>건': '全部 <strong>{n}</strong> 条',
+    '‘{source}’ <strong>{n}</strong>건': '“{source}” <strong>{n}</strong> 条',
+    '아직 불러온 AI 뉴스가 없어요': '还没有加载 AI 新闻',
+    '공식 AI 랩 RSS에서 새 소식을 받아오면 여기에 표시됩니다.': '从官方 AI 实验室 RSS 收到新文章后会显示在这里。',
+    '뉴스 요약과 제목은 각 AI 랩 공식 RSS 피드에서 제공되며, 저작권은 원작자(OpenAI · Google · Google DeepMind · Hugging Face)에게 있습니다.': '新闻标题与摘要来自各 AI 实验室的官方 RSS 源，版权归原作者（OpenAI · Google · Google DeepMind · Hugging Face）所有。',
+    'AI 소설 보기': '查看 AI 小说',
+    '원문 제목': '原标题'
   };
 
   /* ES — Español (claves en coreano) */
@@ -4204,7 +4364,30 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
     '언어 선택': 'Seleccionar idioma',
     '🌐 다른 언어 작품은 작품·게시글 안의 \'Google 번역\' 버튼으로 바로 읽어 보세요!': '🌐 Consejo: Usa el botón "Traducir" en cada novela o publicación para leerla con Google Translate.',
     /* 🛡️ Filtro de palabras ofensivas */
-    '욕설·비방 표현이 포함되어 있어 등록할 수 없어요. 표현을 다듬어 다시 올려 주세요.': 'El contenido incluye lenguaje ofensivo o insultos, así que no se puede publicar. Edita la expresión e inténtalo de nuevo.'
+    '욕설·비방 표현이 포함되어 있어 등록할 수 없어요. 표현을 다듬어 다시 올려 주세요.': 'El contenido incluye lenguaje ofensivo o insultos, así que no se puede publicar. Edita la expresión e inténtalo de nuevo.',
+    /* 🤖 Noticias IA */
+    'AI 뉴스': 'Noticias IA',
+    'AI 소설 · AI 드라마·영화 · AI 뉴스 · 자유게시판 · 인기 순위 전환': 'Cambiar entre Novelas IA, Drama y cine IA, Noticias IA, Foro y Ranking',
+    '🤖 AI 뉴스 · 공식 AI 랩 소식': '🤖 Noticias IA · Novedades oficiales de los laboratorios de IA',
+    '세계 AI 랩의<br>새 소식을 한눈에': 'Lo último de los<br>laboratorios de IA, de un vistazo',
+    'OpenAI · Google AI · Google DeepMind · Hugging Face 공식 블로그 RSS에서 새 글을 모아 한국어 요약과 원문 링크로 보여 줍니다. 전문은 원문에서 확인하세요.': 'Reunimos las novedades de los RSS oficiales de OpenAI, Google AI, Google DeepMind y Hugging Face, con resúmenes breves y enlace directo al original. Lee la historia completa en la fuente.',
+    '공식 AI 랩의 새 소식을 한눈에': 'Novedades oficiales de los laboratorios de IA',
+    '📰 공식 발표 RSS 기반 요약·원문 링크 제공 (전문 미게재)': '📰 Resúmenes basados en RSS oficiales · enlaces a los originales (no se reproduce el texto completo)',
+    '출처': 'Fuente',
+    'AI 뉴스 출처 필터': 'Filtro de fuente de noticias IA',
+    '원문 보기 ↗': 'Ver original ↗',
+    '🌐 Google 번역': '🌐 Google Traductor',
+    '업데이트 {date}': 'Actualizado {date}',
+    '뉴스 <strong>{n}</strong>건': 'Noticias: <strong>{n}</strong>',
+    '출처 <strong>{n}</strong>곳': 'Fuentes: <strong>{n}</strong>',
+    '업데이트 <strong>{date}</strong>': 'Actualizado <strong>{date}</strong>',
+    '전체 <strong>{n}</strong>건': 'Todas: <strong>{n}</strong>',
+    '‘{source}’ <strong>{n}</strong>건': '«{source}»: <strong>{n}</strong>',
+    '아직 불러온 AI 뉴스가 없어요': 'Aún no hay noticias de IA',
+    '공식 AI 랩 RSS에서 새 소식을 받아오면 여기에 표시됩니다.': 'Las novedades de los RSS oficiales de los laboratorios de IA aparecerán aquí.',
+    '뉴스 요약과 제목은 각 AI 랩 공식 RSS 피드에서 제공되며, 저작권은 원작자(OpenAI · Google · Google DeepMind · Hugging Face)에게 있습니다.': 'Los titulares y resúmenes proceden del RSS oficial de cada laboratorio de IA; todos los derechos pertenecen a sus autores originales (OpenAI · Google · Google DeepMind · Hugging Face).',
+    'AI 소설 보기': 'Ver novelas IA',
+    '원문 제목': 'Título original'
   };
 
   var LANGS = ['ko', 'en', 'ja', 'zh', 'es'];
@@ -7145,6 +7328,7 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
     var parts = raw.split('/').filter(Boolean).map(decodeURIComponent);
     if (parts[0] === 'library') return { view: 'library' };
     if (parts[0] === 'videos') return { view: 'videos' };
+    if (parts[0] === 'news') return { view: 'news' };
     if (parts[0] === 'board') return { view: 'board' };
     if (parts[0] === 'ranking') return { view: 'ranking' };
     if (parts[0] === 'read' && parts[1]) {
@@ -7162,7 +7346,7 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
     var r = parseRoute();
     var prev = currentRoute;
     currentRoute = r;
-    var isHomeView = r.view === 'home' || r.view === 'videos' || r.view === 'board' || r.view === 'ranking';
+    var isHomeView = r.view === 'home' || r.view === 'videos' || r.view === 'news' || r.view === 'board' || r.view === 'ranking';
     $('#viewHome').hidden = !isHomeView;
     $('#viewLibrary').hidden = r.view !== 'library';
     $('#viewReader').hidden = r.view !== 'reader';
@@ -7172,7 +7356,7 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
     if (r.view !== 'reader') cloudUnwatchComments();
     if (isHomeView) {
       lastReaderNovelId = null;
-      mainTab = r.view === 'videos' ? 'videos' : (r.view === 'ranking' ? 'ranking' : (r.view === 'board' ? 'board' : 'novels'));
+      mainTab = r.view === 'videos' ? 'videos' : (r.view === 'ranking' ? 'ranking' : (r.view === 'board' ? 'board' : (r.view === 'news' ? 'news' : 'novels')));
       applyMainTab();
       window.scrollTo(0, 0);
     } else if (r.view === 'library') {
@@ -7214,6 +7398,13 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
      MAIN TABS · AI DRAMA & FILM (YouTube) · RANKING
      ============================================================ */
   var VIDEO_CATS = ['전체', 'AI 드라마', 'AI 단편영화', 'AI 뮤직비디오', 'AI 예고편', 'AI 애니', 'AI 숏츠', 'AI 게임'];
+  var NEWS_SOURCES = [
+    { key: 'all', name: '' },
+    { key: 'openai', name: 'OpenAI' },
+    { key: 'googleai', name: 'Google AI' },
+    { key: 'deepmind', name: 'DeepMind' },
+    { key: 'huggingface', name: 'Hugging Face' }
+  ];
   var HERO_COPY = {
     novels: {
       kicker: '✨ AI 웹소설 공유 · 열람 플랫폼',
@@ -7234,10 +7425,16 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
       kicker: '💬 자유게시판 · 함께 나누는 이야기',
       title: '이야기하고, 묻고,<br>함께 추천해요',
       sub: 'AI 소설·드라마 감상부터 궁금한 점, 사이트 건의까지 — 자유게시판에서 편하게 나눠 주세요. 로그인 없이도 익명으로 글을 쓰고 댓글을 달 수 있어요.'
+    },
+    news: {
+      kicker: '🤖 AI 뉴스 · 공식 AI 랩 소식',
+      title: '세계 AI 랩의<br>새 소식을 한눈에',
+      sub: 'OpenAI · Google AI · Google DeepMind · Hugging Face 공식 블로그 RSS에서 새 글을 모아 한국어 요약과 원문 링크로 보여 줍니다. 전문은 원문에서 확인하세요.'
     }
   };
   var mainTab = 'novels';
   var uiVideo = { cat: '전체', sort: 'latest' };
+  var uiNews = { src: 'all' };
   var uiRank = { kind: 'novels', metric: 'likes' };
   var currentVideo = null;
   var videoWriteMode = 'create';
@@ -7434,6 +7631,13 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
         pill(T('AI 영상 <strong>{n}</strong>편', { n: vCount })) +
         pill(T('전체 좋아요 <strong>{n}</strong>', { n: fmtNum(nLikes + vLikes) })) +
         pill(T('전체 조회 <strong>{n}</strong>', { n: fmtNum(nViews + vViews) }));
+    } else if (mainTab === 'news') {
+      var nd = newsData();
+      var latestLabel = nd.generatedAt ? newsDateLabel(nd.generatedAt) : '-';
+      el.innerHTML =
+        pill(T('뉴스 <strong>{n}</strong>건', { n: fmtNum(nd.items.length) })) +
+        pill(T('출처 <strong>{n}</strong>곳', { n: (nd.sources && nd.sources.length) || NEWS_SOURCES.length - 1 })) +
+        pill(T('업데이트 <strong>{date}</strong>', { date: esc(latestLabel) }));
     } else {
       el.innerHTML =
         pill(T('작품 <strong>{n}</strong>편', { n: nCount })) +
@@ -7451,21 +7655,25 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
     });
     var ctaP = $('#heroCtaPrimary'), ctaS = $('#heroCtaSecondary');
     if (ctaP) {
-      ctaP.removeAttribute('data-write-open'); ctaP.removeAttribute('data-video-add'); ctaP.removeAttribute('data-post-add');
+      ctaP.removeAttribute('data-write-open'); ctaP.removeAttribute('data-video-add'); ctaP.removeAttribute('data-post-add'); ctaP.removeAttribute('data-main-tab');
       if (tab === 'videos') { ctaP.setAttribute('data-video-add', ''); ctaP.textContent = T('🎬 영상 올리기'); }
       else if (tab === 'board') { ctaP.setAttribute('data-post-add', ''); ctaP.textContent = T('✍️ 글쓰기'); }
+      else if (tab === 'news') { ctaP.setAttribute('data-main-tab', 'novels'); ctaP.textContent = '📖 ' + T('AI 소설 보기') + ' →'; }
       else { ctaP.setAttribute('data-write-open', ''); ctaP.textContent = T('✍️ 글 올리기'); }
     }
     if (ctaS) {
-      var nextTab = tab === 'novels' ? 'videos' : (tab === 'board' ? 'ranking' : 'novels');
+      var TAB_CYCLE = { novels: 'videos', videos: 'news', news: 'board', board: 'ranking', ranking: 'novels' };
+      var nextTab = TAB_CYCLE[tab] || 'novels';
       ctaS.setAttribute('data-main-tab', nextTab);
-      ctaS.textContent = (nextTab === 'videos' ? '🎬 ' + T('AI 드라마·영화') : (nextTab === 'ranking' ? '🏆 ' + T('인기 순위') : '📖 ' + T('AI 소설'))) + ' →';
+      ctaS.textContent = (nextTab === 'videos' ? '🎬 ' + T('AI 드라마·영화') : (nextTab === 'news' ? '🤖 ' + T('AI 뉴스') : (nextTab === 'board' ? '💬 ' + T('자유게시판') : (nextTab === 'ranking' ? '🏆 ' + T('인기 순위') : '📖 ' + T('AI 소설'))))) + ' →';
     }
-    var pN = $('#panelNovels'), pV = $('#panelVideos'), pB = $('#panelBoard'), pR = $('#panelRanking');
+    var pN = $('#panelNovels'), pV = $('#panelVideos'), pNw = $('#panelNews'), pB = $('#panelBoard'), pR = $('#panelRanking');
     if (pN) pN.hidden = tab !== 'novels';
     if (pV) pV.hidden = tab !== 'videos';
+    if (pNw) pNw.hidden = tab !== 'news';
     if (pB) pB.hidden = tab !== 'board';
     if (pR) pR.hidden = tab !== 'ranking';
+    var tt = $('#translateTip'); if (tt) tt.hidden = (tab === 'news');
     var copy = HERO_COPY[tab] || HERO_COPY.novels;
     var hk = $('#heroKicker'), ht = $('#heroTitle'), hs = $('#heroSub');
     if (hk) hk.textContent = T(copy.kicker);
@@ -7475,16 +7683,96 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
     var wbLabel = T(tab === 'videos' ? '영상 올리기' : (tab === 'board' ? '글쓰기' : '글 올리기'));
     if (wbl) wbl.textContent = wbLabel;
     if (wb) wb.setAttribute('aria-label', wbLabel);
+    updateHeroStats();
     if (tab === 'videos') renderVideos();
     else if (tab === 'ranking') renderRanking();
     else if (tab === 'board') renderBoard();
+    else if (tab === 'news') renderNews();
     else renderHome();
   }
   function refreshActiveHomePanel() {
     if (currentRoute && currentRoute.view === 'videos') renderVideos();
     else if (currentRoute && currentRoute.view === 'ranking') renderRanking();
     else if (currentRoute && currentRoute.view === 'board') renderBoard();
+    else if (currentRoute && currentRoute.view === 'news') renderNews();
     else renderHome();
+  }
+
+  /* ---------- 🤖 AI 뉴스 (공식 AI 랩 RSS 요약·원문 링크) ---------- */
+  function newsData() {
+    var d = window.AI_NEWS_DATA;
+    if (d && Array.isArray(d.items)) return { items: d.items, sources: d.sources || [], generatedAt: d.generatedAt || '' };
+    return { items: [], sources: [], generatedAt: '' };
+  }
+  function newsSafeLink(u) {
+    return /^https?:\/\//i.test(String(u || '')) ? String(u) : '#';
+  }
+  function newsDateLabel(iso) {
+    var d = new Date(iso); if (isNaN(d.getTime())) return '';
+    try {
+      if (lang === 'ko') return (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+      return new Intl.DateTimeFormat(NUM_LOCALE[lang] || 'en-US', { year: 'numeric', month: 'short', day: 'numeric' }).format(d);
+    } catch (e) { return fmtDate(iso); }
+  }
+  function buildNewsChips() {
+    var el = $('#newsSourceChips'); if (!el) return;
+    el.innerHTML = NEWS_SOURCES.map(function (s) {
+      var label = s.key === 'all' ? T('전체') : s.name;
+      return '<button type="button" class="chip" data-news-src="' + esc(s.key) + '" aria-pressed="false">' + esc(label) + '</button>';
+    }).join('');
+  }
+  function filteredNews() {
+    var list = newsData().items.slice();
+    if (uiNews.src !== 'all') list = list.filter(function (it) { return it && it.source === uiNews.src; });
+    list.sort(function (a, b) { return (new Date(b.publishedAt || 0)).getTime() - (new Date(a.publishedAt || 0)).getTime(); });
+    return list;
+  }
+  function newsCardHTML(it) {
+    var ko = lang === 'ko';
+    var headline = (ko && it.titleKo) ? it.titleKo : (it.title || '');
+    var orig = (ko && it.titleKo && it.title && it.titleKo !== it.title) ? it.title : '';
+    var summary = ko ? (it.summaryKo || it.summary || '') : (it.summary || '');
+    var link = newsSafeLink(it.link);
+    var trTl = GT_TL[lang] || 'ko';
+    var trUrl = 'https://translate.google.com/translate?sl=auto&tl=' + encodeURIComponent(trTl) + '&u=' + encodeURIComponent(link);
+    var src = it.source || 'news';
+    return '<article class="news-card card" data-news-id="' + esc(it.id || '') + '" data-news-source="' + esc(src) + '">' +
+      '<div class="news-card-top">' +
+        '<span class="news-source-pill" data-source="' + esc(src) + '">' + esc(it.sourceName || src) + '</span>' +
+        '<time class="news-date" datetime="' + esc(it.publishedAt || '') + '">' + esc(newsDateLabel(it.publishedAt)) + '</time>' +
+      '</div>' +
+      '<h3 class="news-title"><a href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(headline) + '</a></h3>' +
+      (orig ? '<p class="news-orig" lang="en" title="' + esc(T('원문 제목')) + '">' + esc(orig) + '</p>' : '') +
+      (summary ? '<p class="news-summary">' + esc(summary) + '</p>' : '') +
+      (it.tag ? '<span class="news-tag">' + esc(it.tag) + '</span>' : '') +
+      '<div class="news-actions">' +
+        '<a class="btn btn-outline news-origin-link" href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(T('원문 보기 ↗')) + '</a>' +
+        (lang !== 'en' ? '<a class="btn btn-ghost news-translate-link" href="' + esc(trUrl) + '" target="_blank" rel="noopener" aria-label="' + esc(T('Google 번역으로 열기')) + '">' + esc(T('🌐 Google 번역')) + '</a>' : '') +
+      '</div>' +
+    '</article>';
+  }
+  function renderNews() {
+    var chipsEl = $('#newsSourceChips'); if (!chipsEl) return;
+    if (!chipsEl.children.length) buildNewsChips();
+    $$('#newsSourceChips .chip').forEach(function (c) {
+      var on = c.getAttribute('data-news-src') === uiNews.src;
+      c.classList.toggle('is-active', on);
+      c.setAttribute('aria-pressed', String(on));
+    });
+    var d = newsData();
+    var list = filteredNews();
+    var grid = $('#newsGrid'), empty = $('#newsEmpty'), countEl = $('#newsResultCount'), upd = $('#newsUpdated');
+    if (upd) upd.textContent = d.generatedAt ? T('업데이트 {date}', { date: newsDateLabel(d.generatedAt) }) : '';
+    if (countEl) {
+      if (uiNews.src === 'all') {
+        countEl.innerHTML = T('전체 <strong>{n}</strong>건', { n: fmtNum(list.length) });
+      } else {
+        var srcObj = NEWS_SOURCES.filter(function (s) { return s.key === uiNews.src; })[0];
+        countEl.innerHTML = T('‘{source}’ <strong>{n}</strong>건', { source: esc(srcObj ? srcObj.name : uiNews.src), n: fmtNum(list.length) });
+      }
+    }
+    if (grid) grid.innerHTML = list.map(newsCardHTML).join('');
+    if (empty) empty.hidden = list.length > 0;
   }
 
   /* ---------- Video list ---------- */
@@ -7927,9 +8215,10 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
       }
       if (t.hasAttribute('data-main-tab')) {
         var mt = t.getAttribute('data-main-tab');
-        navigate(mt === 'videos' ? '#/videos' : (mt === 'ranking' ? '#/ranking' : (mt === 'board' ? '#/board' : '#')));
+        navigate(mt === 'videos' ? '#/videos' : (mt === 'ranking' ? '#/ranking' : (mt === 'board' ? '#/board' : (mt === 'news' ? '#/news' : '#'))));
         return;
       }
+      if (t.hasAttribute('data-news-src')) { uiNews.src = t.getAttribute('data-news-src'); renderNews(); return; }
       if (t.hasAttribute('data-video-add')) { openVideoWriteModal('create'); return; }
       if (t.hasAttribute('data-video-open')) { openVideoModal(t.getAttribute('data-video-open')); return; }
       if (t.hasAttribute('data-vreset')) { uiVideo.cat = '전체'; uiVideo.sort = 'latest'; renderVideos(); return; }
@@ -8351,6 +8640,25 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
     $$('[data-i18n-title]').forEach(function (el) { el.setAttribute('title', T(el.getAttribute('data-i18n-title'))); });
     $$('[data-i18n-ph]').forEach(function (el) { el.setAttribute('placeholder', T(el.getAttribute('data-i18n-ph'))); });
     syncLangToggle();
+    fitTabLabels();
+  }
+  function fitTabLabels() {
+    /* 모바일 5탭: 한 줄에 다 안 들어가는 라벨은 첫 공백 뒤를 통째로 nowrap 묶어
+       'AI / 드라마·영화'처럼 어색한 가운데점 줄바꿈을 막는다. */
+    $$('.section-tab .st-label').forEach(function (el) {
+      var full = el.textContent || '';
+      var i = full.indexOf(' ');
+      el.textContent = full;
+      if (i <= 0) return;
+      var btn = el.parentElement;
+      var cs = btn ? getComputedStyle(btn) : null;
+      var avail = btn && cs ? (btn.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0)) : 0;
+      el.style.whiteSpace = 'nowrap';
+      var need = el.scrollWidth;
+      el.style.whiteSpace = '';
+      if (!avail || need <= avail - 3) return;
+      el.innerHTML = esc(full.slice(0, i)) + '<span class="st-nb">' + esc(full.slice(i)) + '</span>';
+    });
   }
   function setLang(next) {
     next = LANGS.indexOf(next) !== -1 ? next : 'ko';
@@ -8362,6 +8670,7 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
     buildChips();
     buildVideoChips();
     buildBoardChips();
+    buildNewsChips();
     applySiteTheme();
     setCloudStatus(cloud.status);
     updateAuthUI();
@@ -8395,6 +8704,7 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
     buildChips();
     buildVideoChips();
     buildBoardChips();
+    buildNewsChips();
     applySiteTheme();
     applyReaderPrefs();
     updateHeaderBadge();
@@ -8402,6 +8712,8 @@ dialog.modal::backdrop{background:rgba(8,12,10,.5); -webkit-backdrop-filter:blur
     $('#sortSelect').value = ui.sort;
     $('#boardSortSelect').value = uiBoard.sort;
     bindEvents();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTabLabels);
+    window.addEventListener('load', fitTabLabels);
     handleRoute();
   }
   init();

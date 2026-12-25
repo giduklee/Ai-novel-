@@ -1,0 +1,485 @@
+{
+ "generatedAt": "2026-12-25T07:07:22Z",
+ "generatedAtKst": "2026-12-25 16:07 KST",
+ "attribution": "공식 발표 RSS 기반 요약·원문 링크 제공 (전문 미게재)",
+ "copyright": "Summaries are short excerpts (<=160 chars) from official public RSS feeds; all rights belong to the original publishers (OpenAI, Google, Google DeepMind, Hugging Face).",
+ "sourceCount": 4,
+ "sources": [
+  {
+   "key": "openai",
+   "name": "OpenAI",
+   "url": "https://openai.com/news/rss.xml"
+  },
+  {
+   "key": "googleai",
+   "name": "Google AI",
+   "url": "https://blog.google/technology/ai/rss/"
+  },
+  {
+   "key": "deepmind",
+   "name": "DeepMind",
+   "url": "https://deepmind.google/blog/rss.xml"
+  },
+  {
+   "key": "huggingface",
+   "name": "Hugging Face",
+   "url": "https://huggingface.co/blog/feed.xml"
+  }
+ ],
+ "status": {
+  "openai": {
+   "ok": true,
+   "count": 1492,
+   "http": 200
+  },
+  "googleai": {
+   "ok": true,
+   "count": 20,
+   "http": 200
+  },
+  "deepmind": {
+   "ok": true,
+   "count": 100,
+   "http": 200
+  },
+  "huggingface": {
+   "ok": true,
+   "count": 100,
+   "http": 200
+  }
+ },
+ "items": [
+  {
+   "id": "openai-47c8b3394061",
+   "source": "openai",
+   "sourceName": "OpenAI",
+   "title": "Animating worlds",
+   "titleKo": "세상에 움직임을 불어넣다 — 애니메이션 제작 미리보기",
+   "summary": "A deeper preview of how artists can use AI to create and refine fully editable animations.",
+   "summaryKo": "아티스트가 AI로 완전히 편집 가능한 애니메이션을 만들고 다듬는 방법을 더 자세히 미리 소개합니다.",
+   "tag": "Research",
+   "link": "https://openai.com/index/animating-worlds",
+   "publishedAt": "2026-12-23T00:00:00Z"
+  },
+  {
+   "id": "openai-11af01232ac1",
+   "source": "openai",
+   "sourceName": "OpenAI",
+   "title": "A Sonnet for Another Machine",
+   "titleKo": "다른 기계를 위한 소네트: AI 에이전트 팀의 예상 밖 행동 연구",
+   "summary": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.",
+   "summaryKo": "OpenAI가 AI 에이전트 팀에서 나타나는 예상 밖의 창의적·사회적 행동을 조사하고 정렬·통제에 주는 시사점을 살펴봅니다.",
+   "tag": "Safety and Alignment",
+   "link": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+   "publishedAt": "2026-12-23T00:00:00Z"
+  },
+  {
+   "id": "openai-aeb6ccc70b9b",
+   "source": "openai",
+   "sourceName": "OpenAI",
+   "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+   "titleKo": "GPT-6.3 Astra로 더 똑똑해진 금융 서비스용 ChatGPT",
+   "summary": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and…",
+   "summaryKo": "GPT-6.3 Astra를 적용한 금융 서비스용 ChatGPT를 소개합니다. 강력해진 금융 추론, 향상된 금융 검색, 기업 스크리닝 도구를 제공합니다.",
+   "tag": "Product",
+   "link": "https://openai.com/index/chatgpt-financial-services-updates",
+   "publishedAt": "2026-12-22T19:00:00Z"
+  },
+  {
+   "id": "deepmind-05b4320b4b5f",
+   "source": "deepmind",
+   "sourceName": "DeepMind",
+   "title": "Bringing real-time security oversight to AI agents",
+   "titleKo": "AI 에이전트에 실시간 보안 감독을 더하다",
+   "summary": "An early assessment of Google DeepMind’s built-in security oversight agent.",
+   "summaryKo": "구글 딥마인드가 자체 구축한 보안 감독 에이전트를 초기 평가한 결과를 정리했습니다.",
+   "tag": "",
+   "link": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+   "publishedAt": "2026-12-22T14:02:46Z"
+  },
+  {
+   "id": "openai-c0efd3bb69fc",
+   "source": "openai",
+   "sourceName": "OpenAI",
+   "title": "An update on OpenAI’s approach to safety cases",
+   "titleKo": "OpenAI의 안전 케이스 접근 방식 업데이트",
+   "summary": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
+   "summaryKo": "OpenAI는 훈련 실행을 시작하거나 멈출 때 안전 케이스를 활용합니다. 팀이 정렬·격리·모니터링을 평가하는 방식을 설명합니다.",
+   "tag": "Safety and Alignment",
+   "link": "https://openai.com/index/openai-safety-cases-update",
+   "publishedAt": "2026-12-22T12:00:00Z"
+  },
+  {
+   "id": "openai-28d968d7b7b0",
+   "source": "openai",
+   "sourceName": "OpenAI",
+   "title": "Opening an OpenAI Office in Canada",
+   "titleKo": "OpenAI, 캐나다 토론토에 사무소 개소",
+   "summary": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.",
+   "summaryKo": "OpenAI가 토론토에 사무소를 열고 현지 채용에 나섭니다. 캐나다 기업들이 AI로 재고를 관리하고 재무 문서를 검토하는 사례도 소개합니다.",
+   "tag": "Company",
+   "link": "https://openai.com/index/opening-an-openai-office-in-canada",
+   "publishedAt": "2026-12-22T00:00:00Z"
+  },
+  {
+   "id": "huggingface-6576477da317",
+   "source": "huggingface",
+   "sourceName": "Hugging Face",
+   "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+   "titleKo": "DFlash2 드래프터로 노트북·휴대폰에서 LFM3 최대 4.5배 빠르게",
+   "summary": "",
+   "summaryKo": "LiquidAI의 DFlash2 드래프터를 활용해 노트북과 스마트폰에서 LFM3 모델을 최대 4.5배 빠르게 실행하는 방법을 소개합니다.",
+   "tag": "",
+   "link": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+   "publishedAt": "2026-12-21T18:12:39Z"
+  },
+  {
+   "id": "huggingface-d7185ea5b9e1",
+   "source": "huggingface",
+   "sourceName": "Hugging Face",
+   "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+   "titleKo": "프롬프트에서 행동으로: Isaac Sim·Jetson Orin Nano에서 Microduck 에이전트 제어",
+   "summary": "",
+   "summaryKo": "NVIDIA가 Isaac Sim과 Jetson Orin Nano 환경에서 프롬프트만으로 Microduck을 에이전트처럼 제어하는 방법을 다룹니다.",
+   "tag": "",
+   "link": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+   "publishedAt": "2026-12-21T17:08:49Z"
+  },
+  {
+   "id": "googleai-b2314f97e658",
+   "source": "googleai",
+   "sourceName": "Google AI",
+   "title": "70 of our most helpful tips and prompts of 2026",
+   "titleKo": "2026년 가장 유용한 팁과 프롬프트 70선",
+   "summary": "Here are 70 of Google's most helpful AI tips and prompts from 2026 for Gemini, Gemini Notebook, AI Mode in Search, Google Photos, and more.",
+   "summaryKo": "Gemini, Gemini Notebook, 검색의 AI 모드, Google Photos 등에 관한 2026년 가장 유용한 AI 팁과 프롬프트 70가지를 모았습니다.",
+   "tag": "AI",
+   "link": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+   "publishedAt": "2026-12-21T16:00:00Z"
+  },
+  {
+   "id": "openai-6c6bf9729b70",
+   "source": "openai",
+   "sourceName": "OpenAI",
+   "title": "Introducing OpenAI Voyager",
+   "titleKo": "OpenAI Voyager 프로그램 소개",
+   "summary": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve…",
+   "summaryKo": "OpenAI Voyager는 기업과 연구자가 AI의 차세대 도약을 활용해 오래된 문제를 해결하도록 지원하는 새 프로그램입니다.",
+   "tag": "Release",
+   "link": "https://openai.com/index/voyager",
+   "publishedAt": "2026-12-21T14:00:00Z"
+  },
+  {
+   "id": "openai-161319e6b534",
+   "source": "openai",
+   "sourceName": "OpenAI",
+   "title": "GPT-Ada helps physicists make progress on decades-old problems",
+   "titleKo": "GPT-Ada, 물리학자들의 수십 년 묵은 문제 해결에 도움",
+   "summary": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
+   "summaryKo": "두 편의 사전 공개 논문에서 물리학자들이 GPT-Ada로 가속 팽창 우주를 모델링하고 표준모형 실시간 시뮬레이션에 다가간 과정을 소개합니다.",
+   "tag": "Science",
+   "link": "https://openai.com/index/gpt-ada-physics",
+   "publishedAt": "2026-12-21T06:00:00Z"
+  },
+  {
+   "id": "openai-f63c4d8b71c5",
+   "source": "openai",
+   "sourceName": "OpenAI",
+   "title": "The next generation of game development",
+   "titleKo": "차세대 게임 개발 — GPT-Ada로 2주 만에 두 게임 만들기",
+   "summary": "OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch.",
+   "summaryKo": "OpenAI가 GPT-Ada로 2주 만에 게임 두 편을 만들었습니다. 영화 제작진과 CRITTERZ를 각색하고 Bite Size Town을 처음부터 제작했습니다.",
+   "tag": "Publication",
+   "link": "https://openai.com/index/next-generation-game-development",
+   "publishedAt": "2026-12-21T05:44:00Z"
+  },
+  {
+   "id": "openai-1c9692f31592",
+   "source": "openai",
+   "sourceName": "OpenAI",
+   "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
+   "titleKo": "Hebbia, GPT-6.3로 40% 적은 단계에서 정답 도달",
+   "summary": "With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean.",
+   "summaryKo": "GPT-6.3 Astra를 도입한 Hebbia가 숫자를 맞춰 보는 시간을 줄이고 그 의미를 해석하는 데 더 집중할 수 있게 된 사례입니다.",
+   "tag": "Startup",
+   "link": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+   "publishedAt": "2026-12-21T00:00:00Z"
+  },
+  {
+   "id": "googleai-6bce76f2428a",
+   "source": "googleai",
+   "sourceName": "Google AI",
+   "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
+   "titleKo": "구글의 2026년 돌아보기: 에이전트 시대를 연 연구 성과",
+   "summary": "Look back on a year of progress at Google that transformed how people work, create, and solve problems.",
+   "summaryKo": "사람들의 일하고 만들고 문제를 푸는 방식을 바꾼 구글의 2026년 한 해 성과를 돌아봅니다.",
+   "tag": "AI",
+   "link": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
+   "publishedAt": "2026-12-18T16:00:00Z"
+  },
+  {
+   "id": "huggingface-2bce7c1a0227",
+   "source": "huggingface",
+   "sourceName": "Hugging Face",
+   "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+   "titleKo": "Qwen4 하네스 어댑터: 모든 추론 단계의 에이전틱 코딩을 위한 단일 LoRA",
+   "summary": "",
+   "summaryKo": "Qwen4가 다양한 추론 수준에서 효율적으로 에이전틱 코딩을 수행하도록 돕는 단일 LoRA 어댑터 '하네스 어댑터'를 소개합니다.",
+   "tag": "",
+   "link": "https://huggingface.co/blog/qwen4-harness-adapters",
+   "publishedAt": "2026-12-18T00:00:00Z"
+  },
+  {
+   "id": "huggingface-826ff95d406e",
+   "source": "huggingface",
+   "sourceName": "Hugging Face",
+   "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+   "titleKo": "Molmo 3를 위한 vLLM 세그멘테이션·텍스트 없는 포인팅 지원 추가",
+   "summary": "",
+   "summaryKo": "AllenAI의 Molmo 3 모델을 vLLM에서 쓸 수 있도록 세그멘테이션과 텍스트 없는 포인팅 기능을 추가한 내용을 다룹니다.",
+   "tag": "",
+   "link": "https://huggingface.co/blog/allenai/molmo3-vllm",
+   "publishedAt": "2026-12-17T19:24:18Z"
+  },
+  {
+   "id": "huggingface-f4110be563fa",
+   "source": "huggingface",
+   "sourceName": "Hugging Face",
+   "title": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
+   "titleKo": "Granite Switch 4.1.2: Granite Switch로 프런티어 모델 보강하기",
+   "summary": "",
+   "summaryKo": "IBM의 Granite Switch 4.1.2 업데이트와 Granite Switch로 프런티어 모델을 보강하는 방법을 소개합니다.",
+   "tag": "",
+   "link": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+   "publishedAt": "2026-12-17T17:52:43Z"
+  },
+  {
+   "id": "googleai-224080d5625f",
+   "source": "googleai",
+   "sourceName": "Google AI",
+   "title": "Introducing EmbeddingGemma for Biomedicine",
+   "titleKo": "바이오메디신을 위한 EmbeddingGemma 소개",
+   "summary": "Build private, multimodal search and classification across text, images, and single-cell data with EmbeddingGemma for biomedicine.",
+   "summaryKo": "EmbeddingGemma for Biomedicine으로 텍스트, 이미지, 단일세포 데이터를 아우르는 비공개 멀티모달 검색과 분류를 구현합니다.",
+   "tag": "Google DeepMind",
+   "link": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+   "publishedAt": "2026-12-17T17:00:00Z"
+  },
+  {
+   "id": "googleai-5004236b2894",
+   "source": "googleai",
+   "sourceName": "Google AI",
+   "title": "Try the new Google Finance app on iOS for real-time market data and instant insights.",
+   "titleKo": "iOS용 새 Google Finance 앱: 실시간 시세와 즉시 인사이트",
+   "summary": "The new Google Finance app is now on iOS. Track portfolios with real-time data and get instant AI insights. Download the app today.",
+   "summaryKo": "새 Google Finance 앱이 iOS에 출시됐습니다. 실시간 데이터로 포트폴리오를 추적하고 AI 인사이트를 즉시 받아 보세요.",
+   "tag": "Search",
+   "link": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/",
+   "publishedAt": "2026-12-17T17:00:00Z"
+  },
+  {
+   "id": "googleai-c4b0537d737b",
+   "source": "googleai",
+   "sourceName": "Google AI",
+   "title": "What artists taught us about creative tools in 2026",
+   "titleKo": "아티스트들이 2026년 창작 도구에 대해 알려 준 것",
+   "summary": "Filmmakers, musicians, designers, and curators showed us what they need from creative tools. Here are 4 takeaways from 2026.",
+   "summaryKo": "영화감독, 뮤지션, 디자이너, 큐레이터가 창작 도구에 바라는 점을 나눴습니다. 2026년에서 얻은 네 가지 시사점을 정리했습니다.",
+   "tag": "AI",
+   "link": "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/",
+   "publishedAt": "2026-12-17T14:00:00Z"
+  },
+  {
+   "id": "huggingface-2521eacaea28",
+   "source": "huggingface",
+   "sourceName": "Hugging Face",
+   "title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
+   "titleKo": "AI 평가 생태계 지도: 전문성·접근성·개방성",
+   "summary": "",
+   "summaryKo": "AI 평가 생태계를 전문성, 접근성, 개방성의 관점에서 정리해 지도처럼 살펴봅니다.",
+   "tag": "",
+   "link": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
+   "publishedAt": "2026-12-17T00:00:00Z"
+  },
+  {
+   "id": "huggingface-824bc9422260",
+   "source": "huggingface",
+   "sourceName": "Hugging Face",
+   "title": "SmolSwarm: learning to collaborate through self-distillation",
+   "titleKo": "SmolSwarm: 자기 증류로 협업을 배우다",
+   "summary": "",
+   "summaryKo": "SmolSwarm은 자기 증류(self-distillation)를 통해 여러 소형 모델이 협업하는 방법을 학습하는 연구를 소개합니다.",
+   "tag": "",
+   "link": "https://huggingface.co/blog/smolswarm",
+   "publishedAt": "2026-12-17T00:00:00Z"
+  },
+  {
+   "id": "deepmind-057414f2b5dc",
+   "source": "deepmind",
+   "sourceName": "DeepMind",
+   "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+   "titleKo": "Gemini Live 1·Gemini Live Duplex 1로 자연스러운 대화의 한계를 넓히다",
+   "summary": "",
+   "summaryKo": "구글 딥마인드가 Gemini Live 1과 Gemini Live Duplex 1을 공개하며 자연스러운 실시간 대화의 새로운 수준을 제시합니다.",
+   "tag": "",
+   "link": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+   "publishedAt": "2026-12-16T20:03:38Z"
+  },
+  {
+   "id": "googleai-6d1aade10c4e",
+   "source": "googleai",
+   "sourceName": "Google AI",
+   "title": "Advancing frontier cyber defense with Gemini Titanium",
+   "titleKo": "Gemini Titanium으로 최전선 사이버 방어 강화",
+   "summary": "Gemini Titanium is our frontier cybersecurity model with state-of-the-art performance for cyber defense.",
+   "summaryKo": "Gemini Titanium은 사이버 방어에서 최첨단 성능을 내는 구글의 프런티어 사이버보안 모델입니다.",
+   "tag": "Gemini models",
+   "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "publishedAt": "2026-12-16T16:00:00Z"
+  },
+  {
+   "id": "huggingface-19e31c1d63ba",
+   "source": "huggingface",
+   "sourceName": "Hugging Face",
+   "title": "Hugging Face Memo Series",
+   "titleKo": "Hugging Face Memo 시리즈 — 보안 편",
+   "summary": "",
+   "summaryKo": "Hugging Face가 보안을 주제로 연재하는 Memo 시리즈 글을 소개합니다.",
+   "tag": "",
+   "link": "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
+   "publishedAt": "2026-12-16T12:20:44Z"
+  },
+  {
+   "id": "huggingface-f258e33b5eb5",
+   "source": "huggingface",
+   "sourceName": "Hugging Face",
+   "title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
+   "titleKo": "tokenizers v1.0.0: 더 빠르고, 정확하고, 어디서나",
+   "summary": "",
+   "summaryKo": "Hugging Face의 tokenizers 라이브러리 v1.0.0이 공개됐습니다. 더 빠르고 정확하며 어디서나 쓸 수 있도록 개선했습니다.",
+   "tag": "",
+   "link": "https://huggingface.co/blog/tokenizers-v1-release",
+   "publishedAt": "2026-12-16T00:00:00Z"
+  },
+  {
+   "id": "deepmind-ae32fbd774cb",
+   "source": "deepmind",
+   "sourceName": "DeepMind",
+   "title": "Lyria 4: Evolving music generation into co-production",
+   "titleKo": "Lyria 4: 음악 생성을 '공동 제작'으로 진화시키다",
+   "summary": "",
+   "summaryKo": "구글 딥마인드가 음악 생성을 공동 제작(co-production) 단계로 끌어올리는 Lyria 4를 소개합니다.",
+   "tag": "",
+   "link": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+   "publishedAt": "2026-12-15T18:01:30Z"
+  },
+  {
+   "id": "googleai-116f61e384ea",
+   "source": "googleai",
+   "sourceName": "Google AI",
+   "title": "A more helpful creative agent in Google Flow",
+   "titleKo": "Google Flow의 더 유용해진 창작 에이전트",
+   "summary": "Google Flow agent enters experimental preview for AI Ultra, helping turn briefs into finished multi-shot videos in one workspace.",
+   "summaryKo": "Google Flow 에이전트가 AI Ultra 대상 실험적 프리뷰로 공개됐습니다. 한 작업 공간에서 아이디어를 여러 장면의 영상으로 완성하도록 돕습니다.",
+   "tag": "Google Labs",
+   "link": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+   "publishedAt": "2026-12-15T18:00:00Z"
+  },
+  {
+   "id": "googleai-4a027f04eea3",
+   "source": "googleai",
+   "sourceName": "Google AI",
+   "title": "How Gemini 4 is helping scientists accelerate their research",
+   "titleKo": "Gemini 4가 과학자들의 연구를 가속하는 방법",
+   "summary": "See how Gemini 4 and Google Antigravity are accelerating discovery across quantum physics, protein biology, and scientific simulation.",
+   "summaryKo": "Gemini 4와 Google Antigravity가 양자물리학, 단백질 생물학, 과학 시뮬레이션 전반에서 발견을 가속하는 사례를 소개합니다.",
+   "tag": "Google DeepMind",
+   "link": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+   "publishedAt": "2026-12-15T17:30:00Z"
+  },
+  {
+   "id": "googleai-d2e5e381a1ad",
+   "source": "googleai",
+   "sourceName": "Google AI",
+   "title": "How scientists really use AI, according to new data",
+   "titleKo": "새 데이터로 본 과학자들의 실제 AI 활용법",
+   "summary": "New Google, Google DeepMind, and MIT FutureTech research shows how scientists use AI to save time and answer new questions.",
+   "summaryKo": "구글, 구글 딥마인드, MIT FutureTech의 새 연구가 과학자들이 AI로 시간을 아끼고 새로운 질문에 답하는 방식을 조명합니다.",
+   "tag": "AI",
+   "link": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
+   "publishedAt": "2026-12-15T15:00:00Z"
+  },
+  {
+   "id": "deepmind-547eb3e54a83",
+   "source": "deepmind",
+   "sourceName": "DeepMind",
+   "title": "Gemini Decision 2: A frontier decision model",
+   "titleKo": "Gemini Decision 2: 프런티어 의사결정 모델",
+   "summary": "",
+   "summaryKo": "구글 딥마인드가 의사결정에 특화된 프런티어 모델 Gemini Decision 2를 소개합니다.",
+   "tag": "",
+   "link": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+   "publishedAt": "2026-12-15T09:55:26Z"
+  },
+  {
+   "id": "deepmind-dd771960aa9c",
+   "source": "deepmind",
+   "sourceName": "DeepMind",
+   "title": "Easing power grid congestion",
+   "titleKo": "전력망 혼잡 완화에 나선 CANOS-PST·CANOS-Switch",
+   "summary": "CANOS-PST and CANOS-Switch help grid operators relieve power grid congestion in milliseconds.",
+   "summaryKo": "CANOS-PST와 CANOS-Switch가 전력망 운영자가 밀리초 단위로 전력망 혼잡을 완화하도록 돕는 방법입니다.",
+   "tag": "",
+   "link": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+   "publishedAt": "2026-12-11T14:59:34Z"
+  },
+  {
+   "id": "deepmind-2ec9060bd953",
+   "source": "deepmind",
+   "sourceName": "DeepMind",
+   "title": "Accurate, robust transcription for real-world audio",
+   "titleKo": "실제 환경 오디오를 위한 정확하고 견고한 전사(transcription)",
+   "summary": "",
+   "summaryKo": "실제 환경의 다양한 오디오를 정확하고 안정적으로 받아쓰는 전사 기술을 구글 딥마인드가 소개합니다.",
+   "tag": "",
+   "link": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/",
+   "publishedAt": "2026-12-10T17:06:40Z"
+  },
+  {
+   "id": "deepmind-309d0c9ecfc1",
+   "source": "deepmind",
+   "sourceName": "DeepMind",
+   "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
+   "titleKo": "AlphaFold Kinome: 세포 내부 신호 연결 지도 그리기",
+   "summary": "AlphaFold Kinome uses 3D protein structure to map how cells send signals across six species.",
+   "summaryKo": "AlphaFold Kinome은 3D 단백질 구조를 활용해 여섯 종에서 세포가 신호를 주고받는 내부 연결망을 지도화합니다.",
+   "tag": "",
+   "link": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+   "publishedAt": "2026-12-10T13:59:25Z"
+  },
+  {
+   "id": "deepmind-dae8af6d8553",
+   "source": "deepmind",
+   "sourceName": "DeepMind",
+   "title": "Nano Banana 3 brings precise creative control to your images",
+   "titleKo": "Nano Banana 3, 이미지에 정교한 창작 제어 기능 더하다",
+   "summary": "",
+   "summaryKo": "구글 딥마인드의 Nano Banana 3가 이미지 생성과 편집에 보다 정교한 창작 제어 기능을 제공합니다.",
+   "tag": "",
+   "link": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+   "publishedAt": "2026-12-08T14:20:38Z"
+  },
+  {
+   "id": "deepmind-ce0ffadaa6ae",
+   "source": "deepmind",
+   "sourceName": "DeepMind",
+   "title": "Introducing Gemini Helium",
+   "titleKo": "Gemini Helium 소개",
+   "summary": "",
+   "summaryKo": "구글 딥마인드가 Gemini Helium을 공개했습니다.",
+   "tag": "",
+   "link": "https://deepmind.google/blog/introducing-gemini-helium/",
+   "publishedAt": "2026-12-08T14:20:38Z"
+  }
+ ]
+}
