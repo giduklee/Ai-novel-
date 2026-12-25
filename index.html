@@ -267,6 +267,9 @@ html[data-theme="dark"] .btn-danger{color:#2a0c08}
 .auth-menu-item.danger{color:var(--danger)}
 .auth-menu-item.danger .ico-slot{color:var(--danger)}
 .auth-menu-sep{height:1px; background:var(--border); margin:6px 2px}
+.auth-menu-nick{display:flex; flex-direction:column; gap:2px; padding:6px 6px 8px; border-bottom:1px solid var(--border)}
+.auth-menu-nick-label{font-size:12.5px; font-weight:800; color:var(--text-2); padding:2px 4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.auth-menu-nick .auth-menu-item{color:var(--accent-strong)}
 .auth-my-list{display:flex; flex-direction:column; gap:10px}
 .auth-my-sec h4{font-size:12.5px; font-weight:800; color:var(--muted); margin:0 0 6px; letter-spacing:.02em}
 .auth-my-item{display:flex; align-items:center; gap:8px; width:100%; padding:10px 12px; border-radius:11px; border:1px solid var(--border); background:var(--bg); font-size:13.5px; font-weight:700; text-align:left; color:var(--text)}
@@ -607,6 +610,9 @@ dialog[open] .modal-card{animation:modalPop .18s ease-out}
 .ep-badge{font-size:12px; font-weight:800; color:var(--accent-strong); background:var(--accent-soft); border-radius:999px; padding:2px 9px}
 .ep-remove{color:var(--danger); font-size:12.5px; text-decoration:underline; text-underline-offset:2px}
 .input-foot{display:flex; justify-content:flex-end; font-size:12px; color:var(--muted)}
+.nick-note{font-size:13.5px; line-height:1.6; color:var(--text-2); margin:0 0 14px; word-break:keep-all; overflow-wrap:anywhere}
+.nick-foot{justify-content:space-between; align-items:center; gap:4px 10px; flex-wrap:wrap}
+.nick-foot .hint{flex:1 1 auto; min-width:0; line-height:1.45}
 .add-ep{width:100%; height:44px; border-radius:12px; border:1.5px dashed var(--border-strong); color:var(--accent-strong); font-weight:800; font-size:13.5px; display:inline-flex; align-items:center; justify-content:center; gap:6px; background:transparent; transition:all .14s}
 .add-ep:hover{border-color:var(--accent); background:var(--accent-soft)}
 .agree-field{display:flex; flex-direction:column; gap:6px}
@@ -1381,6 +1387,10 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
           <div class="auth-menu-head">
             <span id="authMenuAvatar"></span>
             <div class="auth-menu-id"><strong id="authMenuName"></strong><span id="authMenuEmail"></span></div>
+          </div>
+          <div class="auth-menu-nick">
+            <span class="auth-menu-nick-label" id="authMenuNick" aria-live="polite"></span>
+            <button type="button" class="auth-menu-item" id="authMenuNickBtn" role="menuitem"><span aria-hidden="true">🏷️</span><span data-i18n="닉네임 설정 / 변경">닉네임 설정 / 변경</span></button>
           </div>
           <div class="auth-menu-list">
             <a class="auth-menu-item" id="authMenuLibrary" href="#/library" role="menuitem"><span class="ico-slot" id="authMenuLibIcon"></span><span data-i18n="내 서재">내 서재</span></a>
@@ -2175,6 +2185,36 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
   </div>
 </dialog>
 
+<!-- ============ SITE NICKNAME MODAL (Google 로그인 사용자 전용) ============ -->
+<dialog class="modal modal-sm" id="nickModal" aria-labelledby="nickModalTitle">
+  <div class="modal-card">
+    <form id="nickForm" novalidate>
+      <header class="modal-head">
+        <div style="min-width:0">
+          <p class="modal-kicker" data-i18n="🏷️ 사이트 전용 닉네임">🏷️ 사이트 전용 닉네임</p>
+          <h2 id="nickModalTitle" data-i18n="닉네임 설정">닉네임 설정</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-dialog aria-label="닫기" data-i18n-aria="닫기"></button>
+      </header>
+      <div class="modal-body">
+        <p class="nick-note" data-i18n="Google 이름·이메일은 공개되지 않으며, 이 사이트에서만 쓰는 닉네임이에요.">Google 이름·이메일은 공개되지 않으며, 이 사이트에서만 쓰는 닉네임이에요.</p>
+        <div class="field">
+          <label for="nickInput" data-i18n="사이트 전용 닉네임">사이트 전용 닉네임</label>
+          <input type="text" id="nickInput" class="input" maxlength="16" placeholder="예: 별꽃" data-i18n-ph="예: 별꽃" autocomplete="off" aria-describedby="nickHint nickCounter errNick">
+          <div class="input-foot nick-foot"><span class="hint" id="nickHint" data-i18n="2~16자 · 댓글과 글쓰기에 자동으로 채워져요">2~16자 · 댓글과 글쓰기에 자동으로 채워져요</span><span id="nickCounter" aria-live="polite">0/16</span></div>
+          <p class="field-error" id="errNick" role="alert" hidden></p>
+        </div>
+      </div>
+      <footer class="modal-foot">
+        <div class="foot-actions">
+          <button type="button" class="btn btn-outline" id="nickCancelBtn" data-close-dialog><span id="nickCancelLabel" data-i18n="취소">취소</span></button>
+          <button type="submit" class="btn btn-primary" id="nickSaveBtn"><span data-i18n="저장">저장</span></button>
+        </div>
+      </footer>
+    </form>
+  </div>
+</dialog>
+
 <!-- ============ BOARD POST DETAIL MODAL ============ -->
 <dialog class="modal modal-lg post-modal" id="postModal" aria-labelledby="postModalTitle">
   <div class="modal-card">
@@ -2838,7 +2878,21 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
     '공식 AI 랩 RSS와 정책브리핑·NIST·Qwen·xAI에서 새 소식을 받아오면 여기에 표시됩니다.': 'New posts from the official AI lab RSS feeds, Korea Policy Briefing, NIST, Qwen and xAI will appear here.',
     '뉴스 요약과 제목은 각 AI 랩 공식 RSS 피드, 대한민국 정책브리핑(공공누리 1유형), 미국 NIST(US Gov Public Domain), Qwen 공식 피드, xAI·일론 머스크의 X 공개 발표에서 제공되며, 저작권은 원작자(OpenAI · Google · Google DeepMind · Hugging Face · 문화체육관광부 · NIST · Alibaba Qwen · xAI · Elon Musk)에게 있습니다.': 'News headlines and summaries come from each AI lab’s official RSS feed, the Korea Policy Briefing (KOGL Type 1), the U.S. NIST feed (US Gov Public Domain), the official Qwen feed and xAI · Elon Musk public posts on X; all rights belong to the original publishers (OpenAI · Google · Google DeepMind · Hugging Face · Ministry of Culture, Sports and Tourism of Korea · NIST · Alibaba Qwen · xAI · Elon Musk).',
     'AI 소설 보기': 'View AI Novels',
-    '원문 제목': 'Original title'
+    '원문 제목': 'Original title',
+    '🏷️ 닉네임: {nick}': '🏷️ Nickname: {nick}',
+    '🏷️ 닉네임: 아직 없음': '🏷️ Nickname: not set yet',
+    '닉네임 설정 / 변경': 'Set / change nickname',
+    '🏷️ 사이트 전용 닉네임': '🏷️ Site nickname',
+    '닉네임 설정': 'Nickname settings',
+    '사이트 전용 닉네임': 'Site nickname',
+    'Google 이름·이메일은 공개되지 않으며, 이 사이트에서만 쓰는 닉네임이에요.': 'Your Google name and email are never shown. This is the only nickname used on this site.',
+    '2~16자 · 댓글과 글쓰기에 자동으로 채워져요': '2–16 characters · auto-filled in comments and posts',
+    '닉네임은 2~16자로 입력해 주세요.': 'Please enter 2–16 characters for your nickname.',
+    '욕설·비방 표현이 포함된 닉네임은 사용할 수 없어요. 다른 닉네임을 입력해 주세요.': 'Nicknames with offensive or abusive language can’t be used. Please enter another nickname.',
+    '저장': 'Save',
+    '나중에': 'Later',
+    '닉네임이 저장되었어요: {nick}': 'Nickname saved: {nick}',
+    'Google 로그인 후 사이트 전용 닉네임을 설정할 수 있어요.': 'You can set a site nickname after signing in with Google.'
   };
 
   /* JA — 日本語 (한국어 원문 키 기준) */
@@ -3372,7 +3426,21 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
     '공식 AI 랩 RSS와 정책브리핑·NIST·Qwen·xAI에서 새 소식을 받아오면 여기에 표시됩니다.': '公式AIラボのRSSと政策ブリーフィング・NIST・Qwen・xAIから新着が届くとここに表示されます。',
     '뉴스 요약과 제목은 각 AI 랩 공식 RSS 피드, 대한민국 정책브리핑(공공누리 1유형), 미국 NIST(US Gov Public Domain), Qwen 공식 피드, xAI·일론 머스크의 X 공개 발표에서 제공되며, 저작권은 원작자(OpenAI · Google · Google DeepMind · Hugging Face · 문화체육관광부 · NIST · Alibaba Qwen · xAI · Elon Musk)에게 있습니다.': 'ニュースの見出しと要約は各AIラボの公式RSSフィード、大韓民国政策ブリーフィング（KOGL 第1類型）、米国NIST（US Gov Public Domain）、Qwen公式フィード、xAI・イーロン・マスクの X 公開投稿によるもので、著作権は原著者（OpenAI・Google・Google DeepMind・Hugging Face・韓国文化体育観光部・NIST・Alibaba Qwen・xAI・Elon Musk）に帰属します。',
     'AI 소설 보기': 'AI小説を見る',
-    '원문 제목': '原文タイトル'
+    '원문 제목': '原文タイトル',
+    '🏷️ 닉네임: {nick}': '🏷️ ニックネーム: {nick}',
+    '🏷️ 닉네임: 아직 없음': '🏷️ ニックネーム: 未設定',
+    '닉네임 설정 / 변경': 'ニックネームを設定 / 変更',
+    '🏷️ 사이트 전용 닉네임': '🏷️ サイト専用ニックネーム',
+    '닉네임 설정': 'ニックネーム設定',
+    '사이트 전용 닉네임': 'サイト専用ニックネーム',
+    'Google 이름·이메일은 공개되지 않으며, 이 사이트에서만 쓰는 닉네임이에요.': 'Googleの名前・メールアドレスは公開されません。このサイトでだけ使うニックネームです。',
+    '2~16자 · 댓글과 글쓰기에 자동으로 채워져요': '2〜16文字・コメントや投稿に自動で入力されます',
+    '닉네임은 2~16자로 입력해 주세요.': 'ニックネームは2〜16文字で入力してください。',
+    '욕설·비방 표현이 포함된 닉네임은 사용할 수 없어요. 다른 닉네임을 입력해 주세요.': '暴言・誹謗を含むニックネームは使用できません。別のニックネームを入力してください。',
+    '저장': '保存',
+    '나중에': 'あとで',
+    '닉네임이 저장되었어요: {nick}': 'ニックネームを保存しました: {nick}',
+    'Google 로그인 후 사이트 전용 닉네임을 설정할 수 있어요.': 'Googleログイン後にサイト専用ニックネームを設定できます。'
   };
 
   /* ZH — 中文（简体，한국어 원문 키 기준） */
@@ -3906,7 +3974,21 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
     '공식 AI 랩 RSS와 정책브리핑·NIST·Qwen·xAI에서 새 소식을 받아오면 여기에 표시됩니다.': '从官方 AI 实验室 RSS、政策简报、NIST、Qwen 和 xAI 收到新文章后会显示在这里。',
     '뉴스 요약과 제목은 각 AI 랩 공식 RSS 피드, 대한민국 정책브리핑(공공누리 1유형), 미국 NIST(US Gov Public Domain), Qwen 공식 피드, xAI·일론 머스크의 X 공개 발표에서 제공되며, 저작권은 원작자(OpenAI · Google · Google DeepMind · Hugging Face · 문화체육관광부 · NIST · Alibaba Qwen · xAI · Elon Musk)에게 있습니다.': '新闻标题与摘要来自各 AI 实验室的官方 RSS 源、韩国政策简报（KOGL 第1类）、美国 NIST（US Gov Public Domain）、Qwen 官方源及 xAI·埃隆·马斯克在 X 的公开帖，版权归原作者（OpenAI · Google · Google DeepMind · Hugging Face · 韩国文化体育观光部 · NIST · Alibaba Qwen · xAI · Elon Musk）所有。',
     'AI 소설 보기': '查看 AI 小说',
-    '원문 제목': '原标题'
+    '원문 제목': '原标题',
+    '🏷️ 닉네임: {nick}': '🏷️ 昵称：{nick}',
+    '🏷️ 닉네임: 아직 없음': '🏷️ 昵称：未设置',
+    '닉네임 설정 / 변경': '设置 / 更改昵称',
+    '🏷️ 사이트 전용 닉네임': '🏷️ 本站专用昵称',
+    '닉네임 설정': '昵称设置',
+    '사이트 전용 닉네임': '本站专用昵称',
+    'Google 이름·이메일은 공개되지 않으며, 이 사이트에서만 쓰는 닉네임이에요.': 'Google 名称和邮箱不会公开，这是仅在本站使用的昵称。',
+    '2~16자 · 댓글과 글쓰기에 자동으로 채워져요': '2~16 个字符 · 评论和发帖时会自动填入',
+    '닉네임은 2~16자로 입력해 주세요.': '请输入 2~16 个字符的昵称。',
+    '욕설·비방 표현이 포함된 닉네임은 사용할 수 없어요. 다른 닉네임을 입력해 주세요.': '昵称中包含辱骂或攻击性用语，无法使用。请换一个昵称。',
+    '저장': '保存',
+    '나중에': '以后',
+    '닉네임이 저장되었어요: {nick}': '昵称已保存：{nick}',
+    'Google 로그인 후 사이트 전용 닉네임을 설정할 수 있어요.': '使用 Google 登录后，即可设置本站专用昵称。'
   };
 
   /* ES — Español (claves en coreano) */
@@ -4440,7 +4522,21 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
     '공식 AI 랩 RSS와 정책브리핑·NIST·Qwen·xAI에서 새 소식을 받아오면 여기에 표시됩니다.': 'Las novedades de los RSS oficiales de los laboratorios de IA, el Boletín de Políticas, NIST, Qwen y xAI aparecerán aquí.',
     '뉴스 요약과 제목은 각 AI 랩 공식 RSS 피드, 대한민국 정책브리핑(공공누리 1유형), 미국 NIST(US Gov Public Domain), Qwen 공식 피드, xAI·일론 머스크의 X 공개 발표에서 제공되며, 저작권은 원작자(OpenAI · Google · Google DeepMind · Hugging Face · 문화체육관광부 · NIST · Alibaba Qwen · xAI · Elon Musk)에게 있습니다.': 'Los titulares y resúmenes proceden del RSS oficial de cada laboratorio de IA, del Boletín de Políticas de Corea (KOGL Tipo 1), del feed del NIST de EE. UU. (US Gov Public Domain), del feed oficial de Qwen y de las publicaciones públicas de xAI · Elon Musk en X; todos los derechos pertenecen a sus autores originales (OpenAI · Google · Google DeepMind · Hugging Face · Ministerio de Cultura, Deportes y Turismo de Corea · NIST · Alibaba Qwen · xAI · Elon Musk).',
     'AI 소설 보기': 'Ver novelas IA',
-    '원문 제목': 'Título original'
+    '원문 제목': 'Título original',
+    '🏷️ 닉네임: {nick}': '🏷️ Apodo: {nick}',
+    '🏷️ 닉네임: 아직 없음': '🏷️ Apodo: sin configurar',
+    '닉네임 설정 / 변경': 'Configurar / cambiar apodo',
+    '🏷️ 사이트 전용 닉네임': '🏷️ Apodo del sitio',
+    '닉네임 설정': 'Configurar apodo',
+    '사이트 전용 닉네임': 'Apodo del sitio',
+    'Google 이름·이메일은 공개되지 않으며, 이 사이트에서만 쓰는 닉네임이에요.': 'Tu nombre y correo de Google nunca se muestran. Este es el apodo que usas solo en este sitio.',
+    '2~16자 · 댓글과 글쓰기에 자동으로 채워져요': '2–16 caracteres · se rellena automáticamente en comentarios y publicaciones',
+    '닉네임은 2~16자로 입력해 주세요.': 'Introduce un apodo de 2 a 16 caracteres.',
+    '욕설·비방 표현이 포함된 닉네임은 사용할 수 없어요. 다른 닉네임을 입력해 주세요.': 'Los apodos con lenguaje ofensivo o abusivo no se pueden usar. Introduce otro apodo.',
+    '저장': 'Guardar',
+    '나중에': 'Más tarde',
+    '닉네임이 저장되었어요: {nick}': 'Apodo guardado: {nick}',
+    'Google 로그인 후 사이트 전용 닉네임을 설정할 수 있어요.': 'Puedes configurar un apodo para el sitio después de iniciar sesión con Google.'
   };
 
   var LANGS = ['ko', 'en', 'ja', 'zh', 'es'];
@@ -5644,6 +5740,7 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
       if (user && user.uid) {
         if (cloud.uid !== user.uid) begin(user.uid);
         updateAuthUI();
+        handleGoogleNickFlow(user);
       } else {
         if (cloud.uid) {
           // Google 계정 로그아웃 → 계속 사이트를 이용할 수 있도록 익명 로그인으로 자동 복귀
@@ -5651,6 +5748,7 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
           anonSignIn();
         }
         updateAuthUI();
+        handleGoogleNickFlow(null);
       }
     });
     var ready = Promise.resolve(null);
@@ -5665,6 +5763,7 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
       if (fb.auth.currentUser && fb.auth.currentUser.uid) {
         begin(fb.auth.currentUser.uid);
         updateAuthUI();
+        handleGoogleNickFlow(fb.auth.currentUser);
       } else {
         anonSignIn();
       }
@@ -6202,7 +6301,10 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
       cloudAddPostView(id);
     }
     var nameEl = $('#postCommentName');
-    if (nameEl && !nameEl.value) nameEl.value = state.prefs.lastBoardCommenter || (isGoogleUser(cloud.authUser) ? googleDisplayName(cloud.authUser) : '');
+    if (nameEl) {
+      var pnick = siteNick();
+      if (!nameEl.value || pnick) nameEl.value = pnick || state.prefs.lastBoardCommenter || '';
+    }
     var txt = $('#postCommentText'); if (txt) txt.value = '';
     var cnt = $('#postCommentCount'); if (cnt) cnt.textContent = '0 / 500';
     updatePostModalDetail();
@@ -6316,8 +6418,7 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
       $('#pfBody').value = post.body || '';
     } else {
       $('#pfCategory').value = '';
-      var gname = isGoogleUser(cloud.authUser) ? googleDisplayName(cloud.authUser) : '';
-      $('#pfAuthor').value = gname || state.prefs.lastBoardAuthor || '';
+      $('#pfAuthor').value = siteNick() || state.prefs.lastBoardAuthor || '';
       $('#pfTitle').value = '';
       $('#pfBody').value = '';
     }
@@ -6466,6 +6567,201 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
       : '';
     return '<span class="auth-avatar-wrap"><span class="auth-avatar-fallback" aria-hidden="true">' + esc(initial) + '</span>' + img + '</span>';
   }
+  /* ============================================================
+     SITE NICKNAME (Google 로그인 사용자 전용 · 공개 글/댓글에 쓰는 닉네임)
+     - Google displayName/email 은 공개 글·댓글 작성자 필드에 절대 자동 입력하지 않는다.
+     - 저장: localStorage `aing.v1.nicknames` (uid 별) + Firestore `profiles/{uid}` 읽기/쓰기가
+       허용되면 동기화한다. (현재 게시된 보안 규칙은 profiles 경로를 거부하므로 로컬 저장만 동작 —
+       권한 오류는 조용히 무시하고, 규칙 자체는 임의로 넓히지 않는다)
+     ============================================================ */
+  var NICK_MIN = 2;
+  var NICK_MAX = 16;
+  var nickModalMode = 'edit';
+  var nickFlowUid = null;
+  var nickCloud = {}; // uid → 'pending' | 'ok' | 'denied'
+  var nickCloudPending = {};
+
+  function charLen(s) {
+    try { return Array.from(String(s == null ? '' : s)).length; } catch (e) { return String(s == null ? '' : s).length; }
+  }
+  function cleanNick(v) { return String(v == null ? '' : v).trim(); }
+  function nickMap() {
+    var m = loadJSON('nicknames', {});
+    return (m && typeof m === 'object' && !Array.isArray(m)) ? m : {};
+  }
+  function getNickForUid(uid) {
+    if (!uid) return '';
+    var m = nickMap();
+    return typeof m[uid] === 'string' ? cleanNick(m[uid]) : '';
+  }
+  function validateNick(raw) {
+    var v = cleanNick(raw);
+    var len = charLen(v);
+    if (len < NICK_MIN || len > NICK_MAX) return { ok: false, code: 'len', value: v };
+    if (checkBadWords(v)) return { ok: false, code: 'bad', value: v };
+    return { ok: true, value: v };
+  }
+  function siteNick() {
+    var u = cloud.authUser;
+    return isGoogleUser(u) ? getNickForUid(u.uid) : '';
+  }
+  function storeNickForUid(uid, nick) {
+    var m = nickMap();
+    m[uid] = nick;
+    saveJSON('nicknames', m);
+  }
+  function nickPromptedMap() {
+    var m = loadJSON('nickPrompted', {});
+    return (m && typeof m === 'object' && !Array.isArray(m)) ? m : {};
+  }
+  function applyNickLabel(uid) {
+    var nickEl = $('#authMenuNick');
+    if (!nickEl) return;
+    var nk = getNickForUid(uid);
+    nickEl.textContent = nk ? T('🏷️ 닉네임: {nick}', { nick: nk }) : T('🏷️ 닉네임: 아직 없음');
+  }
+  function loadNickFromCloud(user) {
+    if (!isGoogleUser(user) || !cloud.db || !cloud.api || !cloud.api.getDoc) return Promise.resolve('');
+    var uid = user.uid;
+    if (nickCloudPending[uid]) return nickCloudPending[uid];
+    var api = cloud.api;
+    nickCloud[uid] = 'pending';
+    var oldNick = getNickForUid(uid);
+    var p = Promise.resolve().then(function () {
+      return api.getDoc(api.doc(cloud.db, 'profiles', uid));
+    }).then(function (snap) {
+      nickCloud[uid] = 'ok';
+      var data = (snap && typeof snap.exists === 'function' && snap.exists()) ? (snap.data() || {}) : {};
+      var res = validateNick(data.nick);
+      if (res.ok) {
+        // 다른 기기에서 설정한 닉네임이 서버에 있으면 이 기기 캐시에도 반영
+        if (getNickForUid(uid) !== res.value) {
+          storeNickForUid(uid, res.value);
+          if (cloud.authUser && cloud.authUser.uid === uid) {
+            applyNickLabel(uid);
+            prefillNickFields(res.value, oldNick);
+          }
+        }
+        return res.value;
+      }
+      return getNickForUid(uid);
+    }).catch(function () {
+      // 기존 Firestore 보안 규칙은 profiles/{uid} 를 거부한다(권한 오류) → 로컬 캐시만 사용
+      nickCloud[uid] = 'denied';
+      return getNickForUid(uid);
+    }).then(function (n) {
+      delete nickCloudPending[uid];
+      return n;
+    });
+    nickCloudPending[uid] = p;
+    return p;
+  }
+  function syncNickToCloud(uid, nick) {
+    if (!uid || nickCloud[uid] !== 'ok') return;
+    if (!cloud.db || !cloud.api || !cloud.api.setDoc) return;
+    var api = cloud.api;
+    try {
+      api.setDoc(api.doc(cloud.db, 'profiles', uid), { nick: nick, updatedAt: new Date().toISOString() }, { merge: true }).catch(function () {
+        nickCloud[uid] = 'denied';
+      });
+    } catch (e) { nickCloud[uid] = 'denied'; }
+  }
+  function nickErrorText(code) {
+    if (code === 'bad') return T('욕설·비방 표현이 포함된 닉네임은 사용할 수 없어요. 다른 닉네임을 입력해 주세요.');
+    return T('닉네임은 2~16자로 입력해 주세요.');
+  }
+  function updateNickCounter() {
+    var inp = $('#nickInput'), cnt = $('#nickCounter');
+    if (inp && cnt) cnt.textContent = charLen(inp.value) + '/16';
+  }
+  function clearNickError() {
+    var inp = $('#nickInput'), err = $('#errNick');
+    if (inp) { inp.classList.remove('invalid'); inp.removeAttribute('aria-invalid'); }
+    if (err) { err.hidden = true; err.textContent = ''; }
+  }
+  function showNickError(msg) {
+    var inp = $('#nickInput'), err = $('#errNick');
+    if (inp) { inp.classList.add('invalid'); inp.setAttribute('aria-invalid', 'true'); inp.focus(); }
+    if (err) { err.textContent = msg; err.hidden = false; }
+  }
+  function openNickModal(mode) {
+    if (!isGoogleUser(cloud.authUser)) {
+      toast(T('Google 로그인 후 사이트 전용 닉네임을 설정할 수 있어요.'));
+      return;
+    }
+    var d = $('#nickModal');
+    if (!d) return;
+    nickModalMode = (mode === 'first') ? 'first' : 'edit';
+    var inp = $('#nickInput');
+    if (inp) inp.value = siteNick() || '';
+    clearNickError();
+    updateNickCounter();
+    var lbl = $('#nickCancelLabel');
+    if (lbl) {
+      lbl.setAttribute('data-i18n', nickModalMode === 'first' ? '나중에' : '취소');
+      lbl.textContent = T(lbl.getAttribute('data-i18n'));
+    }
+    openDialog(d);
+    if (inp) setTimeout(function () { try { inp.focus(); } catch (e) {} }, 60);
+  }
+  function prefillNickFields(nick, prevNick) {
+    if (!nick) return;
+    var user = cloud.authUser;
+    var gname = isGoogleUser(user) ? googleDisplayName(user) : '';
+    ['#commentName', '#postCommentName'].forEach(function (sel) {
+      var el = $(sel);
+      if (!el) return;
+      var cur = cleanNick(el.value);
+      if (!cur || cur === prevNick || cur === gname || cur === state.prefs.commentName || cur === state.prefs.lastBoardCommenter) el.value = nick;
+    });
+    ['#fAuthor', '#vfCreator', '#pfAuthor'].forEach(function (sel) {
+      var el = $(sel);
+      if (!el) return;
+      var dlg = el.closest('dialog');
+      if (dlg && !dlg.open) return;
+      var cur = cleanNick(el.value);
+      if (!cur || cur === prevNick || cur === gname) el.value = nick;
+    });
+  }
+  function submitNickForm(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    var user = cloud.authUser;
+    if (!isGoogleUser(user)) {
+      closeDialog($('#nickModal'));
+      toast(T('Google 로그인 후 사이트 전용 닉네임을 설정할 수 있어요.'));
+      return;
+    }
+    var inp = $('#nickInput');
+    var res = validateNick(inp ? inp.value : '');
+    if (!res.ok) { showNickError(nickErrorText(res.code)); return; }
+    var prev = getNickForUid(user.uid);
+    storeNickForUid(user.uid, res.value);
+    syncNickToCloud(user.uid, res.value);
+    applyNickLabel(user.uid);
+    prefillNickFields(res.value, prev);
+    closeDialog($('#nickModal'));
+    toast(T('닉네임이 저장되었어요: {nick}', { nick: res.value }), 'ok');
+  }
+  function maybeAutoPromptNick(user) {
+    if (!isGoogleUser(user) || getNickForUid(user.uid)) return;
+    var prompted = nickPromptedMap();
+    if (prompted[user.uid]) return;
+    if (document.querySelector('dialog.modal[open]')) return;
+    prompted[user.uid] = new Date().toISOString();
+    saveJSON('nickPrompted', prompted);
+    openNickModal('first');
+  }
+  function handleGoogleNickFlow(user) {
+    if (!isGoogleUser(user)) { nickFlowUid = null; return; }
+    if (nickFlowUid === user.uid) return;
+    nickFlowUid = user.uid;
+    loadNickFromCloud(user).then(function () {
+      if (!cloud.authUser || cloud.authUser.uid !== user.uid) return;
+      applyNickLabel(user.uid);
+      maybeAutoPromptNick(user);
+    });
+  }
+
   function updateAuthUI() {
     var loginBtn = $('#authLoginBtn'), profileBtn = $('#authProfileBtn'), menu = $('#authMenu');
     if (!loginBtn || !profileBtn) return;
@@ -6487,6 +6783,7 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
     $('#authMenuAvatar').innerHTML = avatarHTML(user);
     $('#authMenuName').textContent = nm;
     $('#authMenuEmail').textContent = user.email || '';
+    applyNickLabel(user.uid);
   }
   function setAuthBusy(v) {
     authBusy = !!v;
@@ -6561,6 +6858,7 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
       if (user) {
         cloud.authUser = user;
         updateAuthUI();
+        handleGoogleNickFlow(user);
         var nm = googleDisplayName(user);
         toast((nm ? T('{nm} 계정으로 로그인했어요.', { nm: nm }) : T('Google 계정으로 로그인했어요.')) + (wasAnon ? T(' 익명으로 올린 글·영상도 그대로 이어집니다.') : ''), 'ok');
       }
@@ -7007,7 +7305,7 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
     renderSupportCard(novel);
 
     // Comments form
-    $('#commentName').value = state.prefs.commentName || '';
+    $('#commentName').value = siteNick() || state.prefs.commentName || '';
     $('#commentText').value = '';
     updateCommentCounter();
     renderComments();
@@ -7232,7 +7530,7 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
       (novel.episodes || []).forEach(function (ep, i) { addEpBlock(ep, i, false); });
       if (!novel.episodes || !novel.episodes.length) addEpBlock({ title: '', content: '' }, 0, false);
     } else {
-      $('#fAuthor').value = state.prefs.lastAuthor || googleDisplayName(cloud.authUser) || '';
+      $('#fAuthor').value = siteNick() || state.prefs.lastAuthor || '';
       addEpBlock({ title: '', content: '' }, 0, false);
     }
     renumberEpBlocks();
@@ -8092,7 +8390,7 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
       $('#vfDuration').value = normalizeDuration(video.duration);
       $('#vfAgree').checked = true;
     } else {
-      $('#vfCreator').value = state.prefs.lastAuthor || googleDisplayName(cloud.authUser) || '';
+      $('#vfCreator').value = siteNick() || state.prefs.lastAuthor || '';
     }
     updateVideoPreview();
     updateVideoSummaryCount();
@@ -8291,6 +8589,7 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
       if (t.id === 'authProfileBtn') { toggleAuthMenu(); return; }
       if (t.id === 'authLogoutBtn') { doGoogleLogout(); return; }
       if (t.id === 'authMenuMyWorks') { toggleAuthMenu(false); openMyWorksModal(); return; }
+      if (t.id === 'authMenuNickBtn') { toggleAuthMenu(false); openNickModal('edit'); return; }
       if (t.id === 'authMenuLibrary') { toggleAuthMenu(false); return; }
       if (t.hasAttribute('data-open-privacy')) { openDialog($('#privacyModal')); return; }
       if (t.hasAttribute('data-my-open-novel')) {
@@ -8474,6 +8773,12 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
       pcf.addEventListener('submit', function (e) { e.preventDefault(); submitPostComment(); });
       var pct = $('#postCommentText');
       if (pct) pct.addEventListener('input', function () { var c = $('#postCommentCount'); if (c) c.textContent = pct.value.length + ' / 500'; });
+    }
+    var nf = $('#nickForm');
+    if (nf) {
+      nf.addEventListener('submit', submitNickForm);
+      var ni = $('#nickInput');
+      if (ni) ni.addEventListener('input', function () { updateNickCounter(); clearNickError(); });
     }
 
     // Write form
@@ -8821,7 +9126,7 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getAuth, signInAnonymously, onAuthStateChanged, GoogleAuthProvider, linkWithPopup, linkWithRedirect, signInWithPopup, signInWithRedirect, getRedirectResult, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import {
-  getFirestore, collection, doc, getDocs, setDoc, addDoc, deleteDoc, updateDoc,
+  getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, deleteDoc, updateDoc,
   onSnapshot, query, increment
 } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
@@ -8843,7 +9148,7 @@ try {
     window.AINovelCloudInit({
       auth: auth,
       db: db,
-      api: { signInAnonymously, onAuthStateChanged, GoogleAuthProvider, linkWithPopup, linkWithRedirect, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, collection, doc, getDocs, setDoc, addDoc, deleteDoc, updateDoc, onSnapshot, query, increment }
+      api: { signInAnonymously, onAuthStateChanged, GoogleAuthProvider, linkWithPopup, linkWithRedirect, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, collection, doc, getDoc, getDocs, setDoc, addDoc, deleteDoc, updateDoc, onSnapshot, query, increment }
     });
   }
 } catch (e) {
