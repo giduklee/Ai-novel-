@@ -1338,6 +1338,30 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
   html[lang="ja"] .section-tab .st-label, html[lang="zh"] .section-tab .st-label{word-break:normal; overflow-wrap:anywhere}
   .news-grid{grid-template-columns:1fr}
 }
+/* ---------- List pagination (이전 · 1 2 3 … N · 다음) ---------- */
+.pager{display:flex; flex-direction:column; align-items:center; gap:8px; margin:22px 0 6px; padding:0 2px; width:100%; max-width:100%}
+.pager[hidden]{display:none}
+.pager-info{margin:0; font-size:12.5px; font-weight:700; color:var(--muted); letter-spacing:.01em; text-align:center; font-variant-numeric:tabular-nums}
+.pager-btns{display:flex; flex-wrap:nowrap; align-items:center; justify-content:center; gap:6px; max-width:100%}
+.pager-btn{display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; height:38px; min-width:38px; padding:0 10px; border-radius:12px; border:1px solid transparent; background:var(--md-surface-container-low,var(--surface-2)); color:var(--text-2); font:inherit; font-size:13.5px; font-weight:800; line-height:1; white-space:nowrap; cursor:pointer; font-variant-numeric:tabular-nums; -webkit-tap-highlight-color:transparent; transition:background-color .15s var(--ease), color .15s var(--ease), border-color .15s var(--ease), transform .1s var(--ease)}
+.pager-btn:hover:not(:disabled):not(.is-active){background:var(--md-surface-container-high,var(--surface)); border-color:var(--border); color:var(--text)}
+.pager-btn:active:not(:disabled){transform:translateY(1px)}
+.pager-btn:focus-visible{outline:2px solid var(--md-primary); outline-offset:2px}
+.pager-btn.is-active, .pager-btn.is-active:hover, .pager-btn[aria-current="page"]{background:var(--md-primary); border-color:var(--md-primary); color:var(--md-on-primary); box-shadow:0 4px 10px -4px color-mix(in srgb, var(--md-primary) 60%, transparent); cursor:default}
+.pager-nav{padding:0 13px; color:var(--text); background:var(--surface); border-color:var(--border)}
+.pager-btn:disabled{opacity:.42; cursor:not-allowed; background:var(--md-surface-container-low,var(--surface-2)); border-color:transparent; color:var(--muted); box-shadow:none}
+.pager-ellipsis{display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; min-width:22px; height:38px; color:var(--muted); font-size:13.5px; font-weight:800; user-select:none}
+html[data-theme="dark"] .pager-btn.is-active, html[data-theme="dark"] .pager-btn[aria-current="page"]{color:var(--md-on-primary)}
+@media (max-width: 520px){
+  .pager{margin:18px 0 4px; gap:6px}
+  .pager-info{font-size:11.5px}
+  .pager-btns{gap:4px}
+  .pager-btn{height:34px; min-width:30px; padding:0 6px; font-size:12.5px; border-radius:10px}
+  .pager-nav{padding:0 8px; font-size:12px}
+  .pager-ellipsis{min-width:14px; height:34px; font-size:12.5px}
+  html[lang="es"] .pager-nav{font-size:11px; padding:0 7px}
+  html[lang="en"] .pager-nav, html[lang="zh"] .pager-nav{font-size:11.5px; padding:0 7px}
+}
 </style>
 </head>
 <body data-view="home">
@@ -1470,6 +1494,7 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
         <button type="button" class="link-btn" id="resetFilters" data-reset hidden data-i18n="필터 초기화">필터 초기화</button>
       </div>
       <div id="workGrid" class="work-grid"></div>
+      <nav id="novelPager" class="pager" aria-label="페이지 이동" data-i18n-aria="페이지 이동" hidden></nav>
       <div id="emptyState" class="empty" hidden>
         <span class="empty-emoji" aria-hidden="true">🔍</span>
         <h3 data-i18n="조건에 맞는 작품이 없어요">조건에 맞는 작품이 없어요</h3>
@@ -1511,6 +1536,7 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
           <p class="result-count" id="videoResultCount"></p>
         </div>
         <div id="videoGrid" class="video-grid"></div>
+        <nav id="videoPager" class="pager" aria-label="페이지 이동" data-i18n-aria="페이지 이동" hidden></nav>
         <div id="videoEmpty" class="empty" hidden>
           <span class="empty-emoji" aria-hidden="true">🎬</span>
           <h3 data-i18n="아직 올라온 AI 드라마·영화가 없어요">아직 올라온 AI 드라마·영화가 없어요</h3>
@@ -1556,6 +1582,7 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
           <button type="button" class="link-btn" id="boardResetFilters" hidden data-i18n="필터 초기화">필터 초기화</button>
         </div>
         <div id="postGrid" class="post-grid"></div>
+        <nav id="boardPager" class="pager" aria-label="페이지 이동" data-i18n-aria="페이지 이동" hidden></nav>
         <div id="boardEmpty" class="empty" hidden></div>
       </div>
       <div id="panelRanking" class="home-panel" role="tabpanel" aria-labelledby="tabRanking" hidden>
@@ -1603,6 +1630,7 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
           <p class="result-count" id="newsResultCount"></p>
         </div>
         <div id="newsGrid" class="news-grid"></div>
+        <nav id="newsPager" class="pager" aria-label="페이지 이동" data-i18n-aria="페이지 이동" hidden></nav>
         <div id="newsEmpty" class="empty" hidden>
           <span class="empty-emoji" aria-hidden="true">🤖</span>
           <h3 data-i18n="아직 불러온 AI 뉴스가 없어요">아직 불러온 AI 뉴스가 없어요</h3>
@@ -2900,7 +2928,16 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
     '저장': 'Save',
     '나중에': 'Later',
     '닉네임이 저장되었어요: {nick}': 'Nickname saved: {nick}',
-    'Google 로그인 후 사이트 전용 닉네임을 설정할 수 있어요.': 'You can set a site nickname after signing in with Google.'
+    'Google 로그인 후 사이트 전용 닉네임을 설정할 수 있어요.': 'You can set a site nickname after signing in with Google.',
+    /* 📄 List pagination */
+    '이전': 'Previous',
+    '다음': 'Next',
+    '이전 페이지': 'Previous page',
+    '다음 페이지': 'Next page',
+    '페이지 이동': 'Pagination',
+    '페이지 {n}': 'Page {n}',
+    '총 {n}건 · {a}–{b} 표시': 'Showing {a}–{b} of {n}',
+    '총 {n}편 · {a}–{b} 표시': 'Showing {a}–{b} of {n}'
   };
 
   /* JA — 日本語 (한국어 원문 키 기준) */
@@ -3448,7 +3485,16 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
     '저장': '保存',
     '나중에': 'あとで',
     '닉네임이 저장되었어요: {nick}': 'ニックネームを保存しました: {nick}',
-    'Google 로그인 후 사이트 전용 닉네임을 설정할 수 있어요.': 'Googleログイン後にサイト専用ニックネームを設定できます。'
+    'Google 로그인 후 사이트 전용 닉네임을 설정할 수 있어요.': 'Googleログイン後にサイト専用ニックネームを設定できます。',
+    /* 📄 ページ送り */
+    '이전': '前へ',
+    '다음': '次へ',
+    '이전 페이지': '前のページ',
+    '다음 페이지': '次のページ',
+    '페이지 이동': 'ページ移動',
+    '페이지 {n}': '{n}ページ',
+    '총 {n}건 · {a}–{b} 표시': '全{n}件 · {a}–{b} を表示',
+    '총 {n}편 · {a}–{b} 표시': '全{n}作品 · {a}–{b} を表示'
   };
 
   /* ZH — 中文（简体，한국어 원문 키 기준） */
@@ -3996,7 +4042,16 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
     '저장': '保存',
     '나중에': '以后',
     '닉네임이 저장되었어요: {nick}': '昵称已保存：{nick}',
-    'Google 로그인 후 사이트 전용 닉네임을 설정할 수 있어요.': '使用 Google 登录后，即可设置本站专用昵称。'
+    'Google 로그인 후 사이트 전용 닉네임을 설정할 수 있어요.': '使用 Google 登录后，即可设置本站专用昵称。',
+    /* 📄 分页 */
+    '이전': '上一页',
+    '다음': '下一页',
+    '이전 페이지': '上一页',
+    '다음 페이지': '下一页',
+    '페이지 이동': '分页导航',
+    '페이지 {n}': '第 {n} 页',
+    '총 {n}건 · {a}–{b} 표시': '共 {n} 条 · 显示 {a}–{b}',
+    '총 {n}편 · {a}–{b} 표시': '共 {n} 篇 · 显示 {a}–{b}'
   };
 
   /* ES — Español (claves en coreano) */
@@ -4544,7 +4599,16 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
     '저장': 'Guardar',
     '나중에': 'Más tarde',
     '닉네임이 저장되었어요: {nick}': 'Apodo guardado: {nick}',
-    'Google 로그인 후 사이트 전용 닉네임을 설정할 수 있어요.': 'Puedes configurar un apodo para el sitio después de iniciar sesión con Google.'
+    'Google 로그인 후 사이트 전용 닉네임을 설정할 수 있어요.': 'Puedes configurar un apodo para el sitio después de iniciar sesión con Google.',
+    /* 📄 Paginación */
+    '이전': 'Anterior',
+    '다음': 'Siguiente',
+    '이전 페이지': 'Página anterior',
+    '다음 페이지': 'Página siguiente',
+    '페이지 이동': 'Paginación',
+    '페이지 {n}': 'Página {n}',
+    '총 {n}건 · {a}–{b} 표시': 'Mostrando {a}–{b} de {n}',
+    '총 {n}편 · {a}–{b} 표시': 'Mostrando {a}–{b} de {n}'
   };
 
   var LANGS = ['ko', 'en', 'ja', 'zh', 'es'];
@@ -6211,8 +6275,9 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
     var inp = $('#boardSearchInput'); if (inp && inp.value !== uiBoard.query) inp.value = uiBoard.query;
     var clr = $('#boardSearchClear'); if (clr) clr.hidden = !uiBoard.query;
     var list = filteredPosts();
+    var pg = pagerSlice('board', list);
     var grid = $('#postGrid');
-    grid.innerHTML = list.map(postCardHTML).join('');
+    grid.innerHTML = pg.items.map(postCardHTML).join('');
     grid.hidden = list.length === 0;
     var empty = $('#boardEmpty');
     if (empty) {
@@ -6240,11 +6305,12 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
       else if (uiBoard.cat !== '전체') cnt.innerHTML = T('‘{cat}’ 게시글 <strong>{n}</strong>개', { cat: esc(T(uiBoard.cat)), n: list.length });
       else cnt.innerHTML = T('전체 <strong>{n}</strong>개의 게시글', { n: list.length });
     }
+    renderPager('board', pg);
     var resetBtn = $('#boardResetFilters');
     if (resetBtn) resetBtn.hidden = !(uiBoard.cat !== '전체' || uiBoard.query || uiBoard.sort !== 'latest');
     updateHeroStats();
   }
-  function resetBoardFilters() { uiBoard.cat = '전체'; uiBoard.sort = 'latest'; uiBoard.query = ''; }
+  function resetBoardFilters() { uiBoard.cat = '전체'; uiBoard.sort = 'latest'; uiBoard.query = ''; pagerReset('board'); }
 
   /* ---------- Post detail modal ---------- */
   function postBodyHTML(body) {
@@ -7010,7 +7076,119 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
     return list;
   }
 
-  function resetFilters() { ui.genre = '전체'; ui.ai = '전체'; ui.query = ''; ui.sort = 'latest'; }
+  function resetFilters() { ui.genre = '전체'; ui.ai = '전체'; ui.query = ''; ui.sort = 'latest'; pagerReset('novels'); }
+
+  /* ============================================================
+     LIST PAGINATION — 이전 · 1 2 3 … N · 다음
+     ============================================================ */
+  var PAGER_CONFIG = {
+    novels: { el: '#novelPager', grid: '#workGrid', size: 12, unit: 'work' },
+    videos: { el: '#videoPager', grid: '#videoGrid', size: 12, unit: 'work' },
+    board: { el: '#boardPager', grid: '#postGrid', size: 15, unit: 'item' },
+    news: { el: '#newsPager', grid: '#newsGrid', size: 15, unit: 'item' }
+  };
+  var PAGER_STATE = { novels: 1, videos: 1, board: 1, news: 1 };
+  function pagerReset(key) { if (PAGER_STATE.hasOwnProperty(key)) PAGER_STATE[key] = 1; }
+  function pagerResetAll() { Object.keys(PAGER_STATE).forEach(function (k) { PAGER_STATE[k] = 1; }); }
+  function pagerSlice(key, list) {
+    var cfg = PAGER_CONFIG[key];
+    var total = list.length;
+    var pages = Math.max(1, Math.ceil(total / cfg.size));
+    var page = parseInt(PAGER_STATE[key], 10);
+    if (!isFinite(page) || page < 1) page = 1;
+    if (page > pages) page = pages;
+    PAGER_STATE[key] = page;
+    var start = (page - 1) * cfg.size;
+    var end = Math.min(total, start + cfg.size);
+    return { page: page, pages: pages, total: total, start: start, end: end, items: list.slice(start, end) };
+  }
+  function pagerTokens(page, pages) {
+    var out = [];
+    if (pages <= 5) {
+      for (var i = 1; i <= pages; i++) out.push(i);
+      return out;
+    }
+    var nums = {};
+    nums[1] = 1; nums[pages] = 1;
+    if (page <= 2) { nums[2] = 1; nums[3] = 1; }
+    else if (page >= pages - 1) { nums[pages - 1] = 1; nums[pages - 2] = 1; }
+    else { nums[page - 1] = 1; nums[page] = 1; nums[page + 1] = 1; }
+    var sorted = Object.keys(nums).map(Number).sort(function (a, b) { return a - b; });
+    for (var j = 0; j < sorted.length; j++) {
+      if (j > 0 && sorted[j] - sorted[j - 1] > 1) out.push('…');
+      out.push(sorted[j]);
+    }
+    return out;
+  }
+  function renderPager(key, info) {
+    var cfg = PAGER_CONFIG[key];
+    var el = document.querySelector(cfg.el);
+    if (!el) return;
+    if (!info || info.pages <= 1) {
+      el.hidden = true;
+      el.innerHTML = '';
+      return;
+    }
+    var infoKey = cfg.unit === 'work' ? '총 {n}편 · {a}–{b} 표시' : '총 {n}건 · {a}–{b} 표시';
+    var html = '<p class="pager-info">' + esc(T(infoKey, { n: fmtNum(info.total), a: info.start + 1, b: info.end })) + '</p>';
+    html += '<div class="pager-btns">';
+    html += '<button type="button" class="pager-btn pager-nav" data-pager-go="' + key + '" data-page-to="prev"' +
+      (info.page <= 1 ? ' disabled aria-disabled="true"' : '') + ' aria-label="' + esc(T('이전 페이지')) + '">' + esc(T('이전')) + '</button>';
+    var tokens = pagerTokens(info.page, info.pages);
+    for (var i = 0; i < tokens.length; i++) {
+      var tk = tokens[i];
+      if (tk === '…') {
+        html += '<span class="pager-ellipsis" aria-hidden="true">…</span>';
+      } else {
+        var cur = tk === info.page;
+        html += '<button type="button" class="pager-btn pager-num' + (cur ? ' is-active' : '') + '" data-pager-go="' + key + '" data-page-to="' + tk + '"' +
+          (cur ? ' aria-current="page"' : '') + ' aria-label="' + esc(T('페이지 {n}', { n: tk })) + '">' + tk + '</button>';
+      }
+    }
+    html += '<button type="button" class="pager-btn pager-nav" data-pager-go="' + key + '" data-page-to="next"' +
+      (info.page >= info.pages ? ' disabled aria-disabled="true"' : '') + ' aria-label="' + esc(T('다음 페이지')) + '">' + esc(T('다음')) + '</button>';
+    html += '</div>';
+    el.setAttribute('aria-label', T('페이지 이동'));
+    el.innerHTML = html;
+    el.hidden = false;
+  }
+  function pagerListLength(key) {
+    if (key === 'novels') return filteredNovels().length;
+    if (key === 'videos') return filteredVideos().length;
+    if (key === 'board') return filteredPosts().length;
+    if (key === 'news') return filteredNews().length;
+    return 0;
+  }
+  function pagerScrollTop(key) {
+    var cfg = PAGER_CONFIG[key];
+    var target = document.querySelector(cfg.grid) || document.querySelector(cfg.el);
+    if (!target) return;
+    var header = document.querySelector('.site-header');
+    var offset = (header ? header.getBoundingClientRect().height : 60) + 12;
+    var y = Math.max(0, target.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - offset);
+    try {
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    } catch (e) {
+      window.scrollTo(0, y);
+    }
+  }
+  function pagerGo(key, to) {
+    if (!PAGER_CONFIG[key]) return;
+    var total = pagerListLength(key);
+    var pages = Math.max(1, Math.ceil(total / PAGER_CONFIG[key].size));
+    var cur = parseInt(PAGER_STATE[key], 10) || 1;
+    var next = to === 'prev' ? cur - 1 : (to === 'next' ? cur + 1 : parseInt(to, 10));
+    if (!isFinite(next)) return;
+    next = Math.max(1, Math.min(pages, next));
+    if (next === cur) return;
+    PAGER_STATE[key] = next;
+    if (key === 'novels') renderHome();
+    else if (key === 'videos') renderVideos();
+    else if (key === 'board') renderBoard();
+    else if (key === 'news') renderNews();
+    pagerScrollTop(key);
+  }
+  window.__AINovelPager = { state: PAGER_STATE, tokens: pagerTokens, go: pagerGo, reset: pagerResetAll };
 
   function renderHome() {
     $$('#genreChips .chip').forEach(function (c) { var on = c.getAttribute('data-genre') === ui.genre; c.classList.toggle('is-active', on); c.setAttribute('aria-pressed', String(on)); });
@@ -7022,10 +7200,12 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
     updateHeroStats();
 
     var list = filteredNovels();
+    var pg = pagerSlice('novels', list);
     var grid = $('#workGrid');
-    grid.innerHTML = list.map(function (n) { return workCardHTML(n); }).join('');
+    grid.innerHTML = pg.items.map(function (n) { return workCardHTML(n); }).join('');
     grid.hidden = list.length === 0;
     $('#emptyState').hidden = list.length > 0;
+    renderPager('novels', pg);
 
     var q = ui.query.trim();
     var cnt;
@@ -8173,8 +8353,10 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
         countEl.innerHTML = T('‘{source}’ <strong>{n}</strong>건', { source: esc(newsSourceChipLabel(srcObj || { key: uiNews.src })), n: fmtNum(list.length) });
       }
     }
-    if (grid) grid.innerHTML = list.map(newsCardHTML).join('');
+    var pg = pagerSlice('news', list);
+    if (grid) grid.innerHTML = pg.items.map(newsCardHTML).join('');
     if (empty) empty.hidden = list.length > 0;
+    renderPager('news', pg);
   }
 
   /* ---------- Video list ---------- */
@@ -8226,9 +8408,11 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
     $$('#videoCatChips .chip').forEach(function (c) { var on = c.getAttribute('data-vcat') === uiVideo.cat; c.classList.toggle('is-active', on); c.setAttribute('aria-pressed', String(on)); });
     var sel = $('#videoSortSelect'); if (sel && sel.value !== uiVideo.sort) sel.value = uiVideo.sort;
     var list = filteredVideos();
+    var pg = pagerSlice('videos', list);
     var grid = $('#videoGrid');
-    grid.innerHTML = list.map(videoCardHTML).join('');
+    grid.innerHTML = pg.items.map(videoCardHTML).join('');
     grid.hidden = list.length === 0;
+    renderPager('videos', pg);
     var empty = $('#videoEmpty');
     if (empty) {
       if (!list.length) {
@@ -8486,7 +8670,7 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
       saveVideos();
       cloudCreateVideo(nv);
       closeDialog($('#videoWriteModal'));
-      uiVideo.cat = '전체'; uiVideo.sort = 'latest';
+      uiVideo.cat = '전체'; uiVideo.sort = 'latest'; pagerReset('videos');
       toast(T('영상이 등록되었습니다 🎬 영상 탭 맨 위에서 확인해 보세요.'), 'ok');
       if (currentRoute && currentRoute.view === 'videos') renderVideos();
       else navigate('#/videos');
@@ -8621,17 +8805,18 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
         navigate(mt === 'videos' ? '#/videos' : (mt === 'ranking' ? '#/ranking' : (mt === 'board' ? '#/board' : (mt === 'news' ? '#/news' : '#'))));
         return;
       }
-      if (t.hasAttribute('data-news-src')) { uiNews.src = t.getAttribute('data-news-src'); renderNews(); return; }
+      if (t.hasAttribute('data-pager-go')) { pagerGo(t.getAttribute('data-pager-go'), t.getAttribute('data-page-to')); return; }
+      if (t.hasAttribute('data-news-src')) { uiNews.src = t.getAttribute('data-news-src'); pagerReset('news'); renderNews(); return; }
       if (t.hasAttribute('data-video-add')) { openVideoWriteModal('create'); return; }
       if (t.hasAttribute('data-video-open')) { openVideoModal(t.getAttribute('data-video-open')); return; }
-      if (t.hasAttribute('data-vreset')) { uiVideo.cat = '전체'; uiVideo.sort = 'latest'; renderVideos(); return; }
+      if (t.hasAttribute('data-vreset')) { uiVideo.cat = '전체'; uiVideo.sort = 'latest'; pagerReset('videos'); renderVideos(); return; }
       if (t.hasAttribute('data-v-like-btn')) { toggleVideoLike(t.getAttribute('data-v-like-btn')); return; }
       if (t.hasAttribute('data-v-report-btn')) { var vr = getVideo(t.getAttribute('data-v-report-btn')); if (vr) openVideoReportModal(vr); return; }
       if (t.hasAttribute('data-v-edit-btn')) { var ve = getVideo(t.getAttribute('data-v-edit-btn')); if (ve) openVideoWriteModal('edit', ve); return; }
       if (t.hasAttribute('data-v-del-btn')) { askDeleteVideo(t.getAttribute('data-v-del-btn')); return; }
       if (t.hasAttribute('data-post-add')) { openPostWriteModal('create'); return; }
       if (t.hasAttribute('data-post-open')) { openPostModal(t.getAttribute('data-post-open')); return; }
-      if (t.hasAttribute('data-post-cat')) { uiBoard.cat = t.getAttribute('data-post-cat'); renderBoard(); return; }
+      if (t.hasAttribute('data-post-cat')) { uiBoard.cat = t.getAttribute('data-post-cat'); pagerReset('board'); renderBoard(); return; }
       if (t.hasAttribute('data-board-reset')) { resetBoardFilters(); renderBoard(); return; }
       if (t.hasAttribute('data-post-like-btn')) { togglePostLike(t.getAttribute('data-post-like-btn')); return; }
       if (t.hasAttribute('data-post-report-btn')) { var prp = getPost(t.getAttribute('data-post-report-btn')); if (prp) openPostReportModal(prp); return; }
@@ -8641,7 +8826,7 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
       if (t.hasAttribute('data-translate-ep')) { translateCurrentEpisode(); return; }
       if (t.hasAttribute('data-translate-post')) { translatePostById(t.getAttribute('data-translate-post')); return; }
       if (t.hasAttribute('data-support-copy')) { copySupportText(t.getAttribute('data-support-value'), t.getAttribute('data-support-kind')); return; }
-      if (t.hasAttribute('data-vcat')) { uiVideo.cat = t.getAttribute('data-vcat'); renderVideos(); return; }
+      if (t.hasAttribute('data-vcat')) { uiVideo.cat = t.getAttribute('data-vcat'); pagerReset('videos'); renderVideos(); return; }
       if (t.hasAttribute('data-rank-kind')) { uiRank.kind = t.getAttribute('data-rank-kind'); renderRanking(); return; }
       if (t.hasAttribute('data-rank-metric')) { uiRank.metric = t.getAttribute('data-rank-metric'); renderRanking(); return; }
       if (t.hasAttribute('data-rank-open')) { openRankItem(t.getAttribute('data-rank-type'), t.getAttribute('data-rank-open')); return; }
@@ -8656,8 +8841,8 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
       if (t.matches('[data-like-btn]')) { toggleLike(t.getAttribute('data-like-btn')); return; }
       if (t.hasAttribute('data-edit-btn')) { var en = getNovel(t.getAttribute('data-edit-btn')); if (en) openWriteModal('edit', en); return; }
       if (t.hasAttribute('data-del-btn')) { askDelete(t.getAttribute('data-del-btn')); return; }
-      if (t.hasAttribute('data-genre')) { ui.genre = t.getAttribute('data-genre'); renderHome(); return; }
-      if (t.hasAttribute('data-ai')) { ui.ai = t.getAttribute('data-ai'); renderHome(); return; }
+      if (t.hasAttribute('data-genre')) { ui.genre = t.getAttribute('data-genre'); pagerReset('novels'); renderHome(); return; }
+      if (t.hasAttribute('data-ai')) { ui.ai = t.getAttribute('data-ai'); pagerReset('novels'); renderHome(); return; }
       if (t.matches('[data-fs-btn]')) { setReaderFont(Number(t.getAttribute('data-fs-btn'))); return; }
       if (t.matches('[data-rt-btn]')) { setReaderTheme(t.getAttribute('data-rt-btn')); return; }
       if (t.matches('[data-policy-tab]')) { setPolicyTab(t.getAttribute('data-policy-tab')); return; }
@@ -8688,8 +8873,8 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
         return;
       }
       if (t.id === 'themeToggle') { toggleSiteTheme(); return; }
-      if (t.id === 'searchClear') { ui.query = ''; $('#searchInput').value = ''; renderHome(); $('#searchInput').focus(); return; }
-      if (t.id === 'boardSearchClear') { uiBoard.query = ''; $('#boardSearchInput').value = ''; renderBoard(); $('#boardSearchInput').focus(); return; }
+      if (t.id === 'searchClear') { ui.query = ''; pagerReset('novels'); $('#searchInput').value = ''; renderHome(); $('#searchInput').focus(); return; }
+      if (t.id === 'boardSearchClear') { uiBoard.query = ''; pagerReset('board'); $('#boardSearchInput').value = ''; renderBoard(); $('#boardSearchInput').focus(); return; }
       if (t.id === 'boardResetFilters') { resetBoardFilters(); renderBoard(); return; }
       if (t.id === 'writeBtn') {
         if (mainTab === 'videos') openVideoWriteModal('create');
@@ -8754,13 +8939,14 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
     // Search
     $('#searchInput').addEventListener('input', function () {
       ui.query = this.value;
+      pagerReset('novels');
       renderHome();
     });
-    $('#sortSelect').addEventListener('change', function () { ui.sort = this.value; renderHome(); });
+    $('#sortSelect').addEventListener('change', function () { ui.sort = this.value; pagerReset('novels'); renderHome(); });
     var bsi = $('#boardSearchInput');
-    if (bsi) bsi.addEventListener('input', function () { uiBoard.query = this.value; renderBoard(); });
+    if (bsi) bsi.addEventListener('input', function () { uiBoard.query = this.value; pagerReset('board'); renderBoard(); });
     var bss = $('#boardSortSelect');
-    if (bss) bss.addEventListener('change', function () { uiBoard.sort = this.value; renderBoard(); });
+    if (bss) bss.addEventListener('change', function () { uiBoard.sort = this.value; pagerReset('board'); renderBoard(); });
     var pwf = $('#postWriteForm');
     if (pwf) {
       pwf.addEventListener('input', function (e) {
@@ -8972,7 +9158,7 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
     });
 
     var vsSel = $('#videoSortSelect');
-    if (vsSel) vsSel.addEventListener('change', function () { uiVideo.sort = this.value; renderVideos(); });
+    if (vsSel) vsSel.addEventListener('change', function () { uiVideo.sort = this.value; pagerReset('videos'); renderVideos(); });
     var vform = $('#videoWriteForm');
     if (vform) {
       vform.addEventListener('input', function (e) {
@@ -9084,6 +9270,7 @@ html[data-theme="dark"] .news-source-pill[data-source="xai"]{background:#232d3b;
     setCloudStatus(cloud.status);
     updateAuthUI();
     updateHeaderBadge();
+    pagerResetAll();
     if (currentRoute) handleRoute(); else applyMainTab();
   }
 
