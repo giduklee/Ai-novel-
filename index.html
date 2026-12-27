@@ -1097,6 +1097,8 @@ html[lang="zh"] :is(.vid-desc, .vid-head h2, .board-desc, .board-head h2, .rank-
 .ai-assist{background:#dcecfb; color:#155a99}
 .ai-human{background:#fbeed2; color:#7a4a00}
 .mine-tag{background:var(--md-primary-container); color:var(--md-on-primary-container)}
+.pin-tag{display:inline-flex; align-items:center; gap:2px; padding:2px 8px; border-radius:999px; font-size:11.5px; font-weight:800; line-height:1.5; white-space:nowrap; letter-spacing:.01em; background:var(--md-primary-container); color:var(--md-on-primary-container); border:1px solid color-mix(in srgb, var(--md-primary) 42%, transparent)}
+.work-card.is-pinned{border-color:color-mix(in srgb, var(--md-primary) 42%, var(--md-outline-variant))}
 .mini-btn{width:34px; height:34px; border-radius:999px; border-color:transparent; background:var(--md-surface-container-low); color:var(--muted)}
 .mini-btn:hover, .mini-btn.is-active{background:var(--md-primary-container); color:var(--md-on-primary-container); border-color:transparent}
 .empty{padding:56px 24px; gap:10px; border:1px solid color-mix(in srgb, var(--md-outline-variant) 62%, transparent); background:var(--md-surface-container-low); border-radius:28px}
@@ -2937,7 +2939,9 @@ html[data-theme="dark"] .pager-btn.is-active, html[data-theme="dark"] .pager-btn
     '페이지 이동': 'Pagination',
     '페이지 {n}': 'Page {n}',
     '총 {n}건 · {a}–{b} 표시': 'Showing {a}–{b} of {n}',
-    '총 {n}편 · {a}–{b} 표시': 'Showing {a}–{b} of {n}'
+    '총 {n}편 · {a}–{b} 표시': 'Showing {a}–{b} of {n}',
+    /* 📌 고정 */
+    '고정': 'Pinned'
   };
 
   /* JA — 日本語 (한국어 원문 키 기준) */
@@ -3494,7 +3498,9 @@ html[data-theme="dark"] .pager-btn.is-active, html[data-theme="dark"] .pager-btn
     '페이지 이동': 'ページ移動',
     '페이지 {n}': '{n}ページ',
     '총 {n}건 · {a}–{b} 표시': '全{n}件 · {a}–{b} を表示',
-    '총 {n}편 · {a}–{b} 표시': '全{n}作品 · {a}–{b} を表示'
+    '총 {n}편 · {a}–{b} 표시': '全{n}作品 · {a}–{b} を表示',
+    /* 📌 고정 */
+    '고정': '固定'
   };
 
   /* ZH — 中文（简体，한국어 원문 키 기준） */
@@ -4051,7 +4057,9 @@ html[data-theme="dark"] .pager-btn.is-active, html[data-theme="dark"] .pager-btn
     '페이지 이동': '分页导航',
     '페이지 {n}': '第 {n} 页',
     '총 {n}건 · {a}–{b} 표시': '共 {n} 条 · 显示 {a}–{b}',
-    '총 {n}편 · {a}–{b} 표시': '共 {n} 篇 · 显示 {a}–{b}'
+    '총 {n}편 · {a}–{b} 표시': '共 {n} 篇 · 显示 {a}–{b}',
+    /* 📌 고정 */
+    '고정': '置顶'
   };
 
   /* ES — Español (claves en coreano) */
@@ -4608,7 +4616,9 @@ html[data-theme="dark"] .pager-btn.is-active, html[data-theme="dark"] .pager-btn
     '페이지 이동': 'Paginación',
     '페이지 {n}': 'Página {n}',
     '총 {n}건 · {a}–{b} 표시': 'Mostrando {a}–{b} de {n}',
-    '총 {n}편 · {a}–{b} 표시': 'Mostrando {a}–{b} de {n}'
+    '총 {n}편 · {a}–{b} 표시': 'Mostrando {a}–{b} de {n}',
+    /* 📌 고정 */
+    '고정': 'Fijado'
   };
 
   var LANGS = ['ko', 'en', 'ja', 'zh', 'es'];
@@ -7020,10 +7030,11 @@ html[data-theme="dark"] .pager-btn.is-active, html[data-theme="dark"] .pager-btn
     var tags = (n.tags || []).slice(0, 3).map(function (t) { return '<span>#' + esc(t) + '</span>'; }).join('');
     var href = '#/read/' + encodeURIComponent(n.id) + '/0';
     var idEsc = esc(n.id);
-    return '<article class="work-card card" data-id="' + idEsc + '">' +
+    return '<article class="work-card card' + (isPinnedNovel(n) ? ' is-pinned' : '') + '" data-id="' + idEsc + '">' +
       '<a class="work-cover-link" href="' + href + '" aria-label="' + esc(T('{title} 읽기', { title: n.title })) + '" tabindex="-1">' + coverHTML(n) + '</a>' +
       '<div class="work-body">' +
         '<div class="badge-row">' +
+          (isPinnedNovel(n) ? '<span class="pin-tag" title="' + esc(T('고정')) + '" aria-label="' + esc(T('고정')) + '">📌 ' + esc(T('고정')) + '</span>' : '') +
           '<span class="ai-badge ' + ai.cls + '">' + T(ai.label) + '</span>' +
           langFlagHTML(detectNovelLang(n)) +
           '<span class="genre-tag">' + esc(T(n.genre)) + '</span>' +
@@ -7059,6 +7070,16 @@ html[data-theme="dark"] .pager-btn.is-active, html[data-theme="dark"] .pager-btn
     }).join('');
   }
 
+  /* 📌 대표 연재작 — 어떤 정렬에서도 필터를 통과하면 맨 앞(1번 자리) 고정 */
+  var PINNED_NOVEL_IDS = ['u-k-occult-light-fakes'];
+  function isPinnedNovel(n) { return !!n && PINNED_NOVEL_IDS.indexOf(n.id) >= 0; }
+  function pinNovelsFront(list) {
+    if (!list || list.length < 2) return list;
+    var pinned = [], rest = [];
+    for (var i = 0; i < list.length; i++) (isPinnedNovel(list[i]) ? pinned : rest).push(list[i]);
+    return pinned.length ? pinned.concat(rest) : list;
+  }
+
   function filteredNovels() {
     var list = state.novels.slice();
     if (ui.genre !== '전체') list = list.filter(function (n) { return n.genre === ui.genre; });
@@ -7073,7 +7094,7 @@ html[data-theme="dark"] .pager-btn.is-active, html[data-theme="dark"] .pager-btn
     if (ui.sort === 'popular') list.sort(function (a, b) { return likesOf(b) - likesOf(a) || b.views - a.views; });
     else if (ui.sort === 'views') list.sort(function (a, b) { return b.views - a.views; });
     else list.sort(function (a, b) { return new Date(b.createdAt) - new Date(a.createdAt); });
-    return list;
+    return pinNovelsFront(list);
   }
 
   function resetFilters() { ui.genre = '전체'; ui.ai = '전체'; ui.query = ''; ui.sort = 'latest'; pagerReset('novels'); }
