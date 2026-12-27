@@ -1364,6 +1364,34 @@ html[data-theme="dark"] .pager-btn.is-active, html[data-theme="dark"] .pager-btn
   html[lang="es"] .pager-nav{font-size:11px; padding:0 7px}
   html[lang="en"] .pager-nav, html[lang="zh"] .pager-nav{font-size:11.5px; padding:0 7px}
 }
+/* ---------- Reader quick episode bar (위: 이전화 · 1화 2화 3화 · 다음화 / 아래: 1화 2화 3화) ---------- */
+.ep-quick-bar{display:flex; align-items:center; gap:8px; min-width:0}
+.ep-quick-top{padding:8px 10px; margin-bottom:12px; border-radius:20px}
+.ep-quick-top .ep-quick-list{position:relative; flex:1 1 auto; min-width:0; display:flex; align-items:center; gap:6px; overflow-x:auto; overflow-y:hidden; padding:4px 2px; justify-content:center; justify-content:safe center; scrollbar-width:thin; -webkit-overflow-scrolling:touch}
+.ep-quick-btn{flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:38px; padding:0 13px; border-radius:999px; border:1px solid transparent; background:var(--md-surface-container-low,var(--surface-2)); color:var(--text-2); font-family:var(--font-sans); font-size:13.5px; font-weight:800; line-height:1; white-space:nowrap; text-decoration:none; font-variant-numeric:tabular-nums; -webkit-tap-highlight-color:transparent; cursor:pointer; transition:background-color .15s var(--ease), color .15s var(--ease), border-color .15s var(--ease), transform .1s var(--ease)}
+.ep-quick-btn:hover{background:var(--md-surface-container-high,var(--surface)); border-color:var(--border); color:var(--text)}
+.ep-quick-btn:active{transform:translateY(1px)}
+.ep-quick-btn:focus-visible{outline:2px solid var(--md-primary); outline-offset:2px}
+.ep-quick-btn.is-current, .ep-quick-btn[aria-current="page"], .ep-quick-btn.is-current:hover, .ep-quick-btn[aria-current="page"]:hover{background:var(--md-primary); border-color:var(--md-primary); color:var(--md-on-primary); box-shadow:0 4px 10px -4px color-mix(in srgb, var(--md-primary) 60%, transparent); cursor:default}
+.ep-step-btn{flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; gap:4px; min-height:38px; padding:0 12px; border-radius:999px; border:1px solid var(--md-outline-variant,var(--border)); background:var(--surface); color:var(--text); font-family:var(--font-sans); font-size:13px; font-weight:800; line-height:1; white-space:nowrap; text-decoration:none; cursor:pointer; -webkit-tap-highlight-color:transparent; transition:background-color .15s var(--ease), color .15s var(--ease), border-color .15s var(--ease), transform .1s var(--ease)}
+.ep-step-btn:hover:not(:disabled):not([aria-disabled="true"]){background:var(--md-primary-container); border-color:var(--md-primary); color:var(--md-on-primary-container)}
+.ep-step-btn:active:not(:disabled){transform:translateY(1px)}
+.ep-step-btn:disabled, .ep-step-btn[aria-disabled="true"]{opacity:.42; cursor:not-allowed; background:var(--md-surface-container-low,var(--surface-2)); border-color:var(--md-outline-variant,var(--border)); color:var(--muted); box-shadow:none}
+.ep-step-btn .ep-step-t{display:inline-block; max-width:100%; overflow:hidden; text-overflow:ellipsis}
+/* 하단(본문 카드 안) — 리더 테마(화이트/세피아/다크) 변수(--pt/--pb/--pa/--plb)를 따라간다 */
+.ep-quick-bottom{margin:0 0 18px; justify-content:center}
+.ep-quick-bottom .ep-quick-list{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px; min-width:0}
+.ep-quick-bottom .ep-quick-btn{min-height:40px; padding:0 15px; border:1px solid var(--plb); background:transparent; color:var(--pt); font-family:var(--font-sans)}
+.ep-quick-bottom .ep-quick-btn:hover{background:color-mix(in srgb, var(--pt) 8%, transparent); border-color:var(--pt); color:var(--pt)}
+.ep-quick-bottom .ep-quick-btn.is-current, .ep-quick-bottom .ep-quick-btn[aria-current="page"], .ep-quick-bottom .ep-quick-btn.is-current:hover, .ep-quick-bottom .ep-quick-btn[aria-current="page"]:hover{background:var(--pa); border-color:var(--pa); color:var(--pb); box-shadow:none; cursor:default}
+.ep-quick-bottom .ep-quick-btn:focus-visible{outline:2px solid var(--pa); outline-offset:2px}
+@media (max-width: 640px){
+  .ep-quick-top{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-areas:"prev next" "list list"; gap:6px; padding:8px}
+  .ep-quick-top > [data-ep-step="prev"]{grid-area:prev; justify-self:start}
+  .ep-quick-top > [data-ep-step="next"]{grid-area:next; justify-self:end}
+  .ep-quick-top > .ep-quick-list{grid-area:list; width:100%}
+  .ep-step-btn{padding:0 11px}
+}
 </style>
 </head>
 <body data-view="home">
@@ -1692,6 +1720,7 @@ html[data-theme="dark"] .pager-btn.is-active, html[data-theme="dark"] .pager-btn
     </div>
     <div class="container reader-container">
       <div class="reader-workhead" id="readerHead"></div>
+      <nav class="ep-quick-bar ep-quick-top card" id="epQuickTop" aria-label="회차 목록" data-i18n-aria="회차 목록" hidden></nav>
       <details class="ep-panel card" id="epPanel"></details>
       <div class="reader-toolbar card" role="group" aria-label="읽기 설정" data-i18n-aria="읽기 설정">
         <div class="tb-group">
@@ -1722,6 +1751,7 @@ html[data-theme="dark"] .pager-btn.is-active, html[data-theme="dark"] .pager-btn
         <div class="paper-body" id="paperBody"></div>
         <footer class="paper-foot">
           <div class="end-mark" data-i18n="— 끝 —">— 끝 —</div>
+          <nav class="ep-quick-bar ep-quick-bottom" id="epQuickBottom" aria-label="회차 목록" data-i18n-aria="회차 목록" hidden></nav>
           <div class="ep-nav">
             <button type="button" class="paper-nav-btn" id="prevEp"></button>
             <button type="button" class="paper-nav-btn" id="nextEp"></button>
@@ -7422,6 +7452,47 @@ html[data-theme="dark"] .pager-btn.is-active, html[data-theme="dark"] .pager-btn
     } else fallback();
   }
 
+  function epQuickHref(novelId, i) { return '#/read/' + encodeURIComponent(novelId) + '/' + i; }
+
+  /* 상단(이전화 · 1화 2화 3화 · 다음화) / 하단(1화 2화 3화) 회차 바로가기 바 — 총 2화 이상일 때만 노출 */
+  function renderEpQuickBars(novel, epIdx) {
+    var top = $('#epQuickTop'), bottom = $('#epQuickBottom');
+    if (!top || !bottom) return;
+    var eps = novel.episodes || [];
+    var total = eps.length;
+    if (total < 2) {
+      top.hidden = true; bottom.hidden = true;
+      top.innerHTML = ''; bottom.innerHTML = '';
+      return;
+    }
+    var pills = eps.map(function (e, i) {
+      var cur = i === epIdx;
+      var lbl = epBadge(i + 1) + (e.title ? ' · ' + e.title : '');
+      return '<a class="ep-quick-btn' + (cur ? ' is-current' : '') + '" href="' + epQuickHref(novel.id, i) + '" data-ep-quick="' + i + '"' + (cur ? ' aria-current="page"' : '') + ' aria-label="' + esc(lbl) + '">' + esc(epBadge(i + 1)) + '</a>';
+    }).join('');
+    var stepBtn = function (dir, targetIdx) {
+      var isPrev = dir === 'prev';
+      var label = T(isPrev ? '이전화' : '다음화');
+      var inner = isPrev ? icon('arrow-left', 16) + '<span class="ep-step-t">' + esc(label) + '</span>' : '<span class="ep-step-t">' + esc(label) + '</span>' + icon('arrow-right', 16);
+      if (targetIdx < 0 || targetIdx >= total) {
+        return '<button type="button" class="ep-step-btn" data-ep-step="' + dir + '" disabled aria-disabled="true" aria-label="' + esc(label) + '">' + inner + '</button>';
+      }
+      var t = eps[targetIdx].title || '';
+      return '<a class="ep-step-btn" href="' + epQuickHref(novel.id, targetIdx) + '" data-ep-step="' + dir + '" aria-label="' + esc(label) + '" title="' + esc(label + (t ? ' · ' + t : '')) + '">' + inner + '</a>';
+    };
+    top.innerHTML = stepBtn('prev', epIdx - 1) + '<div class="ep-quick-list">' + pills + '</div>' + stepBtn('next', epIdx + 1);
+    bottom.innerHTML = '<div class="ep-quick-list">' + pills + '</div>';
+    top.hidden = false; bottom.hidden = false;
+    [top, bottom].forEach(function (bar) {
+      var list = bar.querySelector('.ep-quick-list');
+      var cur = list && list.querySelector('.ep-quick-btn.is-current');
+      if (!list || !cur) return;
+      if (list.scrollWidth > list.clientWidth + 1) {
+        list.scrollLeft = Math.max(0, cur.offsetLeft - (list.clientWidth - cur.offsetWidth) / 2);
+      }
+    });
+  }
+
   function renderReader(novel, epIdx) {
     currentReader = { novelId: novel.id, epIdx: epIdx };
     var ep = novel.episodes[epIdx];
@@ -7481,6 +7552,9 @@ html[data-theme="dark"] .pager-btn.is-active, html[data-theme="dark"] .pager-btn
             '<span class="ep-num">' + epBadge(i + 1) + '</span><span class="ep-t">' + esc(e.title) + '</span>' + (i === epIdx ? '<span class="ep-now">' + T('읽는 중') + '</span>' : '') + '</a></li>';
         }).join('') +
       '</ol>';
+
+    // Quick episode navigation bars (top · bottom)
+    renderEpQuickBars(novel, epIdx);
 
     // Paper
     var chars = ep.content.replace(/\s/g, '').length;
@@ -7948,7 +8022,7 @@ html[data-theme="dark"] .pager-btn.is-active, html[data-theme="dark"] .pager-btn
         renderReader(novel, epIdx);
         if (prevEp !== null && prevEp !== epIdx) {
           requestAnimationFrame(function () {
-            var tb = document.querySelector('.reader-toolbar');
+            var tb = document.querySelector('#epQuickTop:not([hidden])') || document.querySelector('.reader-toolbar');
             if (tb) {
               var y = tb.getBoundingClientRect().top + window.scrollY - 64;
               window.scrollTo(0, Math.max(0, y));
