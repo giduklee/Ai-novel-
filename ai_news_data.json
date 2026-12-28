@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-27T11:29:12Z",
- "generatedAtKst": "2026-12-27 20:29 KST",
+ "generatedAt": "2026-12-28T11:27:29Z",
+ "generatedAtKst": "2026-12-28 20:27 KST",
  "attribution": "공식 발표 RSS·대한민국 정책브리핑 정책뉴스(공공누리 1유형)·NIST(US Gov Public Domain)·Qwen 공식 연구 피드·xAI·일론 머스크(X 공개 발표) 기반 요약·원문 링크 제공 (전문 미게재)",
  "copyright": "Summaries are short excerpts (<=160 chars) from official public RSS feeds, the Korea Policy Briefing OpenAPI (KOGL Type 1, attribution required), the U.S. NIST news feed (US Gov Public Domain), the official Alibaba Qwen research feed and public posts by xAI and Elon Musk on X; all rights belong to the original publishers (OpenAI, Google, Google DeepMind, Hugging Face, Ministry of Culture, Sports and Tourism of Korea, NIST, Alibaba Qwen, xAI, Elon Musk).",
  "sourceCount": 8,
@@ -96,19 +96,113 @@
   },
   "xai": {
    "ok": true,
-   "count": 5,
+   "count": 6,
    "file": "ai_news_x_posts.json"
   },
   "korea_policy": {
    "ok": true,
-   "scanned": 216,
-   "matched": 28,
+   "scanned": 226,
+   "matched": 30,
    "windows": 10,
    "lookbackDays": 30,
    "errors": []
   }
  },
  "items": [
+  {
+   "id": "korea_policy-4811d635009c",
+   "source": "korea_policy",
+   "sourceName": "대한민국 정책브리핑",
+   "title": "내년 내일배움카드 AI 직업훈련 대폭 확대…비수도권 지원 강화",
+   "titleKo": "내년 내일배움카드 AI 직업훈련 대폭 확대…비수도권 지원 강화",
+   "summary": "정부가 내년 국민내일배움카드로 지원하는 AI 전문인력 양성과정인 'AI 캠퍼스' 지원 인원을 1만 명에서 2만 명으로 두 배 늘리고, 디지털 기초역량훈련인 'K-디지털 크레딧' 지원 인원도 6만 6000명에서 10만 명으로 확대한다. 비수도권의 직업훈련 참여를 촉진하기 위해 훈련비…",
+   "summaryKo": "정부가 내년 국민내일배움카드로 지원하는 AI 전문인력 양성과정인 'AI 캠퍼스' 지원 인원을 1만 명에서 2만 명으로 두 배 늘리고, 디지털 기초역량훈련인 'K-디지털 크레딧' 지원 인원도 6만 6000명에서 10만 명으로 확대한다. 비수도권의 직업훈련 참여를 촉진하기 위해 훈련비…",
+   "tag": "AI",
+   "link": "https://www.korea.kr/news/policyNewsView.do?newsId=148978843",
+   "publishedAt": "2026-12-28T07:49:00Z",
+   "license": "공공누리 1유형",
+   "licenseEn": "Korean original · KOGL Type 1",
+   "lang": "ko"
+  },
+  {
+   "id": "korea_policy-c27a498ea04f",
+   "source": "korea_policy",
+   "sourceName": "대한민국 정책브리핑",
+   "title": "공무원 시험 전원 금속탐지…AI 적발시 '최대 10년' 응시제한",
+   "titleKo": "공무원 시험 전원 금속탐지…AI 적발시 '최대 10년' 응시제한",
+   "summary": "앞으로 공무원 채용시험 응시자 전원을 대상으로 금속탐지기를 이용한 보안검색을 실시한다. 시험이 끝난 뒤에도 성적 데이터를 분석해 부정행위 이상징후를 검증하고, 인공지능(AI) 등을 활용한 부정행위 적발 때는 응시제한 기간을 현행 5년에서 최대 10년으로 늘릴 계획이다. 인사혁신처는…",
+   "summaryKo": "앞으로 공무원 채용시험 응시자 전원을 대상으로 금속탐지기를 이용한 보안검색을 실시한다. 시험이 끝난 뒤에도 성적 데이터를 분석해 부정행위 이상징후를 검증하고, 인공지능(AI) 등을 활용한 부정행위 적발 때는 응시제한 기간을 현행 5년에서 최대 10년으로 늘릴 계획이다. 인사혁신처는…",
+   "tag": "AI",
+   "link": "https://www.korea.kr/news/policyNewsView.do?newsId=148978853",
+   "publishedAt": "2026-12-28T06:36:00Z",
+   "license": "공공누리 1유형",
+   "licenseEn": "Korean original · KOGL Type 1",
+   "lang": "ko"
+  },
+  {
+   "id": "xai-63f8fd4f07e9",
+   "source": "xai",
+   "sourceName": "𝕏 xAI",
+   "title": "Give Grok @Bot your hardest jobs and treat it like a super smart employee, not a mere chatbot",
+   "titleKo": "머스크 “Grok Bot, 챗봇 말고 똑똑한 직원처럼 가장 어려운 일을 맡겨라”",
+   "summary": "Musk: give Grok @Bot your hardest jobs and treat it like a super smart employee, not a mere chatbot.",
+   "summaryKo": "일론 머스크가 Grok Bot에게 가장 어려운 일을 맡기고, 단순한 챗봇이 아닌 아주 똑똑한 직원처럼 대하라고 권했다. 전날 ‘역할을 나눠 직원 팀처럼 쓰라’는 글에 이은 연속 조언이다.",
+   "tag": "Grok Bot",
+   "link": "https://x.com/elonmusk/status/2137416651914317937",
+   "publishedAt": "2026-12-28T05:13:35Z",
+   "author": "@elonmusk"
+  },
+  {
+   "id": "xai-479ab783c495",
+   "source": "xai",
+   "sourceName": "𝕏 xAI",
+   "title": "Latest results this morning show that the Grok 1.8T is meeting or exceeding all frontier models (that are accessible to the public) at real-world chip design",
+   "titleKo": "머스크 “Grok 1.8T, 실제 칩 설계에서 공개된 모든 최전선 모델과 동등하거나 앞서”",
+   "summary": "Musk: latest results show Grok 1.8T is meeting or exceeding all publicly available frontier models at real-world chip design.",
+   "summaryKo": "일론 머스크가 이날 아침 결과 기준으로 Grok 1.8T가 실제 반도체 칩 설계에서 공개된 모든 최전선 모델과 같거나 더 뛰어난 성적을 냈다고 밝혔다.",
+   "tag": "Grok 1.8T",
+   "link": "https://x.com/elonmusk/status/2137253348294434837",
+   "publishedAt": "2026-12-27T18:24:41Z",
+   "author": "@elonmusk"
+  },
+  {
+   "id": "xai-c4b7a0826da5",
+   "source": "xai",
+   "sourceName": "𝕏 xAI",
+   "title": "Grok @Bot can use Grok Build",
+   "titleKo": "머스크 “Grok Bot, 이제 Grok Build를 쓸 수 있다”",
+   "summary": "Musk: Grok @Bot can use Grok Build.",
+   "summaryKo": "일론 머스크가 Grok Bot이 Grok Build 기능을 사용할 수 있다고 짧게 알렸다. 봇이 빌드·제작 작업을 직접 처리할 수 있게 된 셈이다.",
+   "tag": "Grok Bot",
+   "link": "https://x.com/elonmusk/status/2137246492700094800",
+   "publishedAt": "2026-12-27T17:57:26Z",
+   "author": "@elonmusk"
+  },
+  {
+   "id": "xai-859de21727b2",
+   "source": "xai",
+   "sourceName": "𝕏 xAI",
+   "title": "Grok 1.8T should be able to whip that out super fast. We are focused tuning the esthetics and realism of sims and games right now.",
+   "titleKo": "머스크 “Grok 1.8T라면 금방 해낼 것… 지금은 시뮬레이션·게임 심미감 튜닝 중”",
+   "summary": "Musk: Grok 1.8T should whip that out super fast; right now we are focused on tuning the aesthetics and realism of sims and games.",
+   "summaryKo": "일론 머스크가 Grok 1.8T가 그런 작업을 매우 빠르게 해낼 수 있을 것이라며, 현재는 시뮬레이션과 게임의 심미감·리얼리즘을 조율하는 데 집중하고 있다고 말했다.",
+   "tag": "Grok 1.8T",
+   "link": "https://x.com/elonmusk/status/2137217981189173338",
+   "publishedAt": "2026-12-27T16:04:08Z",
+   "author": "@elonmusk"
+  },
+  {
+   "id": "deepmind-0f1ee0be9447",
+   "source": "deepmind",
+   "sourceName": "DeepMind",
+   "title": "Dedicated cryptanalysis safeguards for Gemini",
+   "titleKo": "Gemini에 암호 분석 전용 안전장치 도입 — 광범위 암호 체계 해독 차단",
+   "summary": "",
+   "summaryKo": "구글 딥마인드가 최신 Gemini 모델에 널리 쓰이는 암호 체계를 깨뜨리거나 약화하는 데 악용되지 않도록 하는 전용 안전장치를 도입하고, 생성 AI 금지 사용 정책을 더 명확히 한다고 밝혔다. 방어적 보안·교육·연구 용도는 계속 지원한다.",
+   "tag": "",
+   "link": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+   "publishedAt": "2026-12-27T14:50:31Z"
+  },
   {
    "id": "xai-ac4a18bf1cda",
    "source": "xai",
@@ -133,45 +227,6 @@
    "tag": "Grok 벤치마크",
    "link": "https://x.com/elonmusk/status/2137043760143814680",
    "publishedAt": "2026-12-27T04:31:51Z",
-   "author": "@elonmusk"
-  },
-  {
-   "id": "xai-373ab0e217b3",
-   "source": "xai",
-   "sourceName": "𝕏 xAI",
-   "title": "Give Grok @Bot your hardest tasks",
-   "titleKo": "머스크 “Grok Bot에 가장 어려운 과제를 맡겨라”",
-   "summary": "Musk: give Grok @Bot your hardest tasks.",
-   "summaryKo": "일론 머스크가 Grok Bot 사용자를 향해 가장 어려운 과제들을 맡기라고 짧게 권했다. 전날 '똑똑한 직원처럼 대하라'는 글에 이은 연속 언급이다.",
-   "tag": "Grok Bot",
-   "link": "https://x.com/elonmusk/status/2136952730593948051",
-   "publishedAt": "2026-12-26T22:30:08Z",
-   "author": "@elonmusk"
-  },
-  {
-   "id": "xai-ac1baf740825",
-   "source": "xai",
-   "sourceName": "𝕏 xAI",
-   "title": "Use your Grok @Bot like a team of employees with specific roles",
-   "titleKo": "머스크 “Grok Bot, 역할 나눠 직원 팀처럼 써라”",
-   "summary": "Musk: use Grok @Bot like a team of employees with specific roles.",
-   "summaryKo": "일론 머스크가 Grok Bot을 각자 맡은 역할이 있는 직원 팀처럼 활용하라고 X에 올렸다. 하나의 봇이 아니라 역할별로 나눠 쓰라는 조언이다.",
-   "tag": "Grok Bot",
-   "link": "https://x.com/elonmusk/status/2136871325927125203",
-   "publishedAt": "2026-12-26T17:06:39Z",
-   "author": "@elonmusk"
-  },
-  {
-   "id": "xai-7a0ae2181866",
-   "source": "xai",
-   "sourceName": "𝕏 xAI",
-   "title": "You can now talk to your Tesla as if you had a professional chauffeur",
-   "titleKo": "머스크 “이제 테슬라와 전문 운전기사처럼 대화할 수 있다”",
-   "summary": "Musk: you can now talk to your Tesla as if you had a professional chauffeur.",
-   "summaryKo": "일론 머스크가 이제 테슬라 차량과 마치 전문 운전기사와 이야기하듯 대화할 수 있다고 X에 밝혔다. 차량 내 AI 음성 비서 기능의 확장을 알리는 글이다.",
-   "tag": "테슬라 AI",
-   "link": "https://x.com/elonmusk/status/2136754199035625669",
-   "publishedAt": "2026-12-26T09:21:14Z",
    "author": "@elonmusk"
   },
   {
@@ -594,21 +649,6 @@
    "lang": "ko"
   },
   {
-   "id": "korea_policy-b06d8dcadbde",
-   "source": "korea_policy",
-   "sourceName": "대한민국 정책브리핑",
-   "title": "이 대통령, 버넘 영국 총리와 첫 정상회담…FTA·AI·양자 협력 확대",
-   "titleKo": "이 대통령, 버넘 영국 총리와 첫 정상회담…FTA·AI·양자 협력 확대",
-   "summary": "이재명 대통령은 15일(현지시간) 미국 마이애미에서 앤디 버넘 영국 총리와 첫 정상회담을 갖고 한·영 자유무역협정(FTA) 개선협정의 조속한 발효와 인공지능(AI)·양자기술 등 첨단기술 분야의 협력을 확대해 나가기로 했다. 양 정상은 또 2027년 G20 의장국인 영국과 2028년…",
-   "summaryKo": "이재명 대통령은 15일(현지시간) 미국 마이애미에서 앤디 버넘 영국 총리와 첫 정상회담을 갖고 한·영 자유무역협정(FTA) 개선협정의 조속한 발효와 인공지능(AI)·양자기술 등 첨단기술 분야의 협력을 확대해 나가기로 했다. 양 정상은 또 2027년 G20 의장국인 영국과 2028년…",
-   "tag": "AI",
-   "link": "https://www.korea.kr/news/policyNewsView.do?newsId=148978064",
-   "publishedAt": "2026-12-16T00:21:00Z",
-   "license": "공공누리 1유형",
-   "licenseEn": "Korean original · KOGL Type 1",
-   "lang": "ko"
-  },
-  {
    "id": "huggingface-f258e33b5eb5",
    "source": "huggingface",
    "sourceName": "Hugging Face",
@@ -619,21 +659,6 @@
    "tag": "",
    "link": "https://huggingface.co/blog/tokenizers-v1-release",
    "publishedAt": "2026-12-16T00:00:00Z"
-  },
-  {
-   "id": "korea_policy-0e621c75f92e",
-   "source": "korea_policy",
-   "sourceName": "대한민국 정책브리핑",
-   "title": "이 대통령, 믹타 정상들과 회동…다자주의·AI 격차 해소 등 협력 강화",
-   "titleKo": "이 대통령, 믹타 정상들과 회동…다자주의·AI 격차 해소 등 협력 강화",
-   "summary": "이재명 대통령은 15일(현지시간) 미국 마이애미에서 주요 20개국(G20) 정상회의 참석을 계기로 믹타(MIKTA) 회원국 정상들과 회동하고, 복합적인 국제사회 위기에 대응하기 위한 다자주의 강화와 실질 협력 확대에 뜻을 모았다. 정상들은 회동 직후 지속가능발전목표(SDGs) 이행…",
-   "summaryKo": "이재명 대통령은 15일(현지시간) 미국 마이애미에서 주요 20개국(G20) 정상회의 참석을 계기로 믹타(MIKTA) 회원국 정상들과 회동하고, 복합적인 국제사회 위기에 대응하기 위한 다자주의 강화와 실질 협력 확대에 뜻을 모았다. 정상들은 회동 직후 지속가능발전목표(SDGs) 이행…",
-   "tag": "AI",
-   "link": "https://www.korea.kr/news/policyNewsView.do?newsId=148978042",
-   "publishedAt": "2026-12-15T23:17:00Z",
-   "license": "공공누리 1유형",
-   "licenseEn": "Korean original · KOGL Type 1",
-   "lang": "ko"
   },
   {
    "id": "deepmind-ae32fbd774cb",
@@ -756,18 +781,6 @@
    "publishedAt": "2026-12-09T12:00:00Z",
    "license": "US Gov Public Domain",
    "licenseEn": "US Gov Public Domain"
-  },
-  {
-   "id": "deepmind-dae8af6d8553",
-   "source": "deepmind",
-   "sourceName": "DeepMind",
-   "title": "Nano Banana 3 brings precise creative control to your images",
-   "titleKo": "Nano Banana 3, 이미지에 정교한 창작 제어 기능 더하다",
-   "summary": "",
-   "summaryKo": "구글 딥마인드의 Nano Banana 3가 이미지 생성과 편집에 보다 정교한 창작 제어 기능을 제공합니다.",
-   "tag": "",
-   "link": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
-   "publishedAt": "2026-12-08T14:20:38Z"
   },
   {
    "id": "deepmind-ce0ffadaa6ae",
