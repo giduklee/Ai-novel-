@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-29T11:26:18Z",
- "generatedAtKst": "2026-12-29 20:26 KST",
+ "generatedAt": "2026-12-30T11:22:33Z",
+ "generatedAtKst": "2026-12-30 20:22 KST",
  "attribution": "공식 발표 RSS·대한민국 정책브리핑 정책뉴스(공공누리 1유형)·NIST(US Gov Public Domain)·Qwen 공식 연구 피드·xAI·일론 머스크(X 공개 발표) 기반 요약·원문 링크 제공 (전문 미게재)",
  "copyright": "Summaries are short excerpts (<=160 chars) from official public RSS feeds, the Korea Policy Briefing OpenAPI (KOGL Type 1, attribution required), the U.S. NIST news feed (US Gov Public Domain), the official Alibaba Qwen research feed and public posts by xAI and Elon Musk on X; all rights belong to the original publishers (OpenAI, Google, Google DeepMind, Hugging Face, Ministry of Culture, Sports and Tourism of Korea, NIST, Alibaba Qwen, xAI, Elon Musk).",
  "sourceCount": 8,
@@ -96,19 +96,113 @@
   },
   "xai": {
    "ok": true,
-   "count": 7,
+   "count": 8,
    "file": "ai_news_x_posts.json"
   },
   "korea_policy": {
    "ok": true,
    "scanned": 236,
-   "matched": 31,
+   "matched": 34,
    "windows": 10,
    "lookbackDays": 30,
    "errors": []
   }
  },
  "items": [
+  {
+   "id": "korea_policy-93bb1271258e",
+   "source": "korea_policy",
+   "sourceName": "대한민국 정책브리핑",
+   "title": "정부, 내년 GPU 3만 3000장 배분…산·학·연·정부 AI 사업 지원",
+   "titleKo": "정부, 내년 GPU 3만 3000장 배분…산·학·연·정부 AI 사업 지원",
+   "summary": "정부가 내년에 총 3만 3000장 규모의 첨단 그래픽 처리장치(GPU, B200 기준)를 프론티어 AI와 독자 AI 모델 개발, 정부 AI 사업, 산·학·연 등에 배분한다. 또한 중소·스타트업의 월 자부담금을 H200 장당 40만 원에서 25만 원으로, B200 장당 80만 원에서…",
+   "summaryKo": "정부가 내년에 총 3만 3000장 규모의 첨단 그래픽 처리장치(GPU, B200 기준)를 프론티어 AI와 독자 AI 모델 개발, 정부 AI 사업, 산·학·연 등에 배분한다. 또한 중소·스타트업의 월 자부담금을 H200 장당 40만 원에서 25만 원으로, B200 장당 80만 원에서…",
+   "tag": "GPU",
+   "link": "https://www.korea.kr/news/policyNewsView.do?newsId=148979053",
+   "publishedAt": "2026-12-30T08:50:00Z",
+   "license": "공공누리 1유형",
+   "licenseEn": "Korean original · KOGL Type 1",
+   "lang": "ko"
+  },
+  {
+   "id": "korea_policy-ad5dfdc8d746",
+   "source": "korea_policy",
+   "sourceName": "대한민국 정책브리핑",
+   "title": "AI비서 반복·장시간 전화 땐 상담 종료…공공분야 응대 기준 마련",
+   "titleKo": "AI비서 반복·장시간 전화 땐 상담 종료…공공분야 응대 기준 마련",
+   "summary": "앞으로 공공기관에 이용자를 대신해 전화하는 인공지능(AI) 에이전트가 AI임을 밝히지 않거나 반복·장시간 통화, 욕설·폭언 등으로 상담 업무에 부담을 주는 경우 상담사가 상담을 제한하거나 종료할 수 있다. 개인정보 유출을 방지하기 위해 본인확인이 필요한 문의에는 답변하지 않고…",
+   "summaryKo": "앞으로 공공기관에 이용자를 대신해 전화하는 인공지능(AI) 에이전트가 AI임을 밝히지 않거나 반복·장시간 통화, 욕설·폭언 등으로 상담 업무에 부담을 주는 경우 상담사가 상담을 제한하거나 종료할 수 있다. 개인정보 유출을 방지하기 위해 본인확인이 필요한 문의에는 답변하지 않고…",
+   "tag": "AI",
+   "link": "https://www.korea.kr/news/policyNewsView.do?newsId=148979038",
+   "publishedAt": "2026-12-30T08:09:00Z",
+   "license": "공공누리 1유형",
+   "licenseEn": "Korean original · KOGL Type 1",
+   "lang": "ko"
+  },
+  {
+   "id": "xai-8c640e6b7b06",
+   "source": "xai",
+   "sourceName": "𝕏 xAI",
+   "title": "Yes. Nobody at Tesla AI/SI cares who is a “researcher” or an “engineer”. Do both!",
+   "titleKo": "머스크 “테슬라 AI/SI에선 ‘연구자’니 ‘엔지니어’니 따지지 않는다… 둘 다 하라”",
+   "summary": "Musk: at Tesla AI/SI nobody cares whether you are a 'researcher' or an 'engineer' — do both.",
+   "summaryKo": "일론 머스크가 테슬라 AI/SI 조직에서는 ‘연구자’와 ‘엔지니어’를 굳이 나누지 않으며, 둘 다 하라고 말했다. 연구와 엔지니어링을 함께 하라는 취지의 글이다.",
+   "tag": "테슬라 AI",
+   "link": "https://x.com/elonmusk/status/2138184684664451399",
+   "publishedAt": "2026-12-30T08:05:29Z",
+   "author": "@elonmusk"
+  },
+  {
+   "id": "qwen-00ee56af0f8f",
+   "source": "qwen",
+   "sourceName": "Qwen",
+   "title": "Qwen-Image-3.5: From Generation to the 100th Edit",
+   "titleKo": "Qwen-Image-3.5: 생성부터 100번째 편집까지",
+   "summary": "Today, Alibaba ATH is introducing Qwen-Image-3.5, our new model for image generation and editing. A game of Chinese chess begins in a Shanghai alley and ends…",
+   "summaryKo": "알리바바 Qwen 팀이 이미지 생성·편집 새 모델 Qwen-Image-3.5를 공개했습니다. 요청한 부분만 바꾸면서 얼굴·글씨·배경을 100회 넘는 편집에도 유지하고, 참조 이미지 10장과 투명 배경(RGBA) 생성도 지원합니다.",
+   "tag": "",
+   "link": "https://qwen.ai/blog?id=qwen-image-3.5",
+   "publishedAt": "2026-12-30T08:00:00Z"
+  },
+  {
+   "id": "korea_policy-ac87003e7568",
+   "source": "korea_policy",
+   "sourceName": "대한민국 정책브리핑",
+   "title": "노동분야 인공지능 윤리원칙 수립…'주요 의사결정 사람이 주도'",
+   "titleKo": "노동분야 인공지능 윤리원칙 수립…'주요 의사결정 사람이 주도'",
+   "summary": "일터에 인공지능(AI)을 도입·활용할 때 노동자의 업무와 업무여건에 영향을 미치는 주요 의사결정은 사람이 주도하고, 사용자는 노동자의 의견을 반영하기 위해 충분히 협의해야 한다는 윤리원칙이 마련됐다. 또한 AI 도입·활용이 노동자의 안전과 건강을 저해하지 않도록 하고, 특정 개인이나…",
+   "summaryKo": "일터에 인공지능(AI)을 도입·활용할 때 노동자의 업무와 업무여건에 영향을 미치는 주요 의사결정은 사람이 주도하고, 사용자는 노동자의 의견을 반영하기 위해 충분히 협의해야 한다는 윤리원칙이 마련됐다. 또한 AI 도입·활용이 노동자의 안전과 건강을 저해하지 않도록 하고, 특정 개인이나…",
+   "tag": "인공지능",
+   "link": "https://www.korea.kr/news/policyNewsView.do?newsId=148979028",
+   "publishedAt": "2026-12-30T08:00:00Z",
+   "license": "공공누리 1유형",
+   "licenseEn": "Korean original · KOGL Type 1",
+   "lang": "ko"
+  },
+  {
+   "id": "googleai-0a64d9598dfb",
+   "source": "googleai",
+   "sourceName": "Google AI",
+   "title": "60 of our biggest announcements in 2026",
+   "titleKo": "구글 AI, 2026년 가장 큰 발표 60선",
+   "summary": "A month-by-month timeline of 60 of our top Google AI launches in 2026, including Gemini 4, Gemini Omni, Pixel 11, and more.",
+   "summaryKo": "구글 AI가 2026년 한 해 동안 발표한 가장 큰 소식 60가지를 달별로 정리했습니다. 1월 Gmail의 Gemini 기능부터 12월 Gemini Titanium·Helium까지 한눈에 볼 수 있습니다.",
+   "tag": "AI",
+   "link": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+   "publishedAt": "2026-12-29T15:00:00Z"
+  },
+  {
+   "id": "googleai-5b47fd950137",
+   "source": "googleai",
+   "sourceName": "Google AI",
+   "title": "The latest AI news we announced in December 2026",
+   "titleKo": "구글 AI, 2026년 12월 새 소식 모아 보기",
+   "summary": "Here are Google’s latest AI updates from December 2026",
+   "summaryKo": "구글 AI가 12월 한 달간 발표한 소식을 모아 정리했습니다. Gemini Helium·Gemini Titanium, Nano Banana 3, Lyria 4, Gemini Live Duplex 1 등 새 모델이 포함됐습니다.",
+   "tag": "AI",
+   "link": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+   "publishedAt": "2026-12-29T15:00:00Z"
+  },
   {
    "id": "korea_policy-88e38920c3eb",
    "source": "korea_policy",
@@ -435,21 +529,6 @@
    "publishedAt": "2026-12-21T14:00:00Z"
   },
   {
-   "id": "korea_policy-527b1ae03d95",
-   "source": "korea_policy",
-   "sourceName": "대한민국 정책브리핑",
-   "title": "피지컬 AI 얼라이언스에 490개 기관·기업 참여…'민관 협력 생태계' 확대",
-   "titleKo": "피지컬 AI 얼라이언스에 490개 기관·기업 참여…'민관 협력 생태계' 확대",
-   "summary": "피지컬 인공지능(AI) 얼라이언스가 출범 초기 120여 개였던 참여 기업·기관이 490개로 늘어나며 '민관 협력 생태계'로 성장했다. 내년엔 지역·산업계 주도의 중점 프로젝트 발굴 및 성과 창출, 범부처 협력 등을 본격 추진한다. 과학기술정보통신부는 배경훈 부총리 겸…",
-   "summaryKo": "피지컬 인공지능(AI) 얼라이언스가 출범 초기 120여 개였던 참여 기업·기관이 490개로 늘어나며 '민관 협력 생태계'로 성장했다. 내년엔 지역·산업계 주도의 중점 프로젝트 발굴 및 성과 창출, 범부처 협력 등을 본격 추진한다. 과학기술정보통신부는 배경훈 부총리 겸…",
-   "tag": "피지컬 AI",
-   "link": "https://www.korea.kr/news/policyNewsView.do?newsId=148978434",
-   "publishedAt": "2026-12-21T09:13:00Z",
-   "license": "공공누리 1유형",
-   "licenseEn": "Korean original · KOGL Type 1",
-   "lang": "ko"
-  },
-  {
    "id": "openai-161319e6b534",
    "source": "openai",
    "sourceName": "OpenAI",
@@ -496,36 +575,6 @@
    "tag": "AI",
    "link": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
    "publishedAt": "2026-12-18T16:00:00Z"
-  },
-  {
-   "id": "korea_policy-3a8df375e38c",
-   "source": "korea_policy",
-   "sourceName": "대한민국 정책브리핑",
-   "title": "AI 시대 '특허 검색', 일상어로 묻고 쉽게 설명 듣는다",
-   "titleKo": "AI 시대 '특허 검색', 일상어로 묻고 쉽게 설명 듣는다",
-   "summary": "어려운 특허 내용을 쉽게 풀어 설명해 주는 최초의 인공지능(AI) 서비스 '이지(Easy) 특허정보 에이전트'가 18일 서비스를 시작했다. 원하는 특허를 일상어로 AI에 물어서 검색하고, 학생·일반인·전공자 등 이용자가 수준에 맞춰 해설을 대화형으로 들을 수 있다…",
-   "summaryKo": "어려운 특허 내용을 쉽게 풀어 설명해 주는 최초의 인공지능(AI) 서비스 '이지(Easy) 특허정보 에이전트'가 18일 서비스를 시작했다. 원하는 특허를 일상어로 AI에 물어서 검색하고, 학생·일반인·전공자 등 이용자가 수준에 맞춰 해설을 대화형으로 들을 수 있다…",
-   "tag": "AI",
-   "link": "https://www.korea.kr/news/policyNewsView.do?newsId=148978341",
-   "publishedAt": "2026-12-18T08:35:00Z",
-   "license": "공공누리 1유형",
-   "licenseEn": "Korean original · KOGL Type 1",
-   "lang": "ko"
-  },
-  {
-   "id": "korea_policy-fa52958381a8",
-   "source": "korea_policy",
-   "sourceName": "대한민국 정책브리핑",
-   "title": "AI 공격에 AI로 대응…사이버보안 '상시 예방·능동 방어'로 전환",
-   "titleKo": "AI 공격에 AI로 대응…사이버보안 '상시 예방·능동 방어'로 전환",
-   "summary": "정부가 인공지능(AI) 시대의 사이버 위협에 대응하기 위해 정기점검과 사후제재 중심의 보안체계를 상시 예방과 능동 방어, 피해회복 중심으로 전환한다. AI를 활용해 취약점을 상시 점검하고 공격 경로를 추적하는 한편, 해킹 범죄의 법정형을 최대 20년까지 높이고 개인정보 유출 피해자의…",
-   "summaryKo": "정부가 인공지능(AI) 시대의 사이버 위협에 대응하기 위해 정기점검과 사후제재 중심의 보안체계를 상시 예방과 능동 방어, 피해회복 중심으로 전환한다. AI를 활용해 취약점을 상시 점검하고 공격 경로를 추적하는 한편, 해킹 범죄의 법정형을 최대 20년까지 높이고 개인정보 유출 피해자의…",
-   "tag": "AI",
-   "link": "https://www.korea.kr/news/policyNewsView.do?newsId=148978322",
-   "publishedAt": "2026-12-18T07:19:00Z",
-   "license": "공공누리 1유형",
-   "licenseEn": "Korean original · KOGL Type 1",
-   "lang": "ko"
   },
   {
    "id": "huggingface-2bce7c1a0227",
@@ -696,30 +745,6 @@
    "tag": "",
    "link": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
    "publishedAt": "2026-12-15T18:01:30Z"
-  },
-  {
-   "id": "googleai-116f61e384ea",
-   "source": "googleai",
-   "sourceName": "Google AI",
-   "title": "A more helpful creative agent in Google Flow",
-   "titleKo": "Google Flow의 더 유용해진 창작 에이전트",
-   "summary": "Google Flow agent enters experimental preview for AI Ultra, helping turn briefs into finished multi-shot videos in one workspace.",
-   "summaryKo": "Google Flow 에이전트가 AI Ultra 대상 실험적 프리뷰로 공개됐습니다. 한 작업 공간에서 아이디어를 여러 장면의 영상으로 완성하도록 돕습니다.",
-   "tag": "Google Labs",
-   "link": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
-   "publishedAt": "2026-12-15T18:00:00Z"
-  },
-  {
-   "id": "googleai-4a027f04eea3",
-   "source": "googleai",
-   "sourceName": "Google AI",
-   "title": "How Gemini 4 is helping scientists accelerate their research",
-   "titleKo": "Gemini 4가 과학자들의 연구를 가속하는 방법",
-   "summary": "See how Gemini 4 and Google Antigravity are accelerating discovery across quantum physics, protein biology, and scientific simulation.",
-   "summaryKo": "Gemini 4와 Google Antigravity가 양자물리학, 단백질 생물학, 과학 시뮬레이션 전반에서 발견을 가속하는 사례를 소개합니다.",
-   "tag": "Google DeepMind",
-   "link": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
-   "publishedAt": "2026-12-15T17:30:00Z"
   },
   {
    "id": "deepmind-547eb3e54a83",
@@ -988,18 +1013,6 @@
    "tag": "",
    "link": "https://qwen.ai/blog?id=qwen3.8-flash-next",
    "publishedAt": "2026-08-26T12:30:00Z"
-  },
-  {
-   "id": "qwen-f1afe25775a0",
-   "source": "qwen",
-   "sourceName": "Qwen",
-   "title": "Qwen3.8-Max: A New Bar for Coding and Cowork",
-   "titleKo": "Qwen3.8-Max: 코딩과 협업의 새 기준",
-   "summary": "Today, we are officially releasing Qwen 3.8-Max, the most capable model in the Qwen family to date. This also marks the first time we will open-source the…",
-   "summaryKo": "2.4조 파라미터로 확장한 Qwen 최강 모델이자 Qwen-Max급 최초의 오픈 웨이트 모델로, 코딩·업무·연구 전반의 성능을 끌어올렸습니다.",
-   "tag": "",
-   "link": "https://qwen.ai/blog?id=qwen3.8",
-   "publishedAt": "2026-08-03T02:00:00Z"
   }
  ]
 }
