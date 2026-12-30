@@ -556,6 +556,28 @@ html[data-theme="dark"] .support-btn.primary{background:#3a2c12; border-color:#6
 .footer-slogan{font-size:13px; color:var(--text-2)}
 .footer-copy{font-size:12px; color:var(--muted)}
 
+/* ---------- More apps (footer shortcut bar) ---------- */
+.more-apps{padding:8px 0 26px}
+.more-apps-inner{width:min(100% - 32px, var(--maxw)); margin-inline:auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 18px; padding:14px 16px 14px 20px; border-radius:22px; background:var(--md-surface-container-low); border:1px solid color-mix(in srgb, var(--md-outline-variant) 55%, transparent)}
+.more-apps-head{display:flex; align-items:center; gap:8px; min-width:0}
+.more-apps-head .ma-head-ico{font-size:14px; line-height:1}
+.more-apps-title{margin:0; font-size:13px; font-weight:800; letter-spacing:.01em; color:var(--text-2); white-space:nowrap}
+.more-apps-list{display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; flex:1 1 460px; min-width:0}
+.more-app-pill{display:inline-flex; align-items:center; gap:7px; min-height:40px; max-width:100%; padding:8px 14px; border-radius:999px; border:1px solid var(--md-outline-variant); background:var(--md-surface-container-lowest); color:var(--text); font-size:13.5px; font-weight:700; line-height:1.25; letter-spacing:-.01em; text-decoration:none; white-space:nowrap; transition:background-color .18s var(--ease), border-color .18s var(--ease), color .18s var(--ease), transform .18s var(--ease)}
+.more-app-pill:hover{border-color:var(--md-primary); background:color-mix(in srgb, var(--md-primary) 9%, var(--md-surface-container-lowest)); color:var(--md-primary); text-decoration:none}
+.more-app-pill:active{transform:scale(.98)}
+.more-app-pill .ma-ico{font-size:15px; line-height:1}
+.more-app-pill .ma-go{font-size:12px; font-weight:800; color:var(--muted)}
+.more-app-pill:hover .ma-go{color:var(--md-primary)}
+@media (max-width:760px){
+  .more-apps{padding:6px 0 20px}
+  .more-apps-inner{flex-direction:column; align-items:stretch; gap:10px; padding:14px}
+  .more-apps-list{display:grid; grid-template-columns:1fr; flex:none; justify-content:stretch}
+  .more-app-pill{width:100%; justify-content:flex-start; white-space:normal; text-align:left; padding:10px 14px}
+  .more-app-pill .ma-name{flex:1; min-width:0}
+  .more-app-pill .ma-go{margin-left:auto}
+}
+
 /* ---------- Modals ---------- */
 dialog.modal{border:0; padding:0; margin:auto; background:transparent; color:var(--text); width:min(560px, calc(100vw - 24px)); max-width:none; max-height:none; overflow:visible}
 dialog.modal.modal-lg{width:min(720px, calc(100vw - 24px))}
@@ -1783,6 +1805,32 @@ html[data-theme="dark"] .pager-btn.is-active, html[data-theme="dark"] .pager-btn
 
 </main>
 
+<section class="more-apps" aria-labelledby="moreAppsTitle">
+  <div class="more-apps-inner">
+    <div class="more-apps-head">
+      <span class="ma-head-ico" aria-hidden="true">🔗</span>
+      <h2 class="more-apps-title" id="moreAppsTitle" data-i18n="다른 앱 바로가기">다른 앱 바로가기</h2>
+    </div>
+    <div class="more-apps-list">
+      <a class="more-app-pill" href="https://giduklee.github.io/smart-card/" target="_blank" rel="noopener">
+        <span class="ma-ico" aria-hidden="true">🃏</span>
+        <span class="ma-name" data-i18n="학습카드 (천자문)">학습카드 (천자문)</span>
+        <span class="ma-go" aria-hidden="true">↗</span>
+      </a>
+      <a class="more-app-pill" href="https://giduklee.github.io/Hangul-typing/" target="_blank" rel="noopener">
+        <span class="ma-ico" aria-hidden="true">⌨️</span>
+        <span class="ma-name" data-i18n="한글자판 (타자연습)">한글자판 (타자연습)</span>
+        <span class="ma-go" aria-hidden="true">↗</span>
+      </a>
+      <a class="more-app-pill" href="https://giduklee.github.io/Kr-quant/" target="_blank" rel="noopener">
+        <span class="ma-ico" aria-hidden="true">📈</span>
+        <span class="ma-name" data-i18n="주식·코인 퀀트">주식·코인 퀀트</span>
+        <span class="ma-go" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-top">
@@ -2970,6 +3018,11 @@ html[data-theme="dark"] .pager-btn.is-active, html[data-theme="dark"] .pager-btn
     '페이지 {n}': 'Page {n}',
     '총 {n}건 · {a}–{b} 표시': 'Showing {a}–{b} of {n}',
     '총 {n}편 · {a}–{b} 표시': 'Showing {a}–{b} of {n}',
+    /* 🔗 다른 앱 바로가기 */
+    '다른 앱 바로가기': 'More apps',
+    '학습카드 (천자문)': 'Flashcards (Hanja)',
+    '한글자판 (타자연습)': 'Hangul Typing',
+    '주식·코인 퀀트': 'Stock & Crypto Quant',
     /* 📌 고정 */
     '고정': 'Pinned'
   };
@@ -3529,6 +3582,11 @@ html[data-theme="dark"] .pager-btn.is-active, html[data-theme="dark"] .pager-btn
     '페이지 {n}': '{n}ページ',
     '총 {n}건 · {a}–{b} 표시': '全{n}件 · {a}–{b} を表示',
     '총 {n}편 · {a}–{b} 표시': '全{n}作品 · {a}–{b} を表示',
+    /* 🔗 다른 앱 바로가기 */
+    '다른 앱 바로가기': '他のアプリ',
+    '학습카드 (천자문)': '学習カード (千字文)',
+    '한글자판 (타자연습)': 'ハングルタイピング',
+    '주식·코인 퀀트': '株・仮想通貨クオンツ',
     /* 📌 고정 */
     '고정': '固定'
   };
@@ -4088,6 +4146,11 @@ html[data-theme="dark"] .pager-btn.is-active, html[data-theme="dark"] .pager-btn
     '페이지 {n}': '第 {n} 页',
     '총 {n}건 · {a}–{b} 표시': '共 {n} 条 · 显示 {a}–{b}',
     '총 {n}편 · {a}–{b} 표시': '共 {n} 篇 · 显示 {a}–{b}',
+    /* 🔗 다른 앱 바로가기 */
+    '다른 앱 바로가기': '更多应用',
+    '학습카드 (천자문)': '学习卡片 (千字文)',
+    '한글자판 (타자연습)': '韩语打字练习',
+    '주식·코인 퀀트': '股票·加密货币量化',
     /* 📌 고정 */
     '고정': '置顶'
   };
@@ -4647,6 +4710,11 @@ html[data-theme="dark"] .pager-btn.is-active, html[data-theme="dark"] .pager-btn
     '페이지 {n}': 'Página {n}',
     '총 {n}건 · {a}–{b} 표시': 'Mostrando {a}–{b} de {n}',
     '총 {n}편 · {a}–{b} 표시': 'Mostrando {a}–{b} de {n}',
+    /* 🔗 다른 앱 바로가기 */
+    '다른 앱 바로가기': 'Más apps',
+    '학습카드 (천자문)': 'Tarjetas (Hanja)',
+    '한글자판 (타자연습)': 'Mecanografía Hangul',
+    '주식·코인 퀀트': 'Quant Acciones y Cripto',
     /* 📌 고정 */
     '고정': 'Fijado'
   };
