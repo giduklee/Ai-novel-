@@ -6,7 +6,7 @@
 모든 작품에 AI 활용 방식(AI로 씀 / AI 보조 / 직접 창작)을 투명하게 표기합니다.
 이제 **AI 드라마·영화·숏츠(유튜브 링크 공유)**, **💬 자유게시판(Community)**, **실시간 인기 순위**, **선택적 Google 로그인**, **5개 언어(🇰🇷 한국어 / 🇺🇸 English / 🇯🇵 日本語 / 🇨🇳 中文 / 🇪🇸 Español) UI 전환 드롭다운**, **🌐 Google 번역 바로 열기**, **작품 언어(국기) 배지**, **☕ 창작자 직접 후원(지갑 주소·후원 링크)**까지 한곳에서 만날 수 있습니다.
 
-- 주소: https://giduklee.github.io/Ai-novel-/
+- 주소: https://ainovel.io/
 - 검색·공유 최적화: `robots.txt`, `sitemap.xml`, `og-image.png`, Open Graph / Twitter Card / JSON-LD(`WebSite`) 메타 태그, canonical 링크 포함
 - 파일 하나(`index.html`)로 동작하는 모바일·PC용 단일 HTML 웹입니다. GitHub Pages에서 열리며, Firebase(무료 Spark 플랜)의 **Anonymous Auth + Cloud Firestore**로 모든 방문자가 올린 글·댓글·영상을 실시간으로 함께 봅니다.
 
@@ -32,7 +32,7 @@
 |---|---|
 | 프로젝트 | `ai-novel-garden` (Spark 무료 플랜 · Google Analytics 미사용) |
 | 웹 앱 | `ai-novel-web` (호스팅 미사용 — GitHub Pages 배포) |
-| Authentication | 익명(Anonymous) 로그인 기본 + **선택적 Google 로그인** 사용 설정(공개 이름 `AI 소설가든`, 지원 이메일 `fulfill8888@gmail.com`), 승인된 도메인에 `giduklee.github.io` 추가 |
+| Authentication | 익명(Anonymous) 로그인 기본 + **선택적 Google 로그인** 사용 설정(공개 이름 `AI 소설가든`, 지원 이메일 `fulfill8888@gmail.com`), 승인된 도메인에 `giduklee.github.io`·`ainovel.io`·`www.ainovel.io` 추가 |
 | Cloud Firestore | `(default)` · 위치 `asia-northeast3` (서울) · 프로덕션 모드 |
 | SDK | Firebase JS SDK modular CDN `10.14.1` (`firebase-app`, `firebase-auth`, `firebase-firestore`) |
 
@@ -77,6 +77,6 @@
 |---|---|
 | `index.html` | 앱 본체 (GitHub Pages 첫 화면). CSS·JS·샘플 작품 데이터·Firebase 설정이 모두 안에 들어 있는 단일 HTML |
 | `robots.txt` | 검색 봇 크롤링 허용 + `sitemap.xml` 위치 안내 |
-| `sitemap.xml` | 사이트맵 (`https://giduklee.github.io/Ai-novel-/`, `lastmod 2026-12-22`) |
+| `sitemap.xml` | 사이트맵 (`https://ainovel.io/`, `lastmod 2026-12-22`) |
 | `og-image.png` | Open Graph / Twitter Card 공유 미리보기 이미지 (1200×630) |
 | `README.md` | 이 소개 문서 |
