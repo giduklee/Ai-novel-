@@ -1,0 +1,2140 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a0f09">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="정통 체스 — AI 입문 대전, 2인 대전, 친구와 실시간 온라인 대전. 체크·체크메이트·캐슬링·앙파상·프로모션 지원. AI 소설가든의 무료 체스 게임.">
+<title>체스</title>
+<style>
+  :root{
+    --ink:#f6e8d4;
+    --ink-dim:#bda78a;
+    --bronze:#b08a4e;
+    --bronze-lt:#e6c489;
+    --lt:#ecd9b6;
+    --dk:#a3703f;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;height:100%;}
+  body{
+    font-family:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    color:var(--ink);
+    background:radial-gradient(120% 80% at 50% -10%, #3a2618 0%, #241610 46%, #120a06 100%);
+    overflow:hidden;
+    -webkit-user-select:none;user-select:none;
+    touch-action:manipulation;
+    -webkit-text-size-adjust:100%;
+  }
+  [hidden]{display:none !important;}
+
+  #app{
+    position:relative;z-index:1;
+    height:100vh;height:100dvh;
+    display:flex;flex-direction:column;
+    padding:6px 8px 0;
+    gap:5px;
+  }
+
+  /* ---------- 상단 바 ---------- */
+  #topbar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:1px 1px 0;min-height:26px}
+  .top-link{display:inline-flex;align-items:center;gap:3px;padding:4px 9px;border-radius:999px;border:1px solid rgba(214,170,104,.28);background:rgba(30,18,10,.6);color:#e2c797;font-size:12px;line-height:1.2;text-decoration:none;white-space:nowrap}
+  .top-link:active{transform:translateY(1px)}
+  .top-right{display:flex;align-items:center;gap:5px;min-width:0}
+  .top-chip{padding:4px 9px;border-radius:999px;border:1px solid rgba(214,170,104,.3);background:rgba(30,18,10,.6);color:#e2c797;font-family:'Jua',sans-serif;font-size:12.5px;line-height:1.2;cursor:pointer;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+  .top-chip.on{border-color:#e6c489;background:linear-gradient(180deg,#6b4522,#3f270f);color:#fff3da}
+  .top-chip.gear{padding:4px 8px;font-size:13px}
+
+  /* ---------- 상단 상태바 ---------- */
+  #hud{
+    flex:0 0 auto;
+    display:flex;align-items:center;gap:6px;
+    padding:5px 9px 6px;border-radius:14px;
+    background:linear-gradient(180deg,#3b2617,#231409);
+    border:1px solid rgba(214,170,104,.28);
+    box-shadow:0 4px 12px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,226,180,.13);
+  }
+  .side{display:flex;align-items:center;gap:5px;flex:0 0 auto;min-width:58px}
+  .side .king{font-size:21px;line-height:1;font-family:'DejaVu Sans','Segoe UI Symbol','Noto Sans Symbols 2','Apple Symbols',sans-serif}
+  .side.white .king{color:#fffaf0;text-shadow:0 0 2px #3a2a1a,1px 1px 0 #4a3420}
+  .side.black .king{color:#1d130b;text-shadow:0 0 2px rgba(255,236,200,.55)}
+  .side .pt{font-size:13px;color:#e9d5b1;white-space:nowrap}
+  .side.black{justify-content:flex-end}
+  .mid{flex:1 1 auto;min-width:0;text-align:center}
+  .turn-pill{
+    display:inline-block;padding:3px 13px;border-radius:999px;
+    font-family:'Jua',sans-serif;font-size:15px;line-height:1.25;letter-spacing:.4px;
+    border:1px solid rgba(0,0,0,.35);white-space:nowrap;
+  }
+  .turn-pill.w{background:linear-gradient(180deg,#f3e8d2,#c9b58e);color:#2a1806;box-shadow:0 0 10px rgba(255,235,200,.2)}
+  .turn-pill.b{background:linear-gradient(180deg,#4a4a4a,#141414);color:#fff3da;box-shadow:0 0 10px rgba(0,0,0,.5)}
+  .turn-pill.chk{background:linear-gradient(180deg,#c2382a,#7a1b12);color:#ffece6;box-shadow:0 0 12px rgba(220,70,50,.5)}
+  .turn-pill.over{background:linear-gradient(180deg,#7a6338,#4a3a1e);color:#ffeec8}
+  #modeLine{font-size:11px;color:#b59d80;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* ---------- 체스판 ---------- */
+  #boardArea{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;overflow:hidden}
+  #boardWrap{position:relative;flex:0 0 auto}
+  #board{
+    position:relative;width:100%;height:100%;border-radius:10px;overflow:hidden;
+    box-shadow:inset 0 1px 0 rgba(255,235,200,.3),0 12px 26px rgba(0,0,0,.55);
+    background:#8a5a2e;
+    font-family:'DejaVu Sans','Segoe UI Symbol','Noto Sans Symbols 2','Apple Symbols','Arial Unicode MS',sans-serif;
+  }
+  #squares{position:absolute;inset:0}
+  .sq{
+    position:absolute;width:12.5%;height:12.5%;padding:0;margin:0;border:0;
+    -webkit-appearance:none;appearance:none;cursor:pointer;
+    display:grid;place-items:center;overflow:hidden;
+  }
+  .sq.l{background:var(--lt)}
+  .sq.d{background:var(--dk)}
+  .sq .pc{position:relative;z-index:2;font-size:1.02em;line-height:1;pointer-events:none;transform:translateY(-3%)}
+  .sq.w .pc{color:#fffdf6;text-shadow:0 1px 0 #2a1c10,1px 0 0 #2a1c10,-1px 0 0 #2a1c10,0 -1px 0 #2a1c10,0 2px 3px rgba(0,0,0,.35)}
+  .sq.b .pc{color:#23160c;text-shadow:0 1px 0 rgba(255,238,206,.35),0 2px 3px rgba(0,0,0,.3)}
+  .sq .cf,.sq .cr{position:absolute;z-index:3;font-family:'Pretendard',sans-serif;font-size:9px;font-weight:700;opacity:.62;line-height:1;pointer-events:none}
+  .sq .cf{right:3px;bottom:2px}
+  .sq .cr{left:3px;top:2px}
+  .sq.l .cf,.sq.l .cr{color:#7a5224}
+  .sq.d .cf,.sq.d .cr{color:#f3e2c2}
+  .sq.lm::before{content:'';position:absolute;inset:0;background:rgba(255,208,96,.42);z-index:1;pointer-events:none}
+  .sq.sel::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 4px #ffd479;z-index:4;pointer-events:none}
+  .sq.mv::after{content:'';position:absolute;left:50%;top:50%;width:26%;height:26%;transform:translate(-50%,-50%);border-radius:50%;background:rgba(40,24,8,.42);z-index:3;pointer-events:none}
+  .sq.cap::after{content:'';position:absolute;inset:6%;border-radius:50%;border:4px solid rgba(200,54,36,.85);box-shadow:inset 0 0 10px rgba(200,54,36,.45);z-index:3;pointer-events:none}
+  .sq.chk{background:radial-gradient(circle,rgba(220,40,30,.85) 0%,rgba(190,30,20,.55) 60%,transparent 100%),var(--dk)}
+  .sq.l.chk{background:radial-gradient(circle,rgba(220,40,30,.85) 0%,rgba(190,30,20,.55) 60%,transparent 100%),var(--lt)}
+  .sq .pc.pop{animation:pop .18s ease-out}
+  @keyframes pop{from{transform:translateY(-3%) scale(.8);opacity:.4}to{transform:translateY(-3%) scale(1);opacity:1}}
+
+  /* ---------- 잡힌 기물 ---------- */
+  #capBar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px;height:24px;max-width:100%}
+  .capgroup{display:flex;align-items:center;gap:3px;min-width:0;overflow:hidden}
+  .capgroup .who{font-size:13px;line-height:1;opacity:.9;font-family:'DejaVu Sans','Segoe UI Symbol','Noto Sans Symbols 2',sans-serif}
+  .capgroup.wk .who{color:#fffaf0}
+  .capgroup.bk .who{color:#b9a587}
+  .capchips{display:flex;gap:1px;flex-wrap:nowrap;overflow:hidden;font-size:15px;line-height:1;font-family:'DejaVu Sans','Segoe UI Symbol','Noto Sans Symbols 2',sans-serif}
+  .capgroup.wk .capchips{color:#1d130b;text-shadow:0 0 2px rgba(255,236,200,.5)}
+  .capgroup.bk .capchips{color:#fffaf0;text-shadow:0 0 1px #2a1c10,1px 1px 0 #2a1c10}
+  .capnone{font-size:11px;color:#7d6a55}
+
+  /* ---------- 하단 컨트롤 ---------- */
+  #controls{
+    flex:0 0 auto;display:flex;gap:7px;
+    padding-bottom:calc(6px + env(safe-area-inset-bottom));
+  }
+  #controls .btn{flex:1 1 0;min-width:0}
+  .btn{
+    min-height:46px;border-radius:12px;
+    border:1px solid rgba(214,170,104,.3);
+    background:linear-gradient(180deg,#3a2413,#211307);
+    color:#f0dcbd;font-family:'Jua',sans-serif;font-size:16px;letter-spacing:.3px;
+    box-shadow:inset 0 1px 0 rgba(255,225,180,.15),0 3px 8px rgba(0,0,0,.35);
+    display:flex;align-items:center;justify-content:center;gap:4px;
+    padding:0 4px;cursor:pointer;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:linear-gradient(180deg,#d0a45f,#a97a33);color:#2a1806;border-color:#eec98d;box-shadow:inset 0 1px 0 rgba(255,246,220,.55),0 3px 10px rgba(0,0,0,.4)}
+  .btn.ghost{background:linear-gradient(180deg,#2b1c10,#1b1008)}
+  .btn:disabled{opacity:.38}
+
+  /* ---------- 시트 / 대화상자 ---------- */
+  .overlay{
+    position:fixed;inset:0;z-index:60;
+    display:flex;align-items:flex-end;justify-content:center;
+    background:rgba(8,4,2,.66);
+    -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+    animation:fade .18s ease-out;
+  }
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .sheet{
+    width:100%;max-width:520px;max-height:92dvh;
+    display:flex;flex-direction:column;
+    border-radius:20px 20px 0 0;
+    background:linear-gradient(180deg,#2f1d12,#180e07);
+    border:1px solid rgba(214,170,104,.3);border-bottom:0;
+    box-shadow:0 -10px 40px rgba(0,0,0,.6);
+    animation:up .22s ease-out;
+  }
+  @keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:translateY(0);opacity:1}}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 6px;flex:0 0 auto}
+  .sheet-head h2{margin:0;font-family:'Jua',sans-serif;font-size:20px;font-weight:400;color:#ffe8c6;letter-spacing:.5px}
+  .xbtn{width:34px;height:34px;border-radius:50%;border:1px solid rgba(214,170,104,.25);background:#2a1a0e;color:#c9b193;font-size:16px;line-height:1;cursor:pointer}
+  .sheet-body{padding:4px 16px 10px;overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1 1 auto;min-height:0}
+  .sheet-foot{
+    display:flex;gap:8px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));
+    border-top:1px solid rgba(214,170,104,.16);flex:0 0 auto;background:linear-gradient(180deg,rgba(24,14,7,.4),rgba(20,11,5,.95));
+  }
+  .sheet-foot .btn{flex:1}
+  .field{margin:12px 0 0}
+  .field:first-child{margin-top:2px}
+  .label{font-size:12.5px;color:#b39775;margin-bottom:6px;letter-spacing:.3px}
+  .seg{display:flex;gap:6px}
+  .seg button{
+    flex:1;padding:9px 6px;border-radius:11px;cursor:pointer;
+    border:1px solid rgba(214,170,104,.2);
+    background:linear-gradient(180deg,#31200f,#21140b);
+    color:#e6d3b6;font-family:'Jua',sans-serif;font-size:15px;line-height:1.2;
+  }
+  .seg button small{display:block;font-size:10px;color:#b0987b;margin-top:2px;font-family:'Jua',sans-serif}
+  .seg button.on{border-color:#e6c489;background:linear-gradient(180deg,#6b4522,#3f270f);color:#fff3da;box-shadow:0 0 0 1px rgba(230,196,137,.45)}
+
+  .dlg{
+    width:calc(100% - 32px);max-width:380px;margin:auto;
+    border-radius:18px;overflow:hidden;
+    background:linear-gradient(180deg,#33200f,#1a0f07);
+    border:1px solid rgba(214,170,104,.35);
+    box-shadow:0 18px 50px rgba(0,0,0,.65);
+    animation:up .22s ease-out;
+  }
+  .overlay.center{align-items:center}
+  .dlg-body{padding:18px 18px 6px;text-align:center}
+  .dlg-body h3{margin:0 0 8px;font-family:'Jua',sans-serif;font-size:24px;font-weight:400;color:#ffe4b8}
+  .dlg-body p{margin:0 0 6px;font-size:14px;line-height:1.55;color:#e2ceaf}
+  .dlg-body .sub{font-size:12px;color:#a98f70;line-height:1.5}
+  .dlg-foot{display:flex;gap:8px;padding:12px 14px calc(14px + env(safe-area-inset-bottom))}
+  .dlg-foot .btn{flex:1;min-height:44px;font-size:15px}
+
+  .promo-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 16px 14px}
+  .promo-row button{
+    min-height:58px;border-radius:14px;border:1px solid rgba(214,170,104,.3);
+    background:linear-gradient(180deg,#5a3a1d,#382211);color:#fff3da;
+    font-size:34px;line-height:1;cursor:pointer;display:grid;place-items:center;
+    font-family:'DejaVu Sans','Segoe UI Symbol','Noto Sans Symbols 2',sans-serif;
+  }
+  .promo-row button:active{transform:translateY(1px)}
+
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 2px;border-bottom:1px solid rgba(230,196,137,.1)}
+  .row:last-child{border-bottom:0}
+  .row .t{font-size:14px;color:#ecdbc0}
+  .row .d{font-size:11px;color:#a28a6c;margin-top:2px}
+  .sw{width:52px;height:30px;border-radius:999px;border:1px solid rgba(230,196,137,.25);background:#3a2416;position:relative;transition:.18s;flex:0 0 auto;cursor:pointer}
+  .sw::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#8d7358;transition:.18s}
+  .sw.on{background:linear-gradient(180deg,#c9a160,#8f6a34);border-color:#e6c489}
+  .sw.on::after{left:27px;background:#2a1a10}
+
+  .rules{font-size:12.5px;line-height:1.65;color:#c8b295;margin:6px 0 4px}
+  .rules b{color:#f0d6a8;font-weight:600}
+
+  #toast{
+    position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));
+    transform:translateX(-50%) translateY(8px);
+    z-index:80;pointer-events:none;
+    padding:9px 16px;border-radius:999px;max-width:88vw;
+    font-size:13px;color:#fff1d8;text-align:center;line-height:1.35;
+    background:rgba(38,22,12,.95);border:1px solid rgba(230,196,137,.35);
+    box-shadow:0 8px 24px rgba(0,0,0,.5);
+    opacity:0;transition:opacity .2s,transform .2s;
+  }
+  #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* ---------- 온라인 대전 ---------- */
+  .txt{width:100%;min-width:0;padding:9px 11px;border-radius:11px;border:1px solid rgba(214,170,104,.28);background:#1d120a;color:#f6e8d4;font-size:14px;font-family:inherit;outline:none}
+  .txt:focus{border-color:#e6c489}
+  .txt::placeholder{color:#8b765e}
+  .nickrow{display:flex;gap:6px;align-items:stretch}
+  .nickrow .btn{flex:0 0 auto;min-height:40px;font-size:14px;padding:0 12px}
+  .on-box{padding:10px 12px;border-radius:14px;background:rgba(42,26,14,.6);border:1px solid rgba(214,170,104,.2);margin-bottom:6px}
+  .on-user{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .on-user b{color:#ffe3b3}
+  .on-user .btn{min-height:32px;font-size:12.5px;padding:0 10px}
+  .hint{font-size:11.5px;color:#a38a6b;line-height:1.5;margin:6px 0 0}
+  .notice{font-size:12px;color:#ffcf9a;background:rgba(120,70,30,.35);border:1px solid rgba(230,180,110,.3);border-radius:10px;padding:8px 10px;margin:0 0 10px;line-height:1.5}
+  .roomlist{display:flex;flex-direction:column;gap:6px}
+  .roomitem{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:12px;background:rgba(42,26,14,.55);border:1px solid rgba(214,170,104,.2)}
+  .ri-main{min-width:0;flex:1 1 auto}
+  .ri-title{font-size:14px;color:#f3e1c4;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ri-sub{font-size:11px;color:#a58d70;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mine{font-size:10px;color:#2a1806;background:#e6c489;border-radius:999px;padding:1px 6px;font-weight:700;vertical-align:middle}
+  .ri-btn{flex:0 0 auto;min-height:34px;font-size:13.5px;padding:0 12px}
+  .empty{font-size:12px;color:#8e7a63;text-align:center;padding:10px 0}
+  .codebox{font-family:'Barlow Condensed','Pretendard',monospace;letter-spacing:2px;font-size:20px;color:#ffe3b3;text-align:center;padding:6px 0}
+  .plrow{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#e7d4b7;padding:7px 2px;border-bottom:1px solid rgba(230,196,137,.1)}
+  .plrow:last-child{border-bottom:0}
+  .plrow>span:first-child{white-space:nowrap}
+  .plrow .sdot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+  .plrow .sdot.w{background:#f3ead6;border:1px solid #999}
+  .plrow .sdot.b{background:#111;border:1px solid #888}
+  #btnCopyLink{min-height:40px;font-size:14px;padding:0 12px;flex:0 0 auto}
+  #notes{display:none}
+
+  /* ---------- 넓은 화면 ---------- */
+  @media (min-width:720px){
+    #app{
+      display:grid;
+      grid-template-columns:minmax(0,1fr) 300px;
+      grid-template-rows:auto auto 1fr auto;
+      grid-template-areas:"top top" "board hud" "board notes" "board ctl";
+      gap:12px 18px;
+      padding:14px 20px 18px;
+      max-width:1080px;margin:0 auto;
+    }
+    #topbar{grid-area:top}
+    #boardArea{grid-area:board}
+    #hud{grid-area:hud;align-self:end}
+    #notes{display:block;grid-area:notes;min-height:0;overflow-y:auto;font-size:12.5px;color:#b39a7b;line-height:1.6}
+    #notes .nt{font-family:'Jua',sans-serif;font-size:13px;color:#d9bf98;margin-bottom:4px}
+    #notes .nrow{display:flex;gap:8px;padding:2px 0;border-bottom:1px solid rgba(230,196,137,.07)}
+    #notes .nrow .no{color:#8e7a63;min-width:24px}
+    #notes .nrow .nmv{min-width:64px;color:#f0d9b5}
+    #controls{grid-area:ctl;align-self:start}
+    #toast{bottom:110px}
+  }
+  @media (max-height:700px){
+    .sheet-head{padding:10px 14px 4px}
+    .sheet-head h2{font-size:18px}
+    .field{margin-top:8px}
+    .label{margin-bottom:4px;font-size:11px}
+    .seg button{padding:7px 5px;font-size:13px}
+    .seg button small{font-size:9px;margin-top:1px}
+    .sheet-foot{padding:8px 14px calc(10px + env(safe-area-inset-bottom))}
+    .sheet-foot .btn{min-height:42px}
+  }
+  @media (max-height:620px){
+    #modeLine{display:none}
+    #hud{padding:4px 8px 5px}
+    .btn{min-height:42px;font-size:15px}
+    #capBar{height:20px}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <div id="topbar">
+    <a class="top-link" href="https://ainovel.io/" id="backLink" data-i18n="back">← AI 소설가든으로 돌아가기</a>
+    <div class="top-right">
+      <button type="button" class="top-chip" id="btnOnline" data-i18n="chip_online">🌐 온라인 대전</button>
+      <button type="button" class="top-chip gear" id="btnTopSet" aria-label="설정">⚙</button>
+    </div>
+  </div>
+
+  <header id="hud">
+    <div class="side black"><span class="pt" id="advBlack"></span><span class="king">♚</span></div>
+    <div class="mid">
+      <div class="turn-pill w" id="turnPill">백 차례</div>
+      <div id="modeLine">1인 대전 · 입문 AI</div>
+    </div>
+    <div class="side white"><span class="king">♔</span><span class="pt" id="advWhite"></span></div>
+  </header>
+
+  <div id="boardArea">
+    <div id="boardWrap">
+      <div id="board" aria-label="체스판">
+        <div id="squares"></div>
+      </div>
+    </div>
+    <div id="capBar">
+      <div class="capgroup wk"><span class="who">♔</span><span class="capchips" id="capByWhite"></span></div>
+      <div class="capgroup bk"><span class="capchips" id="capByBlack"></span><span class="who">♚</span></div>
+    </div>
+  </div>
+
+  <div id="notes"></div>
+
+  <footer id="controls">
+    <button class="btn ghost" id="btnUndo" data-i18n="btn_undo">무르기</button>
+    <button class="btn ghost" id="btnDraw" data-i18n="btn_draw" hidden>무승부</button>
+    <button class="btn" id="btnNew" data-i18n="btn_new">새게임</button>
+    <button class="btn ghost" id="btnResign" data-i18n="btn_resign" hidden>기권</button>
+    <button class="btn ghost" id="btnLeave" data-i18n="btn_leave" hidden>나가기</button>
+    <button class="btn" id="btnSet" data-i18n="btn_set">설정</button>
+  </footer>
+</div>
+
+<div id="toast"></div>
+
+<!-- 새 게임 -->
+<div class="overlay" id="sheetSetup" hidden>
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 data-i18n="sheet_new">새 게임</h2>
+      <button class="xbtn" data-close="sheetSetup">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="field">
+        <div class="label" data-i18n="lbl_mode">대전 방식</div>
+        <div class="seg" id="segMode">
+          <button type="button" data-mode="ai" class="on"><span data-i18n="m_ai">1인 대전</span><small data-i18n="m_ai_s">AI와 두기</small></button>
+          <button type="button" data-mode="pvp"><span data-i18n="m_pvp">2인 대전</span><small data-i18n="m_pvp_s">번갈아 두기</small></button>
+          <button type="button" data-mode="online"><span data-i18n="m_on">🌐 온라인</span><small data-i18n="m_on_s">같이 두기</small></button>
+        </div>
+      </div>
+      <div class="field" id="fieldSide">
+        <div class="label" data-i18n="lbl_side">내 기물</div>
+        <div class="seg" id="segSide">
+          <button type="button" data-side="w" class="on"><span data-i18n="side_w">백</span><small data-i18n="side_w_s">선공</small></button>
+          <button type="button" data-side="b"><span data-i18n="side_b">흑</span><small data-i18n="side_b_s">후공</small></button>
+        </div>
+      </div>
+      <div class="field" id="fieldLevel">
+        <div class="label" data-i18n="lbl_level">AI 난이도</div>
+        <div class="seg" id="segLevel">
+          <button type="button" data-level="easy" class="on"><span data-i18n="lv_easy">입문</span><small data-i18n="lv_easy_s">가볍게</small></button>
+          <button type="button" data-level="normal"><span data-i18n="lv_normal">보통</span><small data-i18n="lv_normal_s">제대로</small></button>
+        </div>
+      </div>
+      <div class="field" id="fieldOnlineNote" hidden>
+        <p class="hint" data-i18n="on_note">로그인(Google 또는 닉네임)한 뒤 방을 만들거나, 대기 중인 방에 참가해 실시간으로 같이 둘 수 있습니다.</p>
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn ghost" data-close="sheetSetup" data-i18n="cancel">취소</button>
+      <button class="btn primary" id="btnStart" data-i18n="start">판 두기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 프로모션 선택 -->
+<div class="overlay center" id="dlgPromo" hidden>
+  <div class="dlg">
+    <div class="dlg-body">
+      <h3 data-i18n="promo_title">승격 기물 선택</h3>
+      <p class="sub" data-i18n="promo_sub">폰이 끝 줄에 닿았습니다. 어떤 기물로 바꿀까요?</p>
+    </div>
+    <div class="promo-row" id="promoRow">
+      <button type="button" data-promo="5" aria-label="Queen">♛</button>
+      <button type="button" data-promo="4" aria-label="Rook">♜</button>
+      <button type="button" data-promo="3" aria-label="Bishop">♝</button>
+      <button type="button" data-promo="2" aria-label="Knight">♞</button>
+    </div>
+  </div>
+</div>
+
+<!-- 온라인 대전 로비 -->
+<div class="overlay" id="sheetOnline" hidden>
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 data-i18n="on_title">🌐 온라인 대전</h2>
+      <button class="xbtn" data-close="sheetOnline">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="notice" id="onNotice" hidden></div>
+      <div class="on-box">
+        <div id="onGuest">
+          <div class="label" data-i18n="on_login">로그인하고 친구와 두기</div>
+          <button class="btn primary" id="btnGoogle" style="width:100%" data-i18n="on_google">Google로 로그인</button>
+          <div class="label" style="margin-top:10px" data-i18n="on_or_nick">또는 닉네임으로 시작</div>
+          <div class="nickrow">
+            <input id="inpNick" class="txt" maxlength="12" data-i18n-ph="on_nick_ph" placeholder="닉네임 (예: 기덕)" autocomplete="off">
+            <button class="btn" id="btnNick" data-i18n="on_nick_btn">시작</button>
+          </div>
+          <p class="hint" data-i18n="on_guest_hint">닉네임으로 시작하면 이 기기에 익명 계정이 만들어집니다. Google로 로그인하면 어느 기기에서나 같은 이름으로 두실 수 있습니다.</p>
+        </div>
+        <div id="onUser" hidden>
+          <div class="on-user">
+            <span>👤 <b id="onUserName"></b></span>
+            <button class="btn ghost" id="btnLogout" data-i18n="on_logout">로그아웃</button>
+          </div>
+          <div class="nickrow" id="onNickRow" style="margin-top:8px">
+            <input id="inpMyNick" class="txt" maxlength="12" data-i18n-ph="on_nick_ph" placeholder="닉네임" autocomplete="off">
+            <button class="btn" id="btnSaveNick" data-i18n="on_save_nick">닉네임 저장</button>
+          </div>
+        </div>
+      </div>
+      <div id="onLobby" hidden>
+        <div class="field">
+          <div class="label" data-i18n="on_create">방 만들기</div>
+          <input id="inpTitle" class="txt" maxlength="24" data-i18n-ph="on_title_ph" placeholder="방 제목 (비워 두면 자동)" autocomplete="off">
+          <div class="label" style="margin-top:8px" data-i18n="on_side">내 기물</div>
+          <div class="seg" id="segOnSide">
+            <button type="button" data-oside="w" class="on"><span data-i18n="side_w">백</span><small data-i18n="side_w_s">선공</small></button>
+            <button type="button" data-oside="b"><span data-i18n="side_b">흑</span><small data-i18n="side_b_s">후공</small></button>
+          </div>
+          <button class="btn primary" id="btnCreate" style="width:100%;margin-top:10px" data-i18n="on_create_btn">방 만들기</button>
+        </div>
+        <div class="field">
+          <div class="label" data-i18n="on_code">초대 코드·링크로 참가</div>
+          <div class="nickrow">
+            <input id="inpCode" class="txt" data-i18n-ph="on_code_ph" placeholder="방 코드 또는 링크 붙여넣기" autocomplete="off">
+            <button class="btn" id="btnCode" data-i18n="on_join">참가</button>
+          </div>
+        </div>
+        <div class="field">
+          <div class="label"><span data-i18n="on_rooms">대기 중인 방</span> <span id="onRoomCount"></span></div>
+          <div class="roomlist" id="onRooms"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 초대 확인 -->
+<div class="overlay center" id="dlgJoin" hidden>
+  <div class="dlg">
+    <div class="dlg-body">
+      <h3 data-i18n="jn_title">초대받은 대국</h3>
+      <p id="jnText"></p>
+      <p class="sub" data-i18n="jn_sub">참가하면 바로 대국이 시작됩니다.</p>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn ghost" id="jnCancel" data-i18n="jn_close">닫기</button>
+      <button class="btn primary" id="jnOk" data-i18n="jn_ok">참가하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 방 정보 / 초대 -->
+<div class="overlay" id="sheetRoom" hidden>
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="rmTitle">온라인 방</h2>
+      <button class="xbtn" data-close="sheetRoom">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p class="hint" id="rmStatus" style="font-size:12.5px;color:#d9c3a2;margin-top:0"></p>
+      <div id="rmPlayers"></div>
+      <div class="field" id="rmInviteBox">
+        <div class="label" data-i18n="rm_invite">초대 링크 — 친구에게 보내면 바로 참가합니다</div>
+        <div class="nickrow">
+          <input id="rmLink" class="txt" readonly>
+          <button class="btn primary" id="btnCopyLink" data-i18n="rm_copy">복사</button>
+        </div>
+        <div class="label" style="margin-top:10px" data-i18n="rm_code">방 코드</div>
+        <div class="codebox" id="rmCode"></div>
+      </div>
+      <p class="hint" id="rmHint"></p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn ghost" id="btnRoomLeave">나가기</button>
+      <button class="btn primary" data-close="sheetRoom" data-i18n="rm_close">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 무승부 제안 -->
+<div class="overlay center" id="dlgDraw" hidden>
+  <div class="dlg">
+    <div class="dlg-body">
+      <h3 data-i18n="dr_title">무승부 제안</h3>
+      <p data-i18n="dr_body">상대가 무승부를 제안했습니다. 수락할까요?</p>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn ghost" id="drDecline" data-i18n="dr_decline">거절</button>
+      <button class="btn primary" id="drAccept" data-i18n="dr_accept">수락</button>
+    </div>
+  </div>
+</div>
+
+<!-- 설정 -->
+<div class="overlay" id="sheetSet" hidden>
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 data-i18n="set_title">설정</h2>
+      <button class="xbtn" data-close="sheetSet">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="row" id="rowSound">
+        <div><div class="t" data-i18n="set_sound">소리</div><div class="d" data-i18n="set_sound_d">기물을 움직일 때 나는 소리</div></div>
+        <div class="sw on" id="swSound"></div>
+      </div>
+      <div class="row" id="rowVib">
+        <div><div class="t" data-i18n="set_vib">진동</div><div class="d" data-i18n="set_vib_d">둘 때 짧게 울림</div></div>
+        <div class="sw on" id="swVib"></div>
+      </div>
+      <div class="field">
+        <div class="label" data-i18n="set_lang">언어</div>
+        <div class="seg" id="segLang">
+          <button type="button" data-lang="ko">한국어</button>
+          <button type="button" data-lang="en">English</button>
+        </div>
+      </div>
+      <div class="field" style="margin-top:16px">
+        <div class="label" data-i18n="set_rules">체스 규칙 요약</div>
+        <div class="rules" id="rulesText"></div>
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn ghost" id="btnReset" data-i18n="set_reset">저장 지우기</button>
+      <button class="btn primary" data-close="sheetSet" data-i18n="rm_close">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 결과 -->
+<div class="overlay center" id="dlgResult" hidden>
+  <div class="dlg">
+    <div class="dlg-body">
+      <h3 id="rsTitle">체크메이트</h3>
+      <p id="rsBody"></p>
+      <p class="sub" id="rsSub"></p>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn ghost" id="rsUndo" data-i18n="rs_undo">무르기</button>
+      <button class="btn primary" id="rsAgain" data-i18n="rs_again">다시 두기</button>
+      <button class="btn ghost" id="rsClose" data-i18n="rs_close">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 확인 -->
+<div class="overlay center" id="dlgConfirm" hidden>
+  <div class="dlg">
+    <div class="dlg-body">
+      <h3 id="cfTitle">확인</h3>
+      <p id="cfBody"></p>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn ghost" id="cfCancel" data-i18n="cancel">취소</button>
+      <button class="btn primary" id="cfOk" data-i18n="cf_ok">확인</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 체스 규칙 엔진 ----------
+     기물 코드: 0 빈칸, +1..+6 백(폰·나이트·비숍·룩·퀸·킹), -1..-6 흑
+     보드 인덱스 0 = a8 … 63 = h1. cast 비트: 1=백K 2=백Q 4=흑K 8=흑Q */
+  var CH = (function () {
+    var KNJ = [[-2, -1], [-2, 1], [-1, -2], [-1, 2], [1, -2], [1, 2], [2, -1], [2, 1]];
+    var KG = [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]];
+    var BD = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
+    var RD = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+    var QD = BD.concat(RD);
+
+    function start() {
+      var b = new Int8Array(64);
+      var back = [4, 2, 3, 5, 6, 3, 2, 4];
+      for (var c = 0; c < 8; c++) {
+        b[c] = -back[c]; b[8 + c] = -1;
+        b[48 + c] = 1; b[56 + c] = back[c];
+      }
+      return { b: b, turn: 1, cast: 15, ep: -1, half: 0, full: 1 };
+    }
+    function sign(p) { return p > 0 ? 1 : (p < 0 ? -1 : 0); }
+    function sqName(i) { return 'abcdefgh'.charAt(i & 7) + (8 - (i >> 3)); }
+
+    function isAttacked(b, sq, by) {
+      var r = sq >> 3, c = sq & 7, k, rr, cc, p;
+      var pr = r + (by === 1 ? 1 : -1);
+      if (pr >= 0 && pr < 8) {
+        if (c > 0 && b[pr * 8 + c - 1] === by) return true;
+        if (c < 7 && b[pr * 8 + c + 1] === by) return true;
+      }
+      for (k = 0; k < KNJ.length; k++) {
+        rr = r + KNJ[k][0]; cc = c + KNJ[k][1];
+        if (rr >= 0 && rr < 8 && cc >= 0 && cc < 8 && b[rr * 8 + cc] === by * 2) return true;
+      }
+      for (k = 0; k < KG.length; k++) {
+        rr = r + KG[k][0]; cc = c + KG[k][1];
+        if (rr >= 0 && rr < 8 && cc >= 0 && cc < 8 && b[rr * 8 + cc] === by * 6) return true;
+      }
+      for (k = 0; k < 4; k++) {
+        rr = r + RD[k][0]; cc = c + RD[k][1];
+        while (rr >= 0 && rr < 8 && cc >= 0 && cc < 8) {
+          p = b[rr * 8 + cc];
+          if (p) { if (p === by * 4 || p === by * 5) return true; break; }
+          rr += RD[k][0]; cc += RD[k][1];
+        }
+      }
+      for (k = 0; k < 4; k++) {
+        rr = r + BD[k][0]; cc = c + BD[k][1];
+        while (rr >= 0 && rr < 8 && cc >= 0 && cc < 8) {
+          p = b[rr * 8 + cc];
+          if (p) { if (p === by * 3 || p === by * 5) return true; break; }
+          rr += BD[k][0]; cc += BD[k][1];
+        }
+      }
+      return false;
+    }
+    function findKing(b, side) {
+      for (var i = 0; i < 64; i++) if (b[i] === side * 6) return i;
+      return -1;
+    }
+    function inCheck(b, side) {
+      var k = findKing(b, side);
+      return k >= 0 && isAttacked(b, k, -side);
+    }
+    function addPromos(ms, f, t) {
+      ms.push({ f: f, t: t, pr: 5, fl: 0 }); ms.push({ f: f, t: t, pr: 4, fl: 0 });
+      ms.push({ f: f, t: t, pr: 3, fl: 0 }); ms.push({ f: f, t: t, pr: 2, fl: 0 });
+    }
+    function pseudo(st) {
+      var b = st.b, turn = st.turn, ms = [], i, k;
+      for (i = 0; i < 64; i++) {
+        var p = b[i];
+        if (!p || sign(p) !== turn) continue;
+        var a = p > 0 ? p : -p, r = i >> 3, c = i & 7, dr, dc, rr, cc, t, dir, one, two;
+        if (a === 1) {
+          dir = turn === 1 ? -8 : 8; one = i + dir;
+          if (one >= 0 && one < 64 && b[one] === 0) {
+            if ((turn === 1 && one < 8) || (turn === -1 && one >= 56)) addPromos(ms, i, one);
+            else {
+              ms.push({ f: i, t: one, pr: 0, fl: 0 });
+              if (r === (turn === 1 ? 6 : 1)) { two = i + dir * 2; if (b[two] === 0) ms.push({ f: i, t: two, pr: 0, fl: 2 }); }
+            }
+          }
+          for (k = -1; k <= 1; k += 2) {
+            cc = c + k; rr = r + (turn === 1 ? -1 : 1);
+            if (cc < 0 || cc > 7 || rr < 0 || rr > 7) continue;
+            t = rr * 8 + cc;
+            if (b[t] && sign(b[t]) !== turn) {
+              if ((turn === 1 && rr === 0) || (turn === -1 && rr === 7)) addPromos(ms, i, t);
+              else ms.push({ f: i, t: t, pr: 0, fl: 0 });
+            } else if (t === st.ep && !b[t]) ms.push({ f: i, t: t, pr: 0, fl: 4 });
+          }
+        } else if (a === 2) {
+          for (k = 0; k < 8; k++) {
+            rr = r + KNJ[k][0]; cc = c + KNJ[k][1];
+            if (rr < 0 || rr > 7 || cc < 0 || cc > 7) continue;
+            t = rr * 8 + cc;
+            if (!b[t] || sign(b[t]) !== turn) ms.push({ f: i, t: t, pr: 0, fl: 0 });
+          }
+        } else if (a === 6) {
+          for (k = 0; k < 8; k++) {
+            rr = r + KG[k][0]; cc = c + KG[k][1];
+            if (rr < 0 || rr > 7 || cc < 0 || cc > 7) continue;
+            t = rr * 8 + cc;
+            if (!b[t] || sign(b[t]) !== turn) ms.push({ f: i, t: t, pr: 0, fl: 0 });
+          }
+          if (turn === 1 && i === 60) {
+            if ((st.cast & 1) && b[63] === 4 && !b[61] && !b[62] && !isAttacked(b, 60, -1) && !isAttacked(b, 61, -1) && !isAttacked(b, 62, -1))
+              ms.push({ f: 60, t: 62, pr: 0, fl: 8 });
+            if ((st.cast & 2) && b[56] === 4 && !b[59] && !b[58] && !b[57] && !isAttacked(b, 60, -1) && !isAttacked(b, 59, -1) && !isAttacked(b, 58, -1))
+              ms.push({ f: 60, t: 58, pr: 0, fl: 8 });
+          } else if (turn === -1 && i === 4) {
+            if ((st.cast & 4) && b[7] === -4 && !b[5] && !b[6] && !isAttacked(b, 4, 1) && !isAttacked(b, 5, 1) && !isAttacked(b, 6, 1))
+              ms.push({ f: 4, t: 6, pr: 0, fl: 8 });
+            if ((st.cast & 8) && b[0] === -4 && !b[3] && !b[2] && !b[1] && !isAttacked(b, 4, 1) && !isAttacked(b, 3, 1) && !isAttacked(b, 2, 1))
+              ms.push({ f: 4, t: 2, pr: 0, fl: 8 });
+          }
+        } else {
+          var dirs = a === 3 ? BD : (a === 4 ? RD : QD);
+          for (k = 0; k < dirs.length; k++) {
+            dr = dirs[k][0]; dc = dirs[k][1];
+            rr = r + dr; cc = c + dc;
+            while (rr >= 0 && rr < 8 && cc >= 0 && cc < 8) {
+              t = rr * 8 + cc;
+              if (!b[t]) ms.push({ f: i, t: t, pr: 0, fl: 0 });
+              else { if (sign(b[t]) !== turn) ms.push({ f: i, t: t, pr: 0, fl: 0 }); break; }
+              rr += dr; cc += dc;
+            }
+          }
+        }
+      }
+      return ms;
+    }
+    function apply(st, m) {
+      var b = Int8Array.from(st.b), turn = st.turn;
+      var p = b[m.f], a = p > 0 ? p : -p, cap = b[m.t];
+      b[m.t] = p; b[m.f] = 0;
+      var cast = st.cast;
+      if (m.fl === 4) { var cp = m.t + (turn === 1 ? 8 : -8); cap = b[cp]; b[cp] = 0; }
+      if (a === 6) cast &= turn === 1 ? ~3 : ~12;
+      if (m.f === 56 || m.t === 56) cast &= ~2;
+      if (m.f === 63 || m.t === 63) cast &= ~1;
+      if (m.f === 0 || m.t === 0) cast &= ~8;
+      if (m.f === 7 || m.t === 7) cast &= ~4;
+      if (m.fl === 8) {
+        if (m.t === 62) { b[63] = 0; b[61] = 4; }
+        else if (m.t === 58) { b[56] = 0; b[59] = 4; }
+        else if (m.t === 6) { b[7] = 0; b[5] = -4; }
+        else if (m.t === 2) { b[0] = 0; b[3] = -4; }
+      }
+      if (m.pr) b[m.t] = turn * m.pr;
+      var ep = -1;
+      if (a === 1 && m.fl === 2) ep = (m.f + m.t) / 2;
+      return { b: b, turn: -turn, cast: cast, ep: ep, half: (a === 1 || cap) ? 0 : st.half + 1, full: st.full + (turn === -1 ? 1 : 0) };
+    }
+    function legal(st) {
+      var ps = pseudo(st), out = [];
+      for (var i = 0; i < ps.length; i++) {
+        var ns = apply(st, ps[i]);
+        if (!inCheck(ns.b, st.turn)) out.push(ps[i]);
+      }
+      return out;
+    }
+    function insufficient(b) {
+      var others = [];
+      for (var i = 0; i < 64; i++) { var p = b[i] ? (b[i] > 0 ? b[i] : -b[i]) : 0; if (p && p !== 6) others.push({ a: p, sq: i }); }
+      if (others.length === 0) return true;
+      if (others.length === 1 && (others[0].a === 2 || others[0].a === 3)) return true;
+      if (others.length === 2 && others[0].a === 3 && others[1].a === 3) {
+        var c0 = ((others[0].sq >> 3) + (others[0].sq & 7)) & 1, c1 = ((others[1].sq >> 3) + (others[1].sq & 7)) & 1;
+        if (c0 === c1) return true;
+      }
+      return false;
+    }
+    function status(st) {
+      var ms = legal(st);
+      if (!ms.length) return inCheck(st.b, st.turn) ? { over: true, type: 'mate', winner: -st.turn } : { over: true, type: 'stalemate', winner: 0 };
+      if (st.half >= 100) return { over: true, type: 'fifty', winner: 0 };
+      if (insufficient(st.b)) return { over: true, type: 'material', winner: 0 };
+      return { over: false };
+    }
+    function san(st, m) {
+      var ms = legal(st);
+      var p = st.b[m.f], a = p > 0 ? p : -p, res;
+      if (m.fl === 8) res = (m.t === 62 || m.t === 6) ? 'O-O' : 'O-O-O';
+      else {
+        var cap = st.b[m.t] !== 0 || m.fl === 4, s = '';
+        if (a === 1) {
+          if (cap) s += 'abcdefgh'.charAt(m.f & 7) + 'x';
+          s += sqName(m.t);
+          if (m.pr) s += '=' + 'NBRQ'.charAt(m.pr - 2);
+        } else {
+          s += 'NBRQK'.charAt(a - 2);
+          var sameFile = false, sameRank = false, need = false;
+          for (var i = 0; i < ms.length; i++) {
+            var o = ms[i];
+            if (o.f === m.f || o.t !== m.t) continue;
+            var op = st.b[o.f], oa = op > 0 ? op : -op;
+            if (oa !== a) continue;
+            need = true;
+            if ((o.f & 7) === (m.f & 7)) sameFile = true;
+            if ((o.f >> 3) === (m.f >> 3)) sameRank = true;
+          }
+          if (need) {
+            if (!sameFile) s += 'abcdefgh'.charAt(m.f & 7);
+            else if (!sameRank) s += (8 - (m.f >> 3));
+            else s += sqName(m.f);
+          }
+          if (cap) s += 'x';
+          s += sqName(m.t);
+        }
+        res = s;
+      }
+      var ns = apply(st, m), stt = status(ns);
+      if (inCheck(ns.b, ns.turn)) res += stt.over ? '#' : '+';
+      return res;
+    }
+
+    /* ----- AI: 알파-베타 미니맥스 ----- */
+    var VAL = [0, 100, 320, 330, 500, 900, 0];
+    function evaluate(b) {
+      var s = 0;
+      for (var i = 0; i < 64; i++) {
+        var p = b[i]; if (!p) continue;
+        var w = p > 0, a = w ? p : -p, r = i >> 3, c = i & 7, v = VAL[a];
+        if (a === 1) { v += (w ? (6 - r) : (r - 1)) * 6; v += (c >= 2 && c <= 5) ? 6 : 0; }
+        else if (a === 2 || a === 3) { v += (3.5 - Math.abs(c - 3.5)) * 5 + (3.5 - Math.abs((w ? r : 7 - r) - 3.5)) * 5; }
+        else if (a === 4) { v += (c === 3 || c === 4) ? 8 : 0; }
+        else if (a === 6) { v -= (w ? (r < 6 ? 12 : 0) : (r > 1 ? 12 : 0)); }
+        s += w ? v : -v;
+      }
+      return s;
+    }
+    function mvScore(st, m) {
+      var v = 0, cap = st.b[m.t];
+      if (cap) v += 10 * VAL[cap < 0 ? -cap : cap] - VAL[st.b[m.f] < 0 ? -st.b[m.f] : st.b[m.f]];
+      if (m.pr) v += 800;
+      if (m.fl === 4) v += 100;
+      return v;
+    }
+    function search(st, depth, alpha, beta) {
+      var ms = legal(st);
+      if (!ms.length) return inCheck(st.b, st.turn) ? -(99000 + depth) : 0;
+      if (depth <= 0) { var e = evaluate(st.b); return st.turn === 1 ? e : -e; }
+      ms.sort(function (x, y) { return mvScore(st, y) - mvScore(st, x); });
+      var best = -1e9;
+      for (var i = 0; i < ms.length; i++) {
+        var ns = apply(st, ms[i]);
+        var sc = -search(ns, depth - 1, -beta, -alpha);
+        if (sc > best) best = sc;
+        if (sc > alpha) alpha = sc;
+        if (alpha >= beta) break;
+      }
+      return best;
+    }
+    function aiMove(st, level) {
+      var depth = level === 'normal' ? 3 : 2;
+      var ms = legal(st);
+      if (!ms.length) return null;
+      ms.sort(function (x, y) { return mvScore(st, y) - mvScore(st, x); });
+      var scored = [];
+      for (var i = 0; i < ms.length; i++) {
+        var ns = apply(st, ms[i]);
+        var sc = -search(ns, depth - 1, -1e9, 1e9);
+        scored.push({ m: ms[i], s: sc });
+      }
+      scored.sort(function (x, y) { return y.s - x.s; });
+      var th = level === 'normal' ? 14 : 70;
+      var top = scored.filter(function (x) { return x.s >= scored[0].s - th; });
+      return top[Math.floor(Math.random() * top.length)].m;
+    }
+    return { start: start, legal: legal, apply: apply, pseudo: pseudo, inCheck: inCheck, isAttacked: isAttacked,
+      status: status, insufficient: insufficient, san: san, sqName: sqName, aiMove: aiMove, evaluate: evaluate, findKing: findKing };
+  })();
+  window.ChessEngine = CH;
+
+  /* ---------- 다국어 ---------- */
+  var DICT = {
+    ko: {
+      back: '← AI 소설가든으로 돌아가기', doc_title: '체스', chip_online: '🌐 온라인 대전',
+      turn_w: '백 차례', turn_b: '흑 차례', turn_wc: '백 차례 · 체크!', turn_bc: '흑 차례 · 체크!', turn_end: '대국 끝', turn_wait: '상대 기다리는 중…',
+      btn_undo: '무르기', btn_draw: '무승부', btn_new: '새게임', btn_resign: '기권', btn_leave: '나가기', btn_set: '설정', btn_invite: '초대',
+      white: '백', black: '흑', adv_fmt: '+%1',
+      mode_ai: '1인 대전 · %1 AI · 내 기물 %2', lv_easy: '입문', lv_normal: '보통', mode_pvp: '2인 대전 · 번갈아', mode_on: '🌐 %1 · %2 vs %3 · %4수',
+      moves_n: '%1수',
+      sheet_new: '새 게임', lbl_mode: '대전 방식', m_ai: '1인 대전', m_ai_s: 'AI와 두기', m_pvp: '2인 대전', m_pvp_s: '번갈아 두기', m_on: '🌐 온라인', m_on_s: '같이 두기',
+      lbl_side: '내 기물', side_w: '백', side_w_s: '선공', side_b: '흑', side_b_s: '후공', lbl_level: 'AI 난이도', lv_easy_s: '가볍게', lv_normal_s: '제대로',
+      on_note: '로그인(Google 또는 닉네임)한 뒤 방을 만들거나, 대기 중인 방에 참가해 실시간으로 같이 둘 수 있습니다.',
+      cancel: '취소', start: '판 두기', cf_ok: '확인',
+      promo_title: '승격 기물 선택', promo_sub: '폰이 끝 줄에 닿았습니다. 어떤 기물로 바꿀까요?',
+      on_title: '🌐 온라인 대전', on_login: '로그인하고 친구와 두기', on_google: 'Google로 로그인', on_or_nick: '또는 닉네임으로 시작',
+      on_nick_ph: '닉네임 (예: 기덕)', on_nick_btn: '시작', on_guest_hint: '닉네임으로 시작하면 이 기기에 익명 계정이 만들어집니다. Google로 로그인하면 어느 기기에서나 같은 이름으로 두실 수 있습니다.',
+      on_logout: '로그아웃', on_save_nick: '닉네임 저장', on_create: '방 만들기', on_title_ph: '방 제목 (비워 두면 자동)', on_side: '내 기물', on_create_btn: '방 만들기',
+      on_code: '초대 코드·링크로 참가', on_code_ph: '방 코드 또는 링크 붙여넣기', on_join: '참가', on_rooms: '대기 중인 방',
+      on_empty: '대기 중인 방이 없습니다. 첫 방을 만들어 보세요!', on_loading: '방 목록을 불러오지 못했습니다', on_mine: '내 방', on_enter: '들어가기', on_join_btn: '참가하기',
+      on_host_w: '방장 백(선공)', on_host_b: '방장 흑(후공)', ago_now: '방금', ago_m: '%1분 전', ago_h: '%1시간 전', ago_d: '%1일 전',
+      on_notice_off: '온라인 서버에 연결하지 못했습니다. 인터넷 연결을 확인한 뒤 새로고침해 주세요.', on_notice_conn: '온라인 서버에 연결하는 중…',
+      on_notice_invite: '초대 링크로 들어왔습니다. 로그인하면 바로 참가할 수 있습니다.',
+      jn_title: '초대받은 대국', jn_sub: '참가하면 바로 대국이 시작됩니다.', jn_close: '닫기', jn_ok: '참가하기',
+      rm_invite: '초대 링크 — 친구에게 보내면 바로 참가합니다', rm_copy: '복사', rm_code: '방 코드', rm_close: '닫기', rm_leave_host: '방 닫기', rm_leave_guest: '나가기',
+      rm_waiting: '상대를 기다리는 중입니다. 아래 초대 링크나 방 코드를 친구에게 보내세요.', rm_playing: '대국 중 — %1 차례', rm_over: '대국이 끝났습니다',
+      rm_hint_wait: '친구가 링크를 열고 로그인하면 바로 이 방에 참가합니다. 대기 중인 방 목록에서도 참가할 수 있습니다.',
+      rm_hint_host: '대국이 끝나면 「새게임」으로 같은 상대와 다시 둘 수 있습니다.', rm_hint_guest: '나가면 방장은 다시 상대를 기다립니다.', rm_me: ' (나)',
+      dr_title: '무승부 제안', dr_body: '상대가 무승부를 제안했습니다. 수락할까요?', dr_accept: '수락', dr_decline: '거절',
+      t_offer_sent: '무승부를 제안했습니다', t_offer_declined: '상대가 무승부 제안을 거절했습니다', t_draw_accept: '무승부로 대국을 마쳤습니다',
+      t_opp_turn: '상대 차례입니다', t_illegal: '둘 수 없는 수입니다', t_opp_piece: '상대 기물입니다', t_piece_turn: '내 기물을 먼저 선택해 주세요',
+      t_not_playing: '대국 중이 아닙니다', t_not_member: '이 방의 참가자가 아닙니다', t_room_gone: '방이 사라졌습니다', t_retry: '다시 시도해 주세요',
+      t_login_first: '먼저 로그인해 주세요', t_offline: '온라인 서버에 연결되지 않았습니다', t_create_fail: '방을 만들지 못했습니다: ',
+      t_invite_copied: '초대 링크를 복사했습니다', t_copy_fail: '복사하지 못했습니다 — 링크를 길게 눌러 복사해 주세요',
+      t_google_ok: 'Google 계정으로 로그인했습니다', t_popup_closed: '로그인 창이 닫혔습니다', t_unauth_domain: '이 주소에서는 Google 로그인이 허용되지 않았습니다',
+      t_google_not_cfg: 'Google 로그인이 아직 설정되지 않았습니다', t_popup_blocked: '팝업이 차단되었습니다. 팝업을 허용하고 다시 눌러 주세요', t_net_fail: '네트워크 오류로 Google 로그인에 실패했습니다',
+      t_google_fail: 'Google 로그인에 실패했습니다', t_nick_len: '닉네임을 1~12자로 입력해 주세요', t_nick_start: '「%1」 님으로 시작합니다',
+      t_anon_not_cfg: '익명 로그인이 설정되지 않았습니다', t_login_fail: '로그인에 실패했습니다', t_nick_saved: '닉네임을 저장했습니다: %1',
+      t_logged_out: '로그아웃했습니다', t_logout_fail: '로그아웃에 실패했습니다', t_leave_first: '먼저 방에서 나가 주세요', t_room_closed: '방을 닫았습니다',
+      t_left_room: '방에서 나왔습니다', t_host_closed: '방장이 방을 닫았습니다', t_room_gone_t: '방이 닫혔습니다',
+      t_started_host: '%1 님이 입장했습니다 — 백이 먼저 둡니다', t_started_guest: '%1 님과의 대국 시작 — 내 기물: %2',
+      t_host_only: '방장만 새 판을 벌일 수 있습니다', t_code_ph: '방 코드나 초대 링크를 붙여넣어 주세요', t_bad_code: '올바른 방 코드가 아닙니다',
+      t_room_started: '이미 시작된 방입니다', t_room_not_found: '방을 찾을 수 없습니다', t_wait_opp: '상대를 기다리는 중입니다',
+      err_perm: '권한이 없습니다 — 로그인 상태를 확인해 주세요', err_net: '네트워크가 불안정합니다. 잠시 후 다시 시도해 주세요', err_gen: '요청에 실패했습니다',
+      rs_mate: '체크메이트', rs_mate_sub: '킹을 피할 수가 없습니다.', rs_win_w: '백 승리!', rs_win_b: '흑 승리!',
+      rs_stalemate: '스테일메이트 — 무승부', rs_stalemate_sub: '둘 수 있는 수가 없지만 체크 상태가 아닙니다.',
+      rs_fifty: '50수 규칙 — 무승부', rs_fifty_sub: '50수 동안 폰 이동과 잡기가 없었습니다.',
+      rs_material: '기물 부족 — 무승부', rs_material_sub: '체크메이트를 만들 수 없는 기물만 남았습니다.',
+      rs_draw: '무승부', rs_agree: '합의 무승부', rs_agree_sub: '양측이 무승부에 합의했습니다.',
+      rs_resign: '기권', rs_resign_sub: '기권으로 대국이 끝났습니다.', rs_resign_sub_me: '기권하셔서 대국이 끝났습니다.',
+      rs_undo: '무르기', rs_again: '다시 두기', rs_close: '닫기',
+      set_title: '설정', set_sound: '소리', set_sound_d: '기물을 움직일 때 나는 소리', set_vib: '진동', set_vib_d: '둘 때 짧게 울림', set_lang: '언어',
+      set_rules: '체스 규칙 요약', set_reset: '저장 지우기',
+      rules_html: '<b>기물</b> 킹♚ 퀸♛ 룩♜ 비숍♝ 나이트♞ 폰♟ — 백이 먼저 번갈아 움직인다.<br><b>킹·체크</b> 내 킹이 잡히는 수는 못 둔다. 체크를 피할 수 없으면 <b>체크메이트</b>로 진다.<br><b>캐슬링</b> 킹과 룩이 한 번도 안 움직였고 사이가 비어 있으며 체크가 아니면, 킹을 룩 쪽으로 두 칸 옮기고 룩을 건너뛴 칸에 놓는다.<br><b>앙파상</b> 폰이 두 칸 전진한 직후 옆 폰으로 그 폰을 잡을 수 있다.<br><b>승격</b> 폰이 끝 줄에 닿으면 퀸·룩·비숍·나이트 중 하나로 바꾼다.<br><b>무승부</b> 스테일메이트, 50수 규칙, 기물 부족, 합의로 무승부가 된다.',
+      t_opp_turn_x: '',
+      cf_reset_t: '저장 지우기', cf_reset_b: '저장된 판과 설정을 지웁니다. 새로 시작하면 됩니다.', cf_reset_ok: '지우기',
+      cf_new_t: '새로 시작할까요?', cf_new_b: '지금 두고 있는 판은 사라집니다.', cf_new_ok: '새 게임',
+      cf_resign_t: '기권', cf_resign_b: '기권하면 상대가 승리합니다. 정말 기권하시겠습니까?', cf_resign_ok: '기권',
+      cf_leave_t: '방 나가기', cf_leave_b_host: '방장이 나가면 방이 닫힙니다. 나갈까요?', cf_leave_b_guest: '방에서 나갑니다. 방장은 다시 상대를 기다립니다.', cf_leave_ok: '나가기',
+      cf_again_t: '다시 두기', cf_again_b: '지금 판을 접고 같은 상대와 새 판을 벌일까요?', cf_again_ok: '다시 두기',
+      cf_decline_t: '무승부 거절', cf_decline_b: '상대의 무승부 제안을 거절하고 계속 둘까요?', cf_decline_ok: '거절',
+      notes_title: '기보', notes_empty: '아직 둔 수가 없습니다.'
+    },
+    en: {
+      back: '← Back to AI Novel Garden', doc_title: 'Chess', chip_online: '🌐 Online',
+      turn_w: 'White to move', turn_b: 'Black to move', turn_wc: 'White to move · Check!', turn_bc: 'Black to move · Check!', turn_end: 'Game over', turn_wait: 'Waiting for opponent…',
+      btn_undo: 'Undo', btn_draw: 'Draw', btn_new: 'New game', btn_resign: 'Resign', btn_leave: 'Leave', btn_set: 'Settings', btn_invite: 'Invite',
+      white: 'White', black: 'Black', adv_fmt: '+%1',
+      mode_ai: 'vs AI (%1) · You %2', lv_easy: 'Beginner', lv_normal: 'Normal', mode_pvp: '2 players · Local', mode_on: '🌐 %1 · %2 vs %3 · %4 moves',
+      moves_n: 'move %1',
+      sheet_new: 'New game', lbl_mode: 'Mode', m_ai: 'vs AI', m_ai_s: 'Play the AI', m_pvp: '2 players', m_pvp_s: 'Pass & play', m_on: '🌐 Online', m_on_s: 'Play together',
+      lbl_side: 'Your pieces', side_w: 'White', side_w_s: 'First', side_b: 'Black', side_b_s: 'Second', lbl_level: 'AI level', lv_easy_s: 'Light', lv_normal_s: 'Serious',
+      on_note: 'Sign in (Google or nickname), then create a room or join a waiting room to play live.',
+      cancel: 'Cancel', start: 'Start game', cf_ok: 'OK',
+      promo_title: 'Choose promotion', promo_sub: 'Your pawn reached the last rank. Promote it to:',
+      on_title: '🌐 Online play', on_login: 'Sign in to play with a friend', on_google: 'Sign in with Google', on_or_nick: 'Or start with a nickname',
+      on_nick_ph: 'Nickname', on_nick_btn: 'Start', on_guest_hint: 'A nickname creates an anonymous account on this device. Sign in with Google to use the same name on any device.',
+      on_logout: 'Sign out', on_save_nick: 'Save', on_create: 'Create room', on_title_ph: 'Room title (optional)', on_side: 'My pieces', on_create_btn: 'Create room',
+      on_code: 'Join by code or link', on_code_ph: 'Room code or invite link', on_join: 'Join', on_rooms: 'Waiting rooms',
+      on_empty: 'No waiting rooms. Create the first one!', on_loading: 'Could not load rooms', on_mine: 'Mine', on_enter: 'Enter', on_join_btn: 'Join',
+      on_host_w: 'Host: White (first)', on_host_b: 'Host: Black (second)', ago_now: 'just now', ago_m: '%1 min ago', ago_h: '%1 h ago', ago_d: '%1 d ago',
+      on_notice_off: 'Could not connect to the online server. Check your connection and reload.', on_notice_conn: 'Connecting to the online server…',
+      on_notice_invite: 'You opened an invite link. Sign in to join.',
+      jn_title: 'Game invitation', jn_sub: 'Joining starts the game right away.', jn_close: 'Close', jn_ok: 'Join',
+      rm_invite: 'Invite link — send it to a friend to join', rm_copy: 'Copy', rm_code: 'Room code', rm_close: 'Close', rm_leave_host: 'Close room', rm_leave_guest: 'Leave',
+      rm_waiting: 'Waiting for an opponent. Send the invite link or room code to a friend.', rm_playing: '%1 to move', rm_over: 'Game over',
+      rm_hint_wait: 'When your friend opens the link and signs in, they join this room directly. They can also join from the waiting-room list.',
+      rm_hint_host: 'After the game, press "New game" to play the same opponent again.', rm_hint_guest: 'If you leave, the host waits for a new opponent.', rm_me: ' (you)',
+      dr_title: 'Draw offer', dr_body: 'Your opponent offers a draw. Accept?', dr_accept: 'Accept', dr_decline: 'Decline',
+      t_offer_sent: 'Draw offered', t_offer_declined: 'Your opponent declined the draw offer', t_draw_accept: 'Game drawn',
+      t_opp_turn: "It's your opponent's turn", t_illegal: 'That move is not legal', t_opp_piece: "That's your opponent's piece", t_piece_turn: 'Select your own piece first',
+      t_not_playing: 'The game is not in progress', t_not_member: 'You are not a player in this room', t_room_gone: 'The room is gone', t_retry: 'please try again',
+      t_login_first: 'Please sign in first', t_offline: 'Online server unavailable', t_create_fail: 'Could not create the room: ',
+      t_invite_copied: 'Invite link copied', t_copy_fail: 'Could not copy — press and hold the link to copy',
+      t_google_ok: 'Signed in with Google', t_popup_closed: 'Sign-in window was closed', t_unauth_domain: 'Google sign-in is not allowed on this address',
+      t_google_not_cfg: 'Google sign-in is not configured yet', t_popup_blocked: 'Popup blocked. Allow popups and try again', t_net_fail: 'Google sign-in failed due to a network error',
+      t_google_fail: 'Google sign-in failed', t_nick_len: 'Enter a nickname of 1–12 characters', t_nick_start: 'Starting as “%1”',
+      t_anon_not_cfg: 'Anonymous sign-in is not configured', t_login_fail: 'Sign-in failed', t_nick_saved: 'Nickname saved: %1',
+      t_logged_out: 'Signed out', t_logout_fail: 'Sign-out failed', t_leave_first: 'Leave the room first', t_room_closed: 'Room closed',
+      t_left_room: 'Left the room', t_host_closed: 'The host closed the room', t_room_gone_t: 'The room was closed',
+      t_started_host: '%1 joined — White moves first', t_started_guest: 'Game with %1 started — you play %2',
+      t_host_only: 'Only the host can start a new game', t_code_ph: 'Paste a room code or invite link', t_bad_code: 'Not a valid room code',
+      t_room_started: 'That game has already started', t_room_not_found: 'Room not found', t_wait_opp: 'Waiting for your opponent',
+      err_perm: 'Permission denied — check your sign-in', err_net: 'Network is unstable. Please try again shortly', err_gen: 'Request failed',
+      rs_mate: 'Checkmate', rs_mate_sub: 'The king cannot escape.', rs_win_w: 'White wins!', rs_win_b: 'Black wins!',
+      rs_stalemate: 'Stalemate — draw', rs_stalemate_sub: 'No legal move, but the king is not in check.',
+      rs_fifty: 'Fifty-move rule — draw', rs_fifty_sub: '50 moves without a pawn move or capture.',
+      rs_material: 'Insufficient material — draw', rs_material_sub: 'Not enough material to checkmate.',
+      rs_draw: 'Draw', rs_agree: 'Draw by agreement', rs_agree_sub: 'Both players agreed to a draw.',
+      rs_resign: 'Resignation', rs_resign_sub: 'Game ended by resignation.', rs_resign_sub_me: 'You resigned.',
+      rs_undo: 'Undo', rs_again: 'Play again', rs_close: 'Close',
+      set_title: 'Settings', set_sound: 'Sound', set_sound_d: 'Piece move sounds', set_vib: 'Vibration', set_vib_d: 'Short vibration on moves', set_lang: 'Language',
+      set_rules: 'Rules summary', set_reset: 'Clear saved',
+      rules_html: '<b>Pieces</b> King♚ Queen♛ Rook♜ Bishop♝ Knight♞ Pawn♟ — White moves first, players alternate.<br><b>Check</b> You may not leave your king capturable. If check cannot be escaped, it is <b>checkmate</b> and you lose.<br><b>Castling</b> If king and rook have not moved, the squares between are empty and the king is not in check, move the king two squares toward the rook and place the rook on the square it crossed.<br><b>En passant</b> Right after a pawn advances two squares, an adjacent enemy pawn may capture it as if it moved one square.<br><b>Promotion</b> A pawn reaching the last rank becomes a queen, rook, bishop or knight.<br><b>Draw</b> Stalemate, fifty-move rule, insufficient material, or agreement.',
+      cf_reset_t: 'Clear saved', cf_reset_b: 'Clears the saved game and settings. Start fresh afterwards.', cf_reset_ok: 'Clear',
+      cf_new_t: 'Start a new game?', cf_new_b: 'The game in progress will be lost.', cf_new_ok: 'New game',
+      cf_resign_t: 'Resign', cf_resign_b: 'If you resign, your opponent wins. Resign anyway?', cf_resign_ok: 'Resign',
+      cf_leave_t: 'Leave room', cf_leave_b_host: 'If the host leaves, the room closes. Leave?', cf_leave_b_guest: 'You leave the room. The host will wait for a new opponent.', cf_leave_ok: 'Leave',
+      cf_again_t: 'Play again', cf_again_b: 'End this game and start a new one with the same opponent?', cf_again_ok: 'Play again',
+      cf_decline_t: 'Decline draw', cf_decline_b: 'Decline your opponent\'s draw offer and keep playing?', cf_decline_ok: 'Decline',
+      notes_title: 'Moves', notes_empty: 'No moves yet.'
+    }
+  };
+  function t(k, a, b, c, d) {
+    var dict = DICT[S.lang] || DICT.ko;
+    var s = dict[k];
+    if (s === undefined) s = DICT.ko[k];
+    if (s === undefined) return k;
+    if (a !== undefined) s = s.replace('%1', a);
+    if (b !== undefined) s = s.replace('%2', b);
+    if (c !== undefined) s = s.replace('%3', c);
+    if (d !== undefined) s = s.replace('%4', d);
+    return s;
+  }
+
+  /* ---------- 상태 ---------- */
+  var K = { state: 'chess_state', set: 'chess_settings', nick: 'chess_nicknames', lang: 'chess_lang' };
+  function lsGet(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) { } }
+  function $(id) { return document.getElementById(id); }
+  function escHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  var GLY = ['', '♟', '♞', '♝', '♜', '♛', '♚'];
+  var FILES = 'abcdefgh';
+  var S = {
+    board: null, turn: 1, cast: 15, ep: -1, half: 0, full: 1,
+    mode: 'ai', userSide: 1, aiSide: -1, level: 'easy',
+    history: [], lastMove: null, moveNo: 0, moves: [],
+    sel: -1, legal: [], promo: null, over: null,
+    thinking: false, sound: true, vibrate: true, lang: 'ko'
+  };
+  var draft = { mode: 'ai', side: 'w', level: 'easy' };
+  var sqEls = [];
+
+  function loadSettings() {
+    try {
+      var d = JSON.parse(lsGet(K.set, '{}')) || {};
+      if (d.s !== undefined) S.sound = !!d.s;
+      if (d.v !== undefined) S.vibrate = !!d.v;
+      if (d.lv === 'normal' || d.lv === 'easy') S.level = d.lv;
+    } catch (e) { }
+    var l = lsGet(K.lang, '');
+    if (l === 'en' || l === 'ko') S.lang = l;
+  }
+  function saveSettings() { lsSet(K.set, JSON.stringify({ s: S.sound, v: S.vibrate, lv: S.level })); lsSet(K.lang, S.lang); }
+
+  function stateOf() {
+    return { b: S.board, turn: S.turn, cast: S.cast, ep: S.ep, half: S.half, full: S.full };
+  }
+  function sideSign(side) { return side === 'w' ? 1 : -1; }
+  function sideLetter(sign) { return sign === 1 ? 'w' : 'b'; }
+  function mySign() {
+    if (S.mode === 'online') return ON.mySide === 'w' ? 1 : (ON.mySide === 'b' ? -1 : 0);
+    return S.turn;
+  }
+
+  /* ---------- 저장 / 복원 ---------- */
+  function save() {
+    if (!S.board || S.mode === 'online' || S.over) return;
+    try {
+      lsSet(K.state, JSON.stringify({
+        v: 1, b: Array.from(S.board), turn: S.turn, cast: S.cast, ep: S.ep, half: S.half, full: S.full,
+        lm: S.lastMove, mv: S.moveNo, moves: S.moves, mode: S.mode, us: sideLetter(S.userSide), level: S.level
+      }));
+    } catch (e) { }
+  }
+  function load() {
+    try {
+      var raw = lsGet(K.state, '');
+      if (!raw) return false;
+      var d = JSON.parse(raw);
+      if (!d || !Array.isArray(d.b) || d.b.length !== 64) return false;
+      S.board = Int8Array.from(d.b);
+      S.turn = d.turn === -1 ? -1 : 1;
+      S.cast = d.cast | 0; S.ep = typeof d.ep === 'number' ? d.ep : -1;
+      S.half = d.half | 0; S.full = d.full | 0 || 1;
+      S.lastMove = (d.lm && typeof d.lm.f === 'number') ? { f: d.lm.f, t: d.lm.t } : null;
+      S.moveNo = d.mv | 0; S.moves = Array.isArray(d.moves) ? d.moves.slice() : [];
+      S.mode = d.mode === 'pvp' ? 'pvp' : 'ai';
+      S.userSide = d.us === 'b' ? -1 : 1; S.aiSide = -S.userSide;
+      S.level = d.level === 'normal' ? 'normal' : 'easy';
+      S.over = null; S.sel = -1; S.legal = []; S.history = []; S.thinking = false;
+      if (CH.status(stateOf()).over) return false;
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* ---------- 판 그리기 ---------- */
+  function buildBoard() {
+    var html = '';
+    for (var i = 0; i < 64; i++) {
+      var r = i >> 3, c = i & 7, light = ((r + c) & 1) === 0;
+      html += '<button type="button" class="sq ' + (light ? 'l' : 'd') + '" data-i="' + i + '" style="left:' + (c * 12.5) + '%;top:' + (r * 12.5) + '%" aria-label="' + FILES.charAt(c) + (8 - r) + '">';
+      if (r === 7) html += '<span class="cf">' + FILES.charAt(c) + '</span>';
+      if (c === 0) html += '<span class="cr">' + (8 - r) + '</span>';
+      html += '<span class="pc"></span></button>';
+    }
+    $('squares').innerHTML = html;
+    sqEls = [].slice.call($('squares').querySelectorAll('.sq'));
+  }
+  function fit() {
+    var area = $('boardArea'); if (!area) return;
+    var w = area.clientWidth, h = area.clientHeight - 34;
+    if (!w || !h) return;
+    var size = Math.max(220, Math.floor(Math.min(w, h)) - 2);
+    var wrap = $('boardWrap');
+    wrap.style.width = size + 'px'; wrap.style.height = size + 'px';
+    $('board').style.fontSize = (size / 8 * 1.04) + 'px';
+  }
+
+  /* ---------- 렌더 ---------- */
+  function refreshLegal() {
+    if (!S.board || S.over || S.promo && !$('dlgPromo').hidden) { S.legal = []; return; }
+    var st = stateOf(), ms = [];
+    if (S.mode === 'online') {
+      if (ON.room && ON.room.status === 'playing' && S.turn === sideSign(ON.mySide) && !ON.pending) ms = CH.legal(st);
+    } else if (S.mode === 'ai') {
+      if (S.turn === S.userSide && !S.thinking) ms = CH.legal(st);
+    } else ms = CH.legal(st);
+    S.legal = ms;
+  }
+  function render() {
+    if (!S.board) return;
+    var chk = -1;
+    if (S.over === null && CH.inCheck(S.board, S.turn)) chk = CH.findKing(S.board, S.turn);
+    var tgt = {};
+    for (var k = 0; k < S.legal.length; k++) {
+      var m = S.legal[k];
+      if (m.f === S.sel) tgt[m.t] = (S.board[m.t] !== 0 || m.fl === 4) ? 'cap' : 'mv';
+    }
+    for (var i = 0; i < 64; i++) {
+      var el = sqEls[i], p = S.board[i], cl = 'sq ' + ((((i >> 3) + (i & 7)) & 1) === 0 ? 'l' : 'd');
+      if (p) cl += p > 0 ? ' w' : ' b';
+      if (S.lastMove && (i === S.lastMove.f || i === S.lastMove.t)) cl += ' lm';
+      if (i === S.sel) cl += ' sel';
+      if (tgt[i]) cl += ' ' + tgt[i];
+      if (i === chk) cl += ' chk';
+      if (el.className !== cl) el.className = cl;
+      var glyphEl = el.querySelector('.pc');
+      var g = p ? GLY[p > 0 ? p : -p] : '';
+      if (glyphEl.textContent !== g) glyphEl.textContent = g;
+    }
+    notesPanel();
+  }
+  function notesPanel() {
+    var el = $('notes'); if (!el) return;
+    var mv = S.moves || [];
+    if (!mv.length) { el.innerHTML = '<div class="nt">' + escHtml(t('notes_title')) + '</div><div>' + escHtml(t('notes_empty')) + '</div>'; return; }
+    var html = '<div class="nt">' + escHtml(t('notes_title')) + ' · ' + mv.length + '</div>';
+    for (var i = 0; i < mv.length; i += 2) {
+      html += '<div class="nrow"><span class="no">' + (i / 2 + 1) + '.</span><span class="nmv">' + escHtml(mv[i]) + '</span><span class="nmv">' + escHtml(mv[i + 1] || '') + '</span></div>';
+    }
+    el.innerHTML = html;
+  }
+  function updateHud() {
+    var pill = $('turnPill'), pcls = 'turn-pill', ptext;
+    var waiting = S.mode === 'online' && ON.room && ON.room.status === 'waiting';
+    var chk = !S.over && S.board && CH.inCheck(S.board, S.turn);
+    if (S.over) { pcls += ' over'; ptext = t('turn_end'); }
+    else if (waiting) { pcls += ' w'; ptext = t('turn_wait'); }
+    else if (chk) { pcls += ' chk'; ptext = S.turn === 1 ? t('turn_wc') : t('turn_bc'); }
+    else { pcls += S.turn === 1 ? ' w' : ' b'; ptext = S.turn === 1 ? t('turn_w') : t('turn_b'); }
+    if (pill.className !== pcls) pill.className = pcls;
+    if (pill.textContent !== ptext) pill.textContent = ptext;
+    var ml;
+    if (S.over) ml = S.over.headline || t('turn_end');
+    else if (S.mode === 'online' && ON.room) {
+      var oppName = ON.role === 'host' ? (ON.room.guestName || '…') : (ON.room.hostName || '…');
+      var mine = ON.mySide === 'w' ? t('white') : t('black');
+      ml = t('mode_on', ON.room.title || '', mine, oppName, S.moveNo);
+    } else if (S.mode === 'ai') {
+      ml = t('mode_ai', S.level === 'easy' ? t('lv_easy') : t('lv_normal'), S.userSide === 1 ? t('white') : t('black')) + ' · ' + t('moves_n', S.moveNo);
+    } else ml = t('mode_pvp') + ' · ' + t('moves_n', S.moveNo);
+    if ($('modeLine').textContent !== ml) $('modeLine').textContent = ml;
+    updateCaptures();
+    var playing = !S.over;
+    $('btnUndo').disabled = S.mode === 'online' || S.thinking || !S.history.length;
+    $('btnDraw').disabled = !(S.mode === 'online' && ON.room && ON.room.status === 'playing') || ON.pending;
+    $('btnResign').disabled = !(S.mode === 'online' && ON.room && ON.room.status === 'playing') || ON.pending;
+    updateOnlineLabels();
+  }
+  function updateCaptures() {
+    var init = [0, 8, 2, 2, 2, 1, 1]; // P,N,B,R,Q,K
+    var cnt = [0, 0, 0, 0, 0, 0, 0], cntN = [0, 0, 0, 0, 0, 0, 0];
+    for (var i = 0; i < 64; i++) {
+      var p = S.board[i]; if (!p) continue;
+      var a = p > 0 ? p : -p;
+      if (p > 0) cnt[a]++; else cntN[a]++;
+    }
+    var byW = '', byB = '', wScore = 0, bScore = 0;
+    var v = [0, 1, 3, 3, 5, 9, 0];
+    for (var a = 1; a <= 5; a++) {
+      var missB = Math.max(0, init[a] - cntN[a]), missW = Math.max(0, init[a] - cnt[a]);
+      for (var k = 0; k < missB; k++) { byW += GLY[a]; wScore += v[a]; }
+      for (var k2 = 0; k2 < missW; k2++) { byB += GLY[a]; bScore += v[a]; }
+    }
+    $('capByWhite').innerHTML = byW ? escHtml(byW) : '<span class="capnone">—</span>';
+    $('capByBlack').innerHTML = byB ? escHtml(byB) : '<span class="capnone">—</span>';
+    $('advWhite').textContent = wScore > bScore ? t('adv_fmt', wScore - bScore) : '';
+    $('advBlack').textContent = bScore > wScore ? t('adv_fmt', bScore - wScore) : '';
+  }
+
+  /* ---------- 소리 / 진동 / 토스트 ---------- */
+  var toastT = null;
+  function toast(msg) {
+    var el = $('toast'); el.textContent = msg; el.classList.add('on');
+    if (toastT) clearTimeout(toastT);
+    toastT = setTimeout(function () { el.classList.remove('on'); }, 2200);
+  }
+  function vibrate(ms) { if (S.vibrate && navigator.vibrate) { try { navigator.vibrate(ms); } catch (e) { } } }
+  var actx = null;
+  function tone(f1, f2, dur, vol, type) {
+    if (!S.sound) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!actx) actx = new AC();
+      if (actx.state === 'suspended') actx.resume();
+      var o = actx.createOscillator(), g = actx.createGain(), now = actx.currentTime;
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(f1, now);
+      if (f2) o.frequency.exponentialRampToValueAtTime(f2, now + dur);
+      g.gain.setValueAtTime(vol, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      o.connect(g); g.connect(actx.destination);
+      o.start(now); o.stop(now + dur + 0.02);
+    } catch (e) { }
+  }
+  function playSound(kind) {
+    if (kind === 'move') tone(520, 380, 0.06, 0.16, 'triangle');
+    else if (kind === 'capture') { tone(280, 150, 0.11, 0.2, 'triangle'); setTimeout(function () { tone(200, 110, 0.1, 0.14, 'sine'); }, 65); }
+    else if (kind === 'check') { tone(820, 820, 0.07, 0.13, 'square'); setTimeout(function () { tone(1040, 1040, 0.1, 0.11, 'square'); }, 90); }
+    else if (kind === 'pick') tone(720, 720, 0.035, 0.08, 'sine');
+    else if (kind === 'win') { tone(520, 780, 0.12, 0.14, 'sine'); setTimeout(function () { tone(780, 1040, 0.16, 0.12, 'sine'); }, 120); }
+  }
+
+  /* ---------- 로컬 대전 ---------- */
+  function snapshot() {
+    return { b: Int8Array.from(S.board), turn: S.turn, cast: S.cast, ep: S.ep, half: S.half, full: S.full,
+      lm: S.lastMove ? { f: S.lastMove.f, t: S.lastMove.t } : null, mv: S.moveNo, moves: S.moves.slice() };
+  }
+  function pushHistory() { S.history.push(snapshot()); if (S.history.length > 400) S.history.shift(); }
+  function restoreSnap(sn) {
+    S.board = Int8Array.from(sn.b); S.turn = sn.turn; S.cast = sn.cast; S.ep = sn.ep; S.half = sn.half; S.full = sn.full;
+    S.lastMove = sn.lm ? { f: sn.lm.f, t: sn.lm.t } : null;
+    S.moveNo = sn.mv; S.moves = sn.moves.slice();
+  }
+
+  function checkEndState(notify) {
+    var stt = CH.status(stateOf());
+    if (!stt.over) {
+      if (notify && CH.inCheck(S.board, S.turn)) { playSound('check'); vibrate(25); }
+      return false;
+    }
+    if (stt.type === 'mate') S.over = { type: 'mate', winner: stt.winner === 1 ? 'w' : 'b', headline: t('rs_mate') };
+    else if (stt.type === 'stalemate') S.over = { type: 'stalemate', winner: 0, headline: t('rs_stalemate') };
+    else if (stt.type === 'fifty') S.over = { type: 'fifty', winner: 0, headline: t('rs_fifty') };
+    else S.over = { type: 'material', winner: 0, headline: t('rs_material') };
+    S.sel = -1; S.legal = [];
+    playSound('win');
+    updateHud(); save();
+    setTimeout(showResult, 80);
+    return true;
+  }
+
+  function doMoveLocal(m) {
+    var st = stateOf();
+    var notation = CH.san(st, m);
+    var cap = S.board[m.t] !== 0 || m.fl === 4;
+    pushHistory();
+    var ns = CH.apply(st, m);
+    S.board = ns.b; S.turn = ns.turn; S.cast = ns.cast; S.ep = ns.ep; S.half = ns.half; S.full = ns.full;
+    S.lastMove = { f: m.f, t: m.t };
+    S.moveNo++; S.moves.push(notation);
+    S.sel = -1; S.legal = [];
+    if (cap) { playSound('capture'); vibrate(18); } else { playSound('move'); vibrate(8); }
+    if (!checkEndState(true)) {
+      render(); updateHud(); save();
+      if (S.mode === 'ai' && S.turn === S.aiSide && !S.over) maybeAI();
+    } else render();
+  }
+
+  function maybeAI() {
+    if (S.mode !== 'ai' || S.over) return;
+    S.thinking = true; render(); updateHud();
+    setTimeout(function () {
+      if (S.mode !== 'ai' || S.over || S.turn !== S.aiSide) { S.thinking = false; updateHud(); return; }
+      var st = stateOf();
+      var m = CH.aiMove(st, S.level);
+      S.thinking = false;
+      if (!m) { checkEndState(true); updateHud(); return; }
+      var notation = CH.san(st, m);
+      var cap = S.board[m.t] !== 0 || m.fl === 4;
+      pushHistory();
+      var ns = CH.apply(st, m);
+      S.board = ns.b; S.turn = ns.turn; S.cast = ns.cast; S.ep = ns.ep; S.half = ns.half; S.full = ns.full;
+      S.lastMove = { f: m.f, t: m.t };
+      S.moveNo++; S.moves.push(notation);
+      S.sel = -1; S.legal = [];
+      if (cap) { playSound('capture'); vibrate(18); } else { playSound('move'); vibrate(8); }
+      checkEndState(true);
+      render(); updateHud(); save();
+    }, 120);
+  }
+
+  function undo() {
+    if (!S.board || S.mode === 'online' || S.thinking) return;
+    closeOverlay('dlgResult');
+    if (!S.history.length) return;
+    var sn = S.history.pop();
+    if (S.mode === 'ai' && sn.turn !== S.userSide && S.history.length) sn = S.history.pop();
+    restoreSnap(sn);
+    S.over = null; S.sel = -1; S.legal = [];
+    playSound('pick');
+    refreshLegal(); render(); updateHud(); save();
+  }
+
+  function showResult() {
+    var o = S.over; if (!o) return;
+    var online = S.mode === 'online';
+    $('rsUndo').hidden = online;
+    $('rsAgain').hidden = online && ON.role !== 'host';
+    var title = $('rsTitle'), body = $('rsBody'), sub = $('rsSub');
+    if (o.type === 'mate') {
+      title.textContent = t('rs_mate');
+      body.textContent = o.winner === 'w' ? t('rs_win_w') : t('rs_win_b');
+      sub.textContent = t('rs_mate_sub');
+    } else if (o.type === 'resign') {
+      title.textContent = t('rs_resign');
+      body.textContent = o.winner === 'w' ? t('rs_win_w') : t('rs_win_b');
+      sub.textContent = (online && o.by === ON.mySide) ? t('rs_resign_sub_me') : t('rs_resign_sub');
+    } else if (o.type === 'stalemate') { title.textContent = t('rs_stalemate'); body.textContent = t('rs_draw'); sub.textContent = t('rs_stalemate_sub'); }
+    else if (o.type === 'fifty') { title.textContent = t('rs_fifty'); body.textContent = t('rs_draw'); sub.textContent = t('rs_fifty_sub'); }
+    else if (o.type === 'material') { title.textContent = t('rs_material'); body.textContent = t('rs_draw'); sub.textContent = t('rs_material_sub'); }
+    else if (o.type === 'agree') { title.textContent = t('rs_agree'); body.textContent = t('rs_draw'); sub.textContent = t('rs_agree_sub'); }
+    else { title.textContent = o.headline || t('turn_end'); body.textContent = ''; sub.textContent = ''; }
+    openOverlay('dlgResult');
+  }
+
+  /* ---------- 입력 ---------- */
+  function choosePromo(pr) {
+    var pm = S.promo; S.promo = null;
+    closeOverlay('dlgPromo');
+    if (!pm) return;
+    var m = null, st = stateOf(), ms = CH.legal(st);
+    for (var i = 0; i < ms.length; i++) if (ms[i].f === pm.f && ms[i].t === pm.t && ms[i].pr === pr) { m = ms[i]; break; }
+    if (!m) return;
+    if (S.mode === 'online') submitOnlineMove(m); else doMoveLocal(m);
+  }
+  function onSq(i) {
+    if (!S.board || S.over || S.thinking) return;
+    if (S.mode === 'ai' && S.turn !== S.userSide) return;
+    if (S.mode === 'online') {
+      if (!ON.room || ON.room.status !== 'playing') return;
+      if (ON.pending) return;
+      if (S.turn !== sideSign(ON.mySide)) { toast(t('t_opp_turn')); return; }
+    }
+    var my = S.mode === 'online' ? sideSign(ON.mySide) : S.turn;
+    var p = S.board[i];
+    if (S.sel >= 0) {
+      var hits = [], st = stateOf(), ms = S.legal;
+      for (var k = 0; k < ms.length; k++) if (ms[k].f === S.sel && ms[k].t === i) hits.push(ms[k]);
+      if (hits.length) {
+        if (hits[0].pr) { S.promo = { f: S.sel, t: i }; openOverlay('dlgPromo'); playSound('pick'); return; }
+        if (S.mode === 'online') submitOnlineMove(hits[0]); else doMoveLocal(hits[0]);
+        return;
+      }
+      if (p && (p > 0 ? 1 : -1) === my) { S.sel = (S.sel === i) ? -1 : i; refreshLegal(); render(); playSound('pick'); return; }
+      S.sel = -1; refreshLegal(); render(); return;
+    }
+    if (p && (p > 0 ? 1 : -1) === my) {
+      S.sel = i; refreshLegal(); render(); playSound('pick');
+    } else if (p) toast(t('t_opp_piece'));
+  }
+
+  /* ---------- 오버레이 / 공용 ---------- */
+  var confirmCb = null;
+  function openOverlay(id) { var el = $(id); if (el) el.hidden = false; }
+  function closeOverlay(id) { var el = $(id); if (el) el.hidden = true; }
+  function closeAll() { document.querySelectorAll('.overlay').forEach(function (ov) { ov.hidden = true; }); }
+  function ask(title, body, okText, cb) {
+    $('cfTitle').textContent = title; $('cfBody').textContent = body;
+    $('cfOk').textContent = okText || t('cf_ok');
+    confirmCb = cb; openOverlay('dlgConfirm');
+  }
+  function syncSwitches() {
+    $('swSound').classList.toggle('on', !!S.sound);
+    $('swVib').classList.toggle('on', !!S.vibrate);
+  }
+  function paintLangSeg() {
+    document.querySelectorAll('#segLang button').forEach(function (b) { b.classList.toggle('on', b.dataset.lang === S.lang); });
+  }
+  function paintDraft() {
+    document.querySelectorAll('#segMode button').forEach(function (b) { b.classList.toggle('on', b.dataset.mode === draft.mode); });
+    document.querySelectorAll('#segSide button').forEach(function (b) { b.classList.toggle('on', b.dataset.side === draft.side); });
+    document.querySelectorAll('#segLevel button').forEach(function (b) { b.classList.toggle('on', b.dataset.level === draft.level); });
+    $('fieldSide').hidden = draft.mode !== 'ai';
+    $('fieldLevel').hidden = draft.mode !== 'ai';
+    $('fieldOnlineNote').hidden = draft.mode !== 'online';
+  }
+  function openSetup() { paintDraft(); openOverlay('sheetSetup'); }
+  function paintSettings() {
+    syncSwitches(); paintLangSeg();
+    $('rulesText').innerHTML = t('rules_html');
+  }
+  function startGame() {
+    if (draft.mode === 'online') { closeAll(); openOnlineSheet(); return; }
+    if (S.board && S.moveNo > 0 && !S.over && S.mode !== 'online') {
+      ask(t('cf_new_t'), t('cf_new_b'), t('cf_new_ok'), function () { closeAll(); beginNew(); });
+      return;
+    }
+    closeAll(); beginNew();
+  }
+  function beginNew() {
+    S.mode = draft.mode === 'pvp' ? 'pvp' : 'ai';
+    S.userSide = draft.side === 'b' ? -1 : 1;
+    S.aiSide = -S.userSide;
+    S.level = draft.level === 'normal' ? 'normal' : 'easy';
+    var st = CH.start();
+    S.board = st.b; S.turn = st.turn; S.cast = st.cast; S.ep = st.ep; S.half = st.half; S.full = st.full;
+    S.lastMove = null; S.moveNo = 0; S.moves = []; S.over = null; S.sel = -1; S.legal = []; S.promo = null;
+    S.history = []; S.thinking = false;
+    closeAll();
+    refreshLegal(); render(); updateHud(); save();
+    if (S.mode === 'ai' && S.turn === S.aiSide) maybeAI();
+  }
+  function applyLang() {
+    document.documentElement.lang = S.lang;
+    document.title = t('doc_title');
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function (el) { el.placeholder = t(el.dataset.i18nPh); });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+    var rt = $('rulesText'); if (rt) rt.innerHTML = t('rules_html');
+    paintLangSeg();
+    refreshLegal(); render(); updateHud(); paintOnlineSheet();
+  }
+
+  /* ---------- 온라인 대전 (Firebase Auth + Firestore) ---------- */
+  var AU = { ready: false, online: false, user: null, auth: null, db: null, api: null, busy: false };
+  var ON = {
+    roomId: null, room: null, role: null, mySide: null,
+    unsubRoom: null, unsubLobby: null, pending: false,
+    shownMoveNo: -1, prevStatus: null, shownOffer: null,
+    inviteRoomId: null, joinRoomId: null, waitShown: false, goneHandled: false, skipJoinUntil: 0
+  };
+  var onDraft = { side: 'w' };
+  var ONLINE_BASE = 'https://ainovel.io/chess.html';
+
+  function nickStore() { try { return JSON.parse(lsGet(K.nick, '{}')) || {}; } catch (e) { return {}; } }
+  function setNickStore(uid, name) { var m = nickStore(); m[uid] = name; lsSet(K.nick, JSON.stringify(m)); }
+  function myName() {
+    if (!AU.user) return '';
+    var u = AU.user;
+    if (u.displayName) return String(u.displayName).slice(0, 16);
+    if (!u.isAnonymous && u.email) return String(u.email).split('@')[0].slice(0, 16);
+    var n = nickStore()[u.uid];
+    if (n) return String(n).slice(0, 12);
+    return '익명' + String(u.uid || '').slice(-4);
+  }
+  function isGuestUser() { return !!(AU.user && AU.user.isAnonymous); }
+  function sideLabel(s) { return s === 'w' ? t('white') : t('black'); }
+  function updateTopChip() {
+    var el = $('btnOnline'); if (!el) return;
+    var txt = t('chip_online'), on = false;
+    if (AU.user) {
+      if (ON.roomId && ON.room) { txt = '🌐 ' + (ON.room.title || t('on_title')); on = true; }
+      else txt = '🌐 ' + myName();
+    }
+    if (el.textContent !== txt) el.textContent = txt;
+    el.title = txt;
+    el.classList.toggle('on', on);
+  }
+  window.ChessCloudInit = function (c) {
+    AU.auth = c.auth; AU.db = c.db; AU.api = c.api; AU.online = true; AU.ready = true;
+    try { c.api.onAuthStateChanged(c.auth, function (user) { AU.user = user || null; onAuthChanged(); }); }
+    catch (e) { console.warn('[체스] auth init', e); }
+  };
+  window.ChessCloudFail = function (e) {
+    AU.ready = true; AU.online = false;
+    console.warn('[체스] Firebase 사용 불가:', e && e.message);
+    paintOnlineSheet();
+  };
+  function onAuthChanged() {
+    updateTopChip(); paintOnlineSheet();
+    if (AU.user && ON.inviteRoomId && !ON.roomId) enterRoom(ON.inviteRoomId);
+  }
+  function paintOnlineSheet() {
+    if (!$('sheetOnline')) return;
+    var signed = !!AU.user, notice = $('onNotice'), msg = '';
+    if (!AU.online) msg = AU.ready ? t('on_notice_off') : t('on_notice_conn');
+    else if (ON.inviteRoomId && !signed && !ON.roomId) msg = t('on_notice_invite');
+    notice.hidden = !msg; notice.textContent = msg;
+    $('onGuest').hidden = signed || !AU.online;
+    $('onUser').hidden = !signed || !AU.online;
+    $('onLobby').hidden = !signed || !AU.online;
+    $('btnGoogle').disabled = !AU.online || AU.busy;
+    $('btnNick').disabled = !AU.online || AU.busy;
+    if (signed) {
+      $('onUserName').textContent = myName();
+      $('onNickRow').hidden = !isGuestUser();
+      var inp = $('inpMyNick');
+      if (document.activeElement !== inp) inp.value = nickStore()[AU.user.uid] || '';
+      startLobby();
+    } else stopLobby();
+  }
+  function openOnlineSheet() { paintOnlineSheet(); paintOnDraft(); openOverlay('sheetOnline'); }
+  function startLobby() {
+    if (ON.unsubLobby || !AU.online || !AU.user) return;
+    try {
+      var api = AU.api;
+      var q = api.query(api.collection(AU.db, 'chess_rooms'), api.where('status', '==', 'waiting'), api.limit(40));
+      ON.unsubLobby = api.onSnapshot(q, function (snap) {
+        var now = Date.now(), list = [];
+        snap.forEach(function (ds) {
+          var r = ds.data();
+          if (now - (r.createdAt || 0) > 24 * 3600 * 1000) return;
+          list.push({ id: ds.id, d: r });
+        });
+        list.sort(function (a, b) { return (b.d.createdAt || 0) - (a.d.createdAt || 0); });
+        renderLobbyRooms(list);
+      }, function (err) {
+        console.warn('[체스] lobby error', err && err.code);
+        $('onRooms').innerHTML = '<div class="empty">' + escHtml(t('on_loading')) + ' ' + escHtml((err && err.code) || '') + '</div>';
+        stopLobby();
+      });
+    } catch (e) { console.warn(e); }
+  }
+  function stopLobby() {
+    if (ON.unsubLobby) { try { ON.unsubLobby(); } catch (e) { } ON.unsubLobby = null; }
+  }
+  function timeAgo(ts) {
+    if (!ts) return '';
+    var s = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+    if (s < 60) return t('ago_now');
+    if (s < 3600) return t('ago_m', Math.floor(s / 60));
+    if (s < 86400) return t('ago_h', Math.floor(s / 3600));
+    return t('ago_d', Math.floor(s / 86400));
+  }
+  function renderLobbyRooms(list) {
+    var box = $('onRooms');
+    $('onRoomCount').textContent = list.length ? '(' + list.length + ')' : '';
+    if (!list.length) { box.innerHTML = '<div class="empty">' + escHtml(t('on_empty')) + '</div>'; return; }
+    var uid = AU.user ? AU.user.uid : '', html = '';
+    list.forEach(function (it) {
+      var r = it.d, mine = r.hostUid === uid;
+      var sideTxt = r.hostSide === 'w' ? t('on_host_w') : t('on_host_b');
+      html += '<div class="roomitem">' +
+        '<div class="ri-main">' +
+          '<div class="ri-title">' + escHtml(r.title || 'chess') + (mine ? ' <span class="mine">' + escHtml(t('on_mine')) + '</span>' : '') + '</div>' +
+          '<div class="ri-sub">' + escHtml(r.hostName || '?') + ' · ' + escHtml(sideTxt) + ' · ' + escHtml(timeAgo(r.createdAt)) + '</div>' +
+        '</div>' +
+        '<button type="button" class="btn ' + (mine ? 'ghost' : 'primary') + ' ri-btn" data-join="' + escHtml(it.id) + '">' + escHtml(mine ? t('on_enter') : t('on_join_btn')) + '</button>' +
+      '</div>';
+    });
+    box.innerHTML = html;
+  }
+  function paintOnDraft() {
+    document.querySelectorAll('#segOnSide button').forEach(function (b) { b.classList.toggle('on', b.dataset.oside === onDraft.side); });
+  }
+  function genRoomId() {
+    var chars = 'abcdefghjkmnpqrstuvwxyz23456789', out = '';
+    try {
+      var arr = new Uint8Array(7); crypto.getRandomValues(arr);
+      for (var i = 0; i < 7; i++) out += chars[arr[i] % chars.length];
+    } catch (e) { for (var k = 0; k < 7; k++) out += chars[Math.floor(Math.random() * chars.length)]; }
+    return 'ch' + out;
+  }
+  function fbErrText(err) {
+    var c = (err && err.code) || '';
+    if (c === 'permission-denied') return t('err_perm');
+    if (c === 'unavailable') return t('err_net');
+    if (c === 'not-found') return t('t_room_not_found');
+    return (err && err.message) ? String(err.message) : t('err_gen');
+  }
+  function roomState(d) {
+    return { b: Int8Array.from(d.board), turn: d.turn === 'b' ? -1 : 1, cast: d.cast | 0, ep: typeof d.ep === 'number' ? d.ep : -1, half: d.half | 0, full: d.full | 0 || 1 };
+  }
+
+  function createRoom() {
+    if (!AU.online || !AU.user) { toast(AU.online ? t('t_login_first') : t('t_offline')); return; }
+    if (AU.busy) return; AU.busy = true;
+    $('btnCreate').disabled = true;
+    var title = ($('inpTitle').value || '').trim().slice(0, 24) || (myName() + ' · ' + t('doc_title'));
+    var roomId = genRoomId();
+    var st = CH.start();
+    var data = {
+      title: title, hostUid: AU.user.uid, hostName: myName(), hostSide: onDraft.side,
+      guestUid: null, guestName: null,
+      board: Array.from(st.b), turn: 'w', cast: st.cast, ep: -1, half: 0, full: 1,
+      lastMove: null, moveNo: 0, moves: [],
+      status: 'waiting', winner: null, over: null, drawOffer: null, createdAt: Date.now()
+    };
+    AU.api.setDoc(AU.api.doc(AU.db, 'chess_rooms', roomId), data).then(function () {
+      AU.busy = false; $('btnCreate').disabled = false;
+      $('inpTitle').value = '';
+      closeOverlay('sheetOnline');
+      enterRoom(roomId);
+    }).catch(function (err) {
+      AU.busy = false; $('btnCreate').disabled = false;
+      toast(t('t_create_fail') + fbErrText(err));
+    });
+  }
+  function enterRoom(roomId) {
+    if (!AU.online || !AU.user) { ON.inviteRoomId = roomId; paintOnlineSheet(); openOverlay('sheetOnline'); return; }
+    detachRoom();
+    ON.roomId = roomId; ON.room = null; ON.role = null; ON.mySide = null;
+    ON.shownMoveNo = -1; ON.prevStatus = null; ON.shownOffer = null;
+    ON.pending = false; ON.waitShown = false; ON.goneHandled = false;
+    ON.inviteRoomId = null; ON.joinRoomId = null;
+    updateUrlRoom(roomId);
+    S.mode = 'online';
+    try {
+      ON.unsubRoom = AU.api.onSnapshot(AU.api.doc(AU.db, 'chess_rooms', roomId), function (snap) {
+        if (!snap.exists()) { onRoomGone(); return; }
+        onRoomDoc(snap.data());
+      }, function (err) { toast(fbErrText(err)); leaveRoomLocal(true); });
+    } catch (e) { toast(t('err_gen')); leaveRoomLocal(true); }
+  }
+  function detachRoom() { if (ON.unsubRoom) { try { ON.unsubRoom(); } catch (e) { } ON.unsubRoom = null; } }
+  function updateUrlRoom(id) {
+    try {
+      var u = new URL(location.href);
+      if (id) u.searchParams.set('room', id); else u.searchParams.delete('room');
+      history.replaceState(null, '', u.pathname + (u.search || '') + (u.hash || ''));
+    } catch (e) { }
+  }
+  function onRoomDoc(d) {
+    var uid = AU.user ? AU.user.uid : '';
+    if (d.hostUid === uid) { ON.role = 'host'; ON.mySide = d.hostSide; }
+    else if (d.guestUid === uid) { ON.role = 'guest'; ON.mySide = d.hostSide === 'w' ? 'b' : 'w'; }
+    else if (d.status === 'waiting' && !d.guestUid) {
+      if (Date.now() < (ON.skipJoinUntil || 0)) return;
+      showJoinDialog(ON.roomId, d); return;
+    } else { toast(t('t_room_started')); leaveRoomLocal(true); return; }
+    ON.skipJoinUntil = 0;
+    closeOverlay('dlgJoin'); closeOverlay('sheetOnline');
+    S.mode = 'online';
+    applyRoom(d);
+  }
+  function showJoinDialog(roomId, d) {
+    ON.joinRoomId = roomId;
+    closeOverlay('sheetOnline');
+    $('jnText').textContent = '「' + (d.title || 'chess') + '」 — ' + (d.hostName || '?') + ' · ' + sideLabel(d.hostSide);
+    openOverlay('dlgJoin');
+  }
+  function applyRoom(d) {
+    var prevBoard = S.board, prevMoveNo = ON.shownMoveNo, prevStatus = ON.prevStatus;
+    var uid = AU.user ? AU.user.uid : '';
+    if (d.hostUid === uid) { ON.role = 'host'; ON.mySide = d.hostSide; }
+    else if (d.guestUid === uid) { ON.role = 'guest'; ON.mySide = d.hostSide === 'w' ? 'b' : 'w'; }
+    ON.room = d; ON.shownMoveNo = d.moveNo | 0; ON.prevStatus = d.status; ON.pending = false;
+    if (!Array.isArray(d.board) || d.board.length !== 64) return;
+
+    S.board = Int8Array.from(d.board);
+    S.turn = d.turn === 'b' ? -1 : 1;
+    S.cast = d.cast | 0; S.ep = typeof d.ep === 'number' ? d.ep : -1;
+    S.half = d.half | 0; S.full = d.full | 0 || 1;
+    S.lastMove = (d.lastMove && typeof d.lastMove.from === 'number') ? { f: d.lastMove.from, t: d.lastMove.to } : null;
+    S.moveNo = d.moveNo | 0;
+    S.moves = Array.isArray(d.moves) ? d.moves.slice() : [];
+    S.over = d.over || null;
+    S.sel = -1; S.legal = []; S.thinking = false; S.history = []; S.promo = null;
+
+    if (prevMoveNo >= 0 && d.status === 'playing' && (d.moveNo | 0) > prevMoveNo && d.lastMove && prevBoard) {
+      var to = d.lastMove.to, fr = d.lastMove.from;
+      var wasCap = prevBoard[to] !== 0;
+      if (!wasCap) { var mp = prevBoard[fr]; var ap = mp > 0 ? mp : -mp; if (ap === 1 && (to & 7) !== (fr & 7)) wasCap = true; }
+      playSound(wasCap ? 'capture' : 'move'); vibrate(wasCap ? 18 : 8);
+      if (CH.inCheck(S.board, S.turn)) { playSound('check'); }
+    }
+    refreshLegal(); render(); updateHud();
+
+    if (d.status === 'waiting') {
+      if (ON.role === 'host' && !ON.waitShown) { ON.waitShown = true; openRoomSheet(); }
+    } else ON.waitShown = false;
+
+    if (d.status === 'playing' && prevStatus === 'waiting') {
+      closeOverlay('sheetRoom');
+      if (ON.role === 'host') toast(t('t_started_host', d.guestName || '…'));
+      else toast(t('t_started_guest', d.hostName || '…', sideLabel(ON.mySide)));
+    } else if (d.status === 'playing' && prevStatus === null && ON.role === 'guest') {
+      toast(t('t_started_guest', d.hostName || '…', sideLabel(ON.mySide)));
+    }
+    if (d.status === 'over' && prevStatus !== 'over') { playSound('win'); setTimeout(showResult, 60); }
+    if (d.status !== 'over' && prevStatus === 'over') closeOverlay('dlgResult');
+
+    // 무승부 제안
+    if (d.status === 'playing' && d.drawOffer && d.drawOffer !== ON.mySide) {
+      if (ON.shownOffer !== d.drawOffer + ':' + (d.moveNo | 0)) {
+        ON.shownOffer = d.drawOffer + ':' + (d.moveNo | 0);
+        openOverlay('dlgDraw');
+      }
+    } else if (d.drawOffer !== ON.shownOffer && !d.drawOffer) {
+      if (ON.shownOffer && d.status === 'playing' && prevStatus === 'playing') toast(t('t_offer_declined'));
+      ON.shownOffer = null;
+    }
+  }
+  function updateOnlineLabels() {
+    var on = S.mode === 'online' && !!ON.roomId;
+    $('btnUndo').hidden = on;
+    $('btnDraw').hidden = !on;
+    $('btnResign').hidden = !on;
+    $('btnLeave').hidden = !on;
+    $('btnSet').hidden = on;
+    var label = on ? ((ON.room && ON.room.status === 'waiting') ? t('btn_invite') : t('btn_new')) : t('btn_new');
+    if ($('btnNew').textContent !== label) $('btnNew').textContent = label;
+    updateTopChip();
+  }
+
+  /* ----- 수 두기 / 무승부 / 기권 / 새 판 / 나가기 (트랜잭션) ----- */
+  function submitOnlineMove(m) {
+    if (!AU.online || !ON.roomId || ON.pending) return;
+    if (!ON.room || ON.room.status !== 'playing') return;
+    ON.pending = true; S.sel = -1; S.legal = []; render(); updateHud();
+    var api = AU.api, uid = AU.user.uid;
+    var ref = api.doc(AU.db, 'chess_rooms', ON.roomId);
+    api.runTransaction(AU.db, function (tx) {
+      return tx.get(ref).then(function (snap) {
+        if (!snap.exists()) throw new Error(t('t_room_gone'));
+        var d = snap.data();
+        if (d.status !== 'playing') throw new Error(t('t_not_playing'));
+        if (d.hostUid !== uid && d.guestUid !== uid) throw new Error(t('t_not_member'));
+        var me = d.hostUid === uid ? d.hostSide : (d.hostSide === 'w' ? 'b' : 'w');
+        var st = roomState(d);
+        if (st.turn !== sideSign(me)) throw new Error(t('t_opp_turn'));
+        var ms = CH.legal(st), mv = null;
+        for (var i = 0; i < ms.length; i++) {
+          if (ms[i].f === m.f && ms[i].t === m.t && (ms[i].pr === 0 || ms[i].pr === m.pr)) { mv = ms[i]; break; }
+        }
+        if (!mv) throw new Error(t('t_illegal'));
+        var notation = CH.san(st, mv);
+        var ns = CH.apply(st, mv);
+        var upd = {
+          board: Array.from(ns.b), turn: ns.turn === 1 ? 'w' : 'b', cast: ns.cast, ep: ns.ep, half: ns.half, full: ns.full,
+          lastMove: { from: mv.f, to: mv.t }, moveNo: (d.moveNo | 0) + 1, moves: (d.moves || []).concat([notation]),
+          drawOffer: null
+        };
+        var stt = CH.status(ns);
+        if (stt.over) {
+          upd.status = 'over';
+          if (stt.type === 'mate') { upd.winner = stt.winner === 1 ? 'w' : 'b'; upd.over = { type: 'mate', winner: upd.winner, headline: t('rs_mate') }; }
+          else { upd.winner = 'd'; upd.over = { type: stt.type, winner: 0, headline: stt.type === 'stalemate' ? t('rs_stalemate') : (stt.type === 'fifty' ? t('rs_fifty') : t('rs_material')) }; }
+        }
+        tx.update(ref, upd);
+      });
+    }).then(function () {
+      setTimeout(function () { ON.pending = false; refreshLegal(); updateHud(); }, 1200);
+    }).catch(function (err) {
+      ON.pending = false;
+      toast(fbErrText(err) + ' — ' + t('t_retry'));
+      refreshLegal(); updateHud(); render();
+    });
+  }
+
+  function onlineResign() {
+    if (!AU.online || !ON.roomId || !ON.room || ON.room.status !== 'playing') return;
+    var api = AU.api, uid = AU.user.uid, ref = api.doc(AU.db, 'chess_rooms', ON.roomId);
+    api.runTransaction(AU.db, function (tx) {
+      return tx.get(ref).then(function (snap) {
+        if (!snap.exists()) throw new Error(t('t_room_gone'));
+        var d = snap.data();
+        if (d.status !== 'playing') throw new Error(t('t_not_playing'));
+        if (d.hostUid !== uid && d.guestUid !== uid) throw new Error(t('t_not_member'));
+        var me = d.hostUid === uid ? d.hostSide : (d.hostSide === 'w' ? 'b' : 'w');
+        var win = me === 'w' ? 'b' : 'w';
+        tx.update(ref, { status: 'over', winner: win, drawOffer: null, over: { type: 'resign', winner: win, by: me, headline: t('rs_resign') } });
+      });
+    }).catch(function (err) { toast(fbErrText(err)); });
+  }
+
+  function doDrawTx(mode) {
+    var api = AU.api, uid = AU.user.uid, ref = api.doc(AU.db, 'chess_rooms', ON.roomId);
+    api.runTransaction(AU.db, function (tx) {
+      return tx.get(ref).then(function (snap) {
+        if (!snap.exists()) throw new Error(t('t_room_gone'));
+        var d = snap.data();
+        if (d.status !== 'playing') throw new Error(t('t_not_playing'));
+        if (d.hostUid !== uid && d.guestUid !== uid) throw new Error(t('t_not_member'));
+        var me = d.hostUid === uid ? d.hostSide : (d.hostSide === 'w' ? 'b' : 'w');
+        if (mode === 'accept') {
+          if (!d.drawOffer || d.drawOffer === me) throw new Error(t('t_illegal'));
+          tx.update(ref, { status: 'over', winner: 'd', drawOffer: null, over: { type: 'agree', winner: 0, headline: t('rs_agree') } });
+        } else if (mode === 'decline') {
+          tx.update(ref, { drawOffer: null });
+        } else {
+          if (d.drawOffer === me) throw new Error(t('t_illegal'));
+          tx.update(ref, { drawOffer: me });
+        }
+      });
+    }).then(function () {
+      if (mode === 'offer') toast(t('t_offer_sent'));
+      if (mode === 'accept') toast(t('t_draw_accept'));
+    }).catch(function (err) { toast(fbErrText(err)); });
+  }
+
+  function onlineNewGame() {
+    if (!ON.roomId || !ON.room) return;
+    if (ON.role !== 'host') { toast(t('t_host_only')); return; }
+    if (ON.room.status === 'waiting') { openRoomSheet(); return; }
+    ask(t('cf_again_t'), t('cf_again_b'), t('cf_again_ok'), function () {
+      var api = AU.api, uid = AU.user.uid, ref = api.doc(AU.db, 'chess_rooms', ON.roomId);
+      api.runTransaction(AU.db, function (tx) {
+        return tx.get(ref).then(function (snap) {
+          if (!snap.exists()) throw new Error(t('t_room_gone'));
+          var d = snap.data();
+          if (d.hostUid !== uid) throw new Error(t('t_host_only'));
+          var st = CH.start();
+          tx.update(ref, {
+            board: Array.from(st.b), turn: 'w', cast: st.cast, ep: -1, half: 0, full: 1,
+            lastMove: null, moveNo: 0, moves: [], drawOffer: null,
+            status: d.guestUid ? 'playing' : 'waiting', winner: null, over: null
+          });
+        });
+      }).catch(function (err) { toast(fbErrText(err)); });
+    });
+  }
+  function leaveOnlineRoom() {
+    if (!ON.roomId || !AU.user) { leaveRoomLocal(false); return; }
+    var api = AU.api, uid = AU.user.uid, ref = api.doc(AU.db, 'chess_rooms', ON.roomId);
+    if (ON.role === 'host') {
+      detachRoom();
+      api.deleteDoc(ref).then(function () { leaveRoomLocal(false); toast(t('t_room_closed')); })
+        .catch(function (err) { toast(fbErrText(err)); leaveRoomLocal(true); });
+    } else {
+      api.runTransaction(AU.db, function (tx) {
+        return tx.get(ref).then(function (snap) {
+          if (!snap.exists()) return;
+          var d = snap.data();
+          if (d.guestUid !== uid) return;
+          var st = CH.start();
+          tx.update(ref, {
+            guestUid: null, guestName: null, status: 'waiting',
+            board: Array.from(st.b), turn: 'w', cast: st.cast, ep: -1, half: 0, full: 1,
+            lastMove: null, moveNo: 0, moves: [], winner: null, over: null, drawOffer: null
+          });
+        });
+      }).then(function () { leaveRoomLocal(false); toast(t('t_left_room')); })
+        .catch(function (err) { toast(fbErrText(err)); });
+    }
+  }
+  function leaveRoomLocal(silent) {
+    detachRoom();
+    ON.roomId = null; ON.room = null; ON.role = null; ON.mySide = null;
+    ON.pending = false; ON.waitShown = false; ON.shownMoveNo = -1; ON.prevStatus = null; ON.shownOffer = null;
+    ON.joinRoomId = null; ON.inviteRoomId = null;
+    closeOverlay('sheetRoom'); closeOverlay('dlgJoin'); closeOverlay('dlgResult'); closeOverlay('dlgDraw'); closeOverlay('sheetOnline');
+    updateUrlRoom(null);
+    if (S.mode === 'online') S.mode = 'pvp';
+    var st = CH.start();
+    S.board = st.b; S.turn = st.turn; S.cast = st.cast; S.ep = st.ep; S.half = st.half; S.full = st.full;
+    S.lastMove = null; S.moveNo = 0; S.moves = []; S.over = null; S.sel = -1; S.legal = []; S.history = []; S.thinking = false;
+    if (!silent) { refreshLegal(); render(); }
+    updateHud(); paintOnlineSheet();
+  }
+  function onRoomGone() {
+    if (ON.goneHandled) return;
+    ON.goneHandled = true;
+    var wasGuest = ON.role === 'guest';
+    leaveRoomLocal(true);
+    refreshLegal(); render();
+    toast(wasGuest ? t('t_host_closed') : t('t_room_gone_t'));
+  }
+  function joinFromList(id) { if (ON.roomId === id) { closeOverlay('sheetOnline'); return; } joinRoomById(id); }
+  function joinFromCode() {
+    var raw = ($('inpCode').value || '').trim();
+    if (!raw) { toast(t('t_code_ph')); return; }
+    var id = raw, m = raw.match(/[?&]room=([A-Za-z0-9_-]+)/);
+    if (m) id = m[1];
+    if (!/^[A-Za-z0-9_-]{3,40}$/.test(id)) { toast(t('t_bad_code')); return; }
+    joinRoomById(id);
+  }
+  function joinRoomById(roomId) {
+    if (!AU.online || !AU.user) { toast(t('t_login_first')); return; }
+    if (ON.pending) return;
+    ON.pending = true;
+    var api = AU.api, uid = AU.user.uid, nm = myName();
+    var ref = api.doc(AU.db, 'chess_rooms', roomId);
+    api.runTransaction(AU.db, function (tx) {
+      return tx.get(ref).then(function (snap) {
+        if (!snap.exists()) throw new Error(t('t_room_not_found'));
+        var d = snap.data();
+        if (d.hostUid === uid) return;
+        if (d.status !== 'waiting' || d.guestUid) throw new Error(t('t_room_started'));
+        tx.update(ref, { guestUid: uid, guestName: nm, status: 'playing' });
+      });
+    }).then(function () {
+      ON.pending = false;
+      ON.skipJoinUntil = Date.now() + 4000;
+      closeOverlay('dlgJoin'); closeOverlay('sheetOnline');
+      enterRoom(roomId);
+    }).catch(function (err) { ON.pending = false; toast(fbErrText(err)); });
+  }
+
+  /* ----- 방 정보 / 초대 링크 ----- */
+  function inviteLink() { return ONLINE_BASE + '?room=' + encodeURIComponent(ON.roomId || ''); }
+  function openRoomSheet() {
+    if (!ON.room) { openOnlineSheet(); return; }
+    var d = ON.room, waiting = d.status === 'waiting', playing = d.status === 'playing';
+    $('rmTitle').textContent = d.title || 'chess';
+    $('rmStatus').textContent = waiting ? t('rm_waiting') : (playing ? t('rm_playing', sideLabel(sideLetter(S.turn))) : (d.over && d.over.headline ? d.over.headline : t('rm_over')));
+    var wName = d.hostSide === 'w' ? d.hostName : d.guestName;
+    var bName = d.hostSide === 'b' ? d.hostName : d.guestName;
+    $('rmPlayers').innerHTML =
+      '<div class="plrow"><span><span class="sdot w"></span>' + escHtml(t('white')) + ' · ' + escHtml(t('side_w_s')) + '</span><span>' + escHtml(wName || '…') + (ON.mySide === 'w' ? escHtml(t('rm_me')) : '') + '</span></div>' +
+      '<div class="plrow"><span><span class="sdot b"></span>' + escHtml(t('black')) + ' · ' + escHtml(t('side_b_s')) + '</span><span>' + escHtml(bName || '…') + (ON.mySide === 'b' ? escHtml(t('rm_me')) : '') + '</span></div>';
+    $('rmInviteBox').hidden = !waiting;
+    $('rmLink').value = waiting ? inviteLink() : '';
+    $('rmCode').textContent = waiting ? (ON.roomId || '') : '';
+    $('rmHint').textContent = waiting ? t('rm_hint_wait') : (ON.role === 'guest' ? t('rm_hint_guest') : t('rm_hint_host'));
+    $('btnRoomLeave').textContent = ON.role === 'host' ? t('rm_leave_host') : t('rm_leave_guest');
+    openOverlay('sheetRoom');
+  }
+  function copyInviteLink() {
+    var txt = $('rmLink').value; if (!txt) return;
+    var done = function () { toast(t('t_invite_copied')); };
+    var fail = function () {
+      try { $('rmLink').focus(); $('rmLink').select(); document.execCommand('copy'); done(); }
+      catch (e) { toast(t('t_copy_fail')); }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(fail);
+    else fail();
+  }
+
+  /* ----- 로그인 ----- */
+  function googleLogin() {
+    if (!AU.online) { toast(t('t_offline')); return; }
+    if (AU.busy) return;
+    AU.busy = true; paintOnlineSheet();
+    try {
+      var provider = new AU.api.GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
+      AU.api.signInWithPopup(AU.auth, provider).then(function () { toast(t('t_google_ok')); })
+        .catch(function (err) {
+          var c = (err && err.code) || '';
+          if (c === 'auth/popup-closed-by-user' || c === 'auth/cancelled-popup-request') toast(t('t_popup_closed'));
+          else if (c === 'auth/unauthorized-domain') toast(t('t_unauth_domain'));
+          else if (c === 'auth/operation-not-allowed') toast(t('t_google_not_cfg'));
+          else if (c === 'auth/popup-blocked') toast(t('t_popup_blocked'));
+          else if (c === 'auth/network-request-failed') toast(t('t_net_fail'));
+          else toast(t('t_google_fail') + (c ? ' (' + c + ')' : ''));
+        }).then(function () { AU.busy = false; paintOnlineSheet(); });
+    } catch (e) { AU.busy = false; toast(t('t_google_fail')); }
+  }
+  function nickLogin() {
+    if (!AU.online) { toast(t('t_offline')); return; }
+    if (AU.busy) return;
+    var nick = ($('inpNick').value || '').trim();
+    if (nick.length < 1 || nick.length > 12) { toast(t('t_nick_len')); return; }
+    AU.busy = true; paintOnlineSheet();
+    AU.api.signInAnonymously(AU.auth).then(function (cred) {
+      var u = cred && cred.user;
+      if (u) setNickStore(u.uid, nick);
+      $('inpNick').value = '';
+      toast(t('t_nick_start', nick));
+    }).catch(function (err) {
+      var c = (err && err.code) || '';
+      if (c === 'auth/operation-not-allowed') toast(t('t_anon_not_cfg'));
+      else toast(t('t_login_fail') + (c ? ' (' + c + ')' : ''));
+    }).then(function () { AU.busy = false; paintOnlineSheet(); });
+  }
+  function saveMyNick() {
+    if (!AU.user) return;
+    var nick = ($('inpMyNick').value || '').trim();
+    if (nick.length < 1 || nick.length > 12) { toast(t('t_nick_len')); return; }
+    setNickStore(AU.user.uid, nick);
+    $('onUserName').textContent = myName(); updateTopChip();
+    toast(t('t_nick_saved', nick));
+  }
+  function logout() {
+    if (!AU.online) return;
+    if (ON.roomId) { toast(t('t_leave_first')); return; }
+    AU.api.signOut(AU.auth).then(function () { toast(t('t_logged_out')); })
+      .catch(function () { toast(t('t_logout_fail')); });
+  }
+
+  function bindOnline() {
+    $('btnOnline').addEventListener('click', function () { if (S.mode === 'online' && ON.roomId) openRoomSheet(); else openOnlineSheet(); });
+    $('btnTopSet').addEventListener('click', function () { paintSettings(); openOverlay('sheetSet'); });
+    $('btnResign').addEventListener('click', function () { ask(t('cf_resign_t'), t('cf_resign_b'), t('cf_resign_ok'), onlineResign); });
+    $('btnDraw').addEventListener('click', function () {
+      if (!ON.room || ON.room.status !== 'playing') return;
+      if (ON.room.drawOffer && ON.room.drawOffer !== ON.mySide) doDrawTx('accept');
+      else if (ON.room.drawOffer === ON.mySide) toast(t('t_offer_sent'));
+      else doDrawTx('offer');
+    });
+    $('btnLeave').addEventListener('click', function () {
+      ask(t('cf_leave_t'), ON.role === 'host' ? t('cf_leave_b_host') : t('cf_leave_b_guest'), t('cf_leave_ok'), leaveOnlineRoom);
+    });
+    $('btnRoomLeave').addEventListener('click', function () {
+      ask(t('cf_leave_t'), ON.role === 'host' ? t('cf_leave_b_host') : t('cf_leave_b_guest'), t('cf_leave_ok'), leaveOnlineRoom);
+    });
+    $('btnGoogle').addEventListener('click', googleLogin);
+    $('btnNick').addEventListener('click', nickLogin);
+    $('btnLogout').addEventListener('click', logout);
+    $('btnSaveNick').addEventListener('click', saveMyNick);
+    $('btnCreate').addEventListener('click', createRoom);
+    $('btnCode').addEventListener('click', joinFromCode);
+    $('btnCopyLink').addEventListener('click', copyInviteLink);
+    $('segOnSide').addEventListener('click', function (ev) {
+      var b = ev.target.closest('button[data-oside]'); if (!b) return;
+      onDraft.side = b.dataset.oside === 'b' ? 'b' : 'w';
+      paintOnDraft(); playSound('pick');
+    });
+    $('onRooms').addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-join]'); if (!b) return;
+      joinFromList(b.dataset.join);
+    });
+    $('jnOk').addEventListener('click', function () { joinRoomById(ON.joinRoomId); });
+    $('jnCancel').addEventListener('click', function () { ON.joinRoomId = null; closeOverlay('dlgJoin'); leaveRoomLocal(true); });
+    $('drAccept').addEventListener('click', function () { closeOverlay('dlgDraw'); doDrawTx('accept'); });
+    $('drDecline').addEventListener('click', function () {
+      closeOverlay('dlgDraw');
+      ask(t('cf_decline_t'), t('cf_decline_b'), t('cf_decline_ok'), function () { doDrawTx('decline'); });
+    });
+    $('inpNick').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') nickLogin(); });
+    $('inpCode').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') joinFromCode(); });
+  }
+
+  /* ---------- 이벤트 바인딩 ---------- */
+  function bind() {
+    $('btnUndo').addEventListener('click', undo);
+    $('btnNew').addEventListener('click', function () { if (S.mode === 'online') { onlineNewGame(); return; } openSetup(); });
+    $('btnSet').addEventListener('click', function () { paintSettings(); openOverlay('sheetSet'); });
+    $('segMode').addEventListener('click', function (ev) {
+      var b = ev.target.closest('button[data-mode]'); if (!b) return;
+      draft.mode = b.dataset.mode; paintDraft(); playSound('pick');
+    });
+    $('segSide').addEventListener('click', function (ev) {
+      var b = ev.target.closest('button[data-side]'); if (!b) return;
+      draft.side = b.dataset.side === 'b' ? 'b' : 'w'; paintDraft(); playSound('pick');
+    });
+    $('segLevel').addEventListener('click', function (ev) {
+      var b = ev.target.closest('button[data-level]'); if (!b) return;
+      draft.level = b.dataset.level === 'normal' ? 'normal' : 'easy'; paintDraft(); playSound('pick');
+    });
+    $('segLang').addEventListener('click', function (ev) {
+      var b = ev.target.closest('button[data-lang]'); if (!b) return;
+      S.lang = b.dataset.lang === 'en' ? 'en' : 'ko';
+      saveSettings(); applyLang(); paintSettings();
+    });
+    $('btnStart').addEventListener('click', startGame);
+    $('promoRow').addEventListener('click', function (ev) {
+      var b = ev.target.closest('button[data-promo]'); if (!b) return;
+      choosePromo(+b.dataset.promo);
+    });
+    $('rsUndo').addEventListener('click', function () { closeOverlay('dlgResult'); undo(); });
+    $('rsAgain').addEventListener('click', function () { closeOverlay('dlgResult'); if (S.mode === 'online') onlineNewGame(); else openSetup(); });
+    $('rsClose').addEventListener('click', function () { closeOverlay('dlgResult'); });
+    $('cfCancel').addEventListener('click', function () { confirmCb = null; closeOverlay('dlgConfirm'); });
+    $('cfOk').addEventListener('click', function () {
+      var cb = confirmCb; confirmCb = null; closeOverlay('dlgConfirm');
+      if (cb) cb();
+    });
+    document.querySelectorAll('[data-close]').forEach(function (b) {
+      b.addEventListener('click', function () { closeOverlay(b.dataset.close); });
+    });
+    document.querySelectorAll('.overlay').forEach(function (ov) {
+      ov.addEventListener('click', function (ev) {
+        if (ev.target !== ov) return;
+        if (ov.id === 'dlgPromo') { S.promo = null; }
+        if (ov.id === 'dlgDraw') return;
+        ov.hidden = true;
+      });
+    });
+    $('swSound').addEventListener('click', function () { S.sound = !S.sound; syncSwitches(); saveSettings(); if (S.sound) playSound('pick'); });
+    $('swVib').addEventListener('click', function () { S.vibrate = !S.vibrate; syncSwitches(); saveSettings(); if (S.vibrate) vibrate(12); });
+    $('btnReset').addEventListener('click', function () {
+      ask(t('cf_reset_t'), t('cf_reset_b'), t('cf_reset_ok'), function () {
+        lsDel(K.state);
+        S.sound = true; S.vibrate = true; S.level = 'easy'; saveSettings(); syncSwitches();
+        closeOverlay('sheetSet');
+        draft.mode = 'pvp'; draft.side = 'w'; draft.level = 'easy'; beginNew();
+      });
+    });
+    $('squares').addEventListener('click', function (ev) {
+      var b = ev.target.closest('.sq'); if (!b) return;
+      onSq(+b.dataset.i);
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') { S.promo = null; closeAll(); }
+    });
+    bindOnline();
+    var rt = null;
+    function relayout() { if (rt) clearTimeout(rt); rt = setTimeout(fit, 60); }
+    window.addEventListener('resize', relayout);
+    window.addEventListener('orientationchange', relayout);
+    if (window.ResizeObserver) new ResizeObserver(function () { fit(); }).observe($('boardArea'));
+  }
+
+  /* ---------- 시작 ---------- */
+  loadSettings();
+  buildBoard();
+  bind();
+  $('swSound').classList.toggle('on', S.sound);
+  $('swVib').classList.toggle('on', S.vibrate);
+
+  var roomParam = null;
+  try { roomParam = new URLSearchParams(location.search).get('room'); } catch (e) { roomParam = null; }
+  if (roomParam) ON.inviteRoomId = roomParam;
+
+  var restored = roomParam ? false : load();
+  if (!S.board) { var st0 = CH.start(); S.board = st0.b; S.turn = st0.turn; S.cast = st0.cast; }
+  if (restored) {
+    draft.mode = S.mode === 'pvp' ? 'pvp' : 'ai'; draft.side = S.userSide === -1 ? 'b' : 'w'; draft.level = S.level;
+  } else if (!roomParam) {
+    S.mode = 'ai'; S.userSide = 1; S.aiSide = -1; S.level = 'easy';
+    draft.mode = 'ai'; draft.side = 'w'; draft.level = 'easy';
+    var st1 = CH.start();
+    S.board = st1.b; S.turn = st1.turn; S.cast = st1.cast; S.ep = st1.ep; S.half = 0; S.full = 1;
+  }
+  applyLang();
+  fit();
+  refreshLegal(); render(); updateHud();
+  if (restored) {
+    if (S.mode === 'ai' && S.turn === S.aiSide && !S.over) maybeAI();
+  } else if (roomParam) {
+    paintOnDraft(); paintOnlineSheet();
+    setTimeout(function () { paintOnlineSheet(); openOverlay('sheetOnline'); }, 120);
+  } else {
+    setTimeout(openSetup, 260);
+  }
+  setTimeout(function () { if (!AU.online) { AU.ready = true; paintOnlineSheet(); } }, 6000);
+  requestAnimationFrame(function () { fit(); });
+})();
+</script>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import { getAuth, signInAnonymously, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import { getFirestore, collection, doc, query, where, limit, onSnapshot, setDoc, updateDoc, deleteDoc, runTransaction } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+const firebaseConfig = {
+  apiKey: "AIzaSyB7pyTzjT2nksTJ0WvN8-ttPeBDT7lXsnI",
+  authDomain: "ai-novel-garden.firebaseapp.com",
+  projectId: "ai-novel-garden",
+  storageBucket: "ai-novel-garden.firebasestorage.app",
+  messagingSenderId: "1004051898897",
+  appId: "1:1004051898897:web:adddb486ec11a09d3407b0"
+};
+try {
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  if (typeof window.ChessCloudInit === 'function') {
+    window.ChessCloudInit({
+      auth: auth, db: db,
+      api: { signInAnonymously, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut, collection, doc, query, where, limit, onSnapshot, setDoc, updateDoc, deleteDoc, runTransaction }
+    });
+  }
+} catch (e) {
+  if (typeof window.ChessCloudFail === 'function') window.ChessCloudFail(e);
+  console.warn('[체스] Firebase init error:', e && e.message);
+}
+</script>
+</body>
+</html>
