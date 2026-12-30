@@ -881,7 +881,7 @@
 
   /* ---------- 확대 / 이동 ---------- */
   var Z = { z: 1, tx: 0, ty: 0 };
-  var PTR = { pts: {}, moved: false, sx: 0, sy: 0, stx: 0, sty: 0, suppress: false, pinch: null };
+  var PTR = { pts: {}, moved: false, multi: false, sx: 0, sy: 0, stx: 0, sty: 0, suppress: false, pinch: null, handledAt: 0 };
   function boardSize() { return $('boardWrap').clientWidth || 1; }
   function applyZoom() {
     $('board').style.transform = 'translate(' + Z.tx.toFixed(1) + 'px,' + Z.ty.toFixed(1) + 'px) scale(' + Z.z.toFixed(3) + ')';
@@ -916,6 +916,23 @@
       zoomAt(ev.clientX - r.left - S0 / 2, ev.clientY - r.top - S0 / 2, nz);
     }, { passive: false });
 
+    /* 클릭 지점의 바둑판 좌표(0~100%)를 교차점으로 환산 — 확대/축소·CSS 변형과 무관하게 동작 */
+    function spotFromPoint(cx, cy) {
+      var board = $('board'); if (!board) return -1;
+      var r = board.getBoundingClientRect();
+      if (!r.width || !r.height) return -1;
+      var px = (cx - r.left) / r.width * 100;
+      var py = (cy - r.top) / r.height * 100;
+      var st = 92 / 18;
+      var c = Math.round((px - 4) / st), rr = Math.round((py - 4) / st);
+      if (c < 0 || c >= N || rr < 0 || rr >= N) return -1;
+      var gx = 4 + c * st, gy = 4 + rr * st;
+      var dx = (px - gx) * r.width / 100, dy = (py - gy) * r.height / 100;
+      /* 교차점 간격의 약 58%까지는 살짝 빗나가도 인정 (판 가장자리 바깥 여유 포함) */
+      var tol = (Math.min(r.width, r.height) / 100) * st * 0.58;
+      if (dx * dx + dy * dy > tol * tol) return -1;
+      return rr * N + c;
+    }
     wrap.addEventListener('pointerdown', function (ev) {
       if (ev.pointerType === 'mouse' && ev.button !== 0) return;
       PTR.pts[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
@@ -924,9 +941,9 @@
         var a = PTR.pts[ids[0]], b = PTR.pts[ids[1]];
         var dx = a.x - b.x, dy = a.y - b.y;
         PTR.pinch = { d: Math.sqrt(dx * dx + dy * dy) || 1, z: Z.z, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 };
-        PTR.moved = true;
+        PTR.moved = true; PTR.multi = true;
       } else if (ids.length === 1) {
-        PTR.moved = false; PTR.sx = ev.clientX; PTR.sy = ev.clientY;
+        PTR.moved = false; PTR.multi = false; PTR.sx = ev.clientX; PTR.sy = ev.clientY;
         PTR.stx = Z.tx; PTR.sty = Z.ty;
       }
       try { wrap.setPointerCapture(ev.pointerId); } catch (e) { }
@@ -957,11 +974,19 @@
       }
     });
     function up(ev) {
+      var had = !!PTR.pts[ev.pointerId];
       delete PTR.pts[ev.pointerId];
       var ids = Object.keys(PTR.pts);
       if (ids.length < 2) PTR.pinch = null;
-      if (PTR.moved) { PTR.suppress = true; setTimeout(function () { PTR.suppress = false; }, 60); }
-      PTR.moved = ids.length > 0 ? PTR.moved : false;
+      var wasMoved = PTR.moved || PTR.multi;
+      /* setPointerCapture 때문에 click 이벤트는 wrap에서 발생한다(교차점 버튼이 타깃이 아님).
+         그래서 pointerup 지점의 좌표로 직접 교차점을 찾아 착수한다. */
+      if (ev.type === 'pointerup' && had && !wasMoved && ids.length === 0) {
+        var idx = spotFromPoint(ev.clientX, ev.clientY);
+        if (idx >= 0) { PTR.handledAt = Date.now(); onSpot(idx); }
+      }
+      if (wasMoved) { PTR.suppress = true; setTimeout(function () { PTR.suppress = false; }, 60); }
+      if (ids.length === 0) { PTR.moved = false; PTR.multi = false; }
     }
     wrap.addEventListener('pointerup', up);
     wrap.addEventListener('pointercancel', up);
@@ -2056,6 +2081,8 @@
 
     var layer = $('layer');
     layer.addEventListener('click', function (ev) {
+      /* 포인터 조작은 pointerup에서 이미 처리했다 — 여기서는 키보드/보조기술 클릭만 받는다 */
+      if (ev.detail > 0 && PTR.handledAt && Date.now() - PTR.handledAt < 600) { PTR.handledAt = 0; return; }
       var b = ev.target.closest('.spot'); if (!b) return;
       onSpot(+b.dataset.i);
     });

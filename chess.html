@@ -56,9 +56,10 @@
     box-shadow:0 4px 12px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,226,180,.13);
   }
   .side{display:flex;align-items:center;gap:5px;flex:0 0 auto;min-width:58px}
-  .side .king{font-size:21px;line-height:1;font-family:'DejaVu Sans','Segoe UI Symbol','Noto Sans Symbols 2','Apple Symbols',sans-serif}
-  .side.white .king{color:#fffaf0;text-shadow:0 0 2px #3a2a1a,1px 1px 0 #4a3420}
-  .side.black .king{color:#1d130b;text-shadow:0 0 2px rgba(255,236,200,.55)}
+  .side .king{display:block;width:24px;height:24px;flex:0 0 auto}
+  .side .king svg,.capgroup .who svg,.promo-row button svg{display:block;width:100%;height:100%;fill:var(--pc-fill);stroke:var(--pc-line);stroke-width:4.2;stroke-linejoin:round;stroke-linecap:round;overflow:visible}
+  .side.white .king{--pc-fill:#fffaf0;--pc-line:#241609;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
+  .side.black .king{--pc-fill:#1d130b;--pc-line:#d9b784;filter:drop-shadow(0 0 2px rgba(255,236,200,.35))}
   .side .pt{font-size:13px;color:#e9d5b1;white-space:nowrap}
   .side.black{justify-content:flex-end}
   .mid{flex:1 1 auto;min-width:0;text-align:center}
@@ -87,12 +88,15 @@
     position:absolute;width:12.5%;height:12.5%;padding:0;margin:0;border:0;
     -webkit-appearance:none;appearance:none;cursor:pointer;
     display:grid;place-items:center;overflow:hidden;
+    --pc-fill:#1c1209;--pc-line:#0a0603;
   }
   .sq.l{background:var(--lt)}
   .sq.d{background:var(--dk)}
-  .sq .pc{position:relative;z-index:2;font-size:1.02em;line-height:1;pointer-events:none;transform:translateY(-3%)}
-  .sq.w .pc{color:#fffdf6;text-shadow:0 1px 0 #2a1c10,1px 0 0 #2a1c10,-1px 0 0 #2a1c10,0 -1px 0 #2a1c10,0 2px 3px rgba(0,0,0,.35)}
-  .sq.b .pc{color:#23160c;text-shadow:0 1px 0 rgba(255,238,206,.35),0 2px 3px rgba(0,0,0,.3)}
+  .sq.w{--pc-fill:#fffaf0;--pc-line:#241609}
+  .sq .pc{position:relative;z-index:2;display:block;width:92%;height:92%;line-height:0;pointer-events:none}
+  .sq .pc svg{display:block;width:100%;height:100%;fill:var(--pc-fill);stroke:var(--pc-line);stroke-width:4.2;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 2px 1.5px rgba(0,0,0,.38))}
+  .sq.w .pc svg{stroke-width:4.6}
+  .sq.b .pc svg{filter:drop-shadow(0 1px 1.2px rgba(0,0,0,.35)) drop-shadow(0 0 .6px rgba(255,236,200,.35))}
   .sq .cf,.sq .cr{position:absolute;z-index:3;font-family:'Pretendard',sans-serif;font-size:9px;font-weight:700;opacity:.62;line-height:1;pointer-events:none}
   .sq .cf{right:3px;bottom:2px}
   .sq .cr{left:3px;top:2px}
@@ -105,17 +109,19 @@
   .sq.chk{background:radial-gradient(circle,rgba(220,40,30,.85) 0%,rgba(190,30,20,.55) 60%,transparent 100%),var(--dk)}
   .sq.l.chk{background:radial-gradient(circle,rgba(220,40,30,.85) 0%,rgba(190,30,20,.55) 60%,transparent 100%),var(--lt)}
   .sq .pc.pop{animation:pop .18s ease-out}
-  @keyframes pop{from{transform:translateY(-3%) scale(.8);opacity:.4}to{transform:translateY(-3%) scale(1);opacity:1}}
+  @keyframes pop{from{transform:scale(.8);opacity:.4}to{transform:scale(1);opacity:1}}
 
   /* ---------- 잡힌 기물 ---------- */
   #capBar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px;height:24px;max-width:100%}
   .capgroup{display:flex;align-items:center;gap:3px;min-width:0;overflow:hidden}
-  .capgroup .who{font-size:13px;line-height:1;opacity:.9;font-family:'DejaVu Sans','Segoe UI Symbol','Noto Sans Symbols 2',sans-serif}
-  .capgroup.wk .who{color:#fffaf0}
-  .capgroup.bk .who{color:#b9a587}
-  .capchips{display:flex;gap:1px;flex-wrap:nowrap;overflow:hidden;font-size:15px;line-height:1;font-family:'DejaVu Sans','Segoe UI Symbol','Noto Sans Symbols 2',sans-serif}
-  .capgroup.wk .capchips{color:#1d130b;text-shadow:0 0 2px rgba(255,236,200,.5)}
-  .capgroup.bk .capchips{color:#fffaf0;text-shadow:0 0 1px #2a1c10,1px 1px 0 #2a1c10}
+  .capgroup .who{display:block;width:17px;height:17px;flex:0 0 auto;--pc-fill:#fffaf0;--pc-line:#241609}
+  .capgroup.wk .who{--pc-fill:#fffaf0;--pc-line:#241609}
+  .capgroup.bk .who{--pc-fill:#1d130b;--pc-line:#d9b784}
+  .capchips{display:flex;align-items:center;gap:1px;flex-wrap:nowrap;overflow:hidden;line-height:0}
+  .capchips .ci{display:block;width:19px;height:19px;flex:0 0 auto;line-height:0}
+  .capchips .ci svg{display:block;width:100%;height:100%;fill:var(--pc-fill);stroke:var(--pc-line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;overflow:visible}
+  .capgroup.wk .ci{--pc-fill:#1c1209;--pc-line:#d9b784}
+  .capgroup.bk .ci{--pc-fill:#fffaf0;--pc-line:#241609}
   .capnone{font-size:11px;color:#7d6a55}
 
   /* ---------- 하단 컨트롤 ---------- */
@@ -197,10 +203,10 @@
 
   .promo-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 16px 14px}
   .promo-row button{
-    min-height:58px;border-radius:14px;border:1px solid rgba(214,170,104,.3);
-    background:linear-gradient(180deg,#5a3a1d,#382211);color:#fff3da;
-    font-size:34px;line-height:1;cursor:pointer;display:grid;place-items:center;
-    font-family:'DejaVu Sans','Segoe UI Symbol','Noto Sans Symbols 2',sans-serif;
+    min-height:62px;border-radius:14px;border:1px solid rgba(214,170,104,.3);
+    background:linear-gradient(180deg,#5a3a1d,#382211);
+    padding:8px;cursor:pointer;display:grid;place-items:center;
+    --pc-fill:#fffaf0;--pc-line:#241609;
   }
   .promo-row button:active{transform:translateY(1px)}
 
@@ -299,6 +305,47 @@
 </style>
 </head>
 <body>
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <symbol id="cp-pawn" viewBox="0 0 100 100">
+      <circle cx="50" cy="25" r="15"/>
+      <path d="M34 43 H66 L62 53 H38 Z"/>
+      <path d="M38 53 H62 C62 67 70 76 76 84 H24 C30 76 38 67 38 53 Z"/>
+      <rect x="16" y="84" width="68" height="11" rx="5"/>
+    </symbol>
+    <symbol id="cp-knight" viewBox="0 0 100 100">
+      <path d="M34 84 C34 70 38 60 48 52 L40 46 L32 58 L22 46 C24 32 36 22 52 20 L50 10 L62 8 C62 14 64 19 68 24 C78 34 80 52 76 68 C74 76 72 80 70 84 Z"/>
+      <rect x="16" y="84" width="68" height="11" rx="5"/>
+      <path d="M57 26 C62 33 64 42 63 52" fill="none"/>
+      <circle cx="44" cy="37" r="2.8" stroke="none" fill="var(--pc-line)"/>
+    </symbol>
+    <symbol id="cp-bishop" viewBox="0 0 100 100">
+      <circle cx="50" cy="13" r="7"/>
+      <path d="M50 20 C64 30 70 44 66 56 C62 66 50 70 50 70 C50 70 38 66 34 56 C30 44 36 30 50 20 Z"/>
+      <path d="M50 31 V46 M42 39 H58" fill="none"/>
+      <rect x="31" y="65" width="38" height="9" rx="3"/>
+      <path d="M36 74 H64 C68 80 74 82 78 84 H22 C26 82 32 80 36 74 Z"/>
+      <rect x="16" y="84" width="68" height="11" rx="5"/>
+    </symbol>
+    <symbol id="cp-rook" viewBox="0 0 100 100">
+      <path d="M22 14 H36 V24 H44 V14 H56 V24 H64 V14 H78 V34 H71 V54 H29 V34 H22 Z"/>
+      <path d="M30 54 H70 L74 84 H26 Z"/>
+      <rect x="16" y="84" width="68" height="11" rx="5"/>
+    </symbol>
+    <symbol id="cp-queen" viewBox="0 0 100 100">
+      <circle cx="20" cy="30" r="6"/><circle cx="36" cy="18" r="6"/><circle cx="50" cy="10" r="6.5"/><circle cx="64" cy="18" r="6"/><circle cx="80" cy="30" r="6"/>
+      <path d="M20 32 L26 64 H74 L80 32 L68 52 L60 22 L50 16 L40 22 L32 52 Z"/>
+      <rect x="24" y="62" width="52" height="8" rx="3"/>
+      <path d="M28 70 H72 C74 78 78 82 84 84 H16 C22 82 26 78 28 70 Z"/>
+      <rect x="14" y="84" width="72" height="11" rx="5"/>
+    </symbol>
+    <symbol id="cp-king" viewBox="0 0 100 100">
+      <path d="M45 6 H55 V14 H63 V24 H55 V32 H45 V24 H37 V14 H45 Z"/>
+      <path d="M50 30 C64 30 74 40 76 52 C68 48 60 50 58 56 C66 62 68 74 64 84 H36 C32 74 34 62 42 56 C40 50 32 48 24 52 C26 40 36 30 50 30 Z"/>
+      <rect x="16" y="84" width="68" height="11" rx="5"/>
+    </symbol>
+  </defs>
+</svg>
 <div id="app">
 
   <div id="topbar">
@@ -310,12 +357,12 @@
   </div>
 
   <header id="hud">
-    <div class="side black"><span class="pt" id="advBlack"></span><span class="king">♚</span></div>
+    <div class="side black"><span class="pt" id="advBlack"></span><span class="king"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#cp-king"/></svg></span></div>
     <div class="mid">
       <div class="turn-pill w" id="turnPill">백 차례</div>
       <div id="modeLine">1인 대전 · 입문 AI</div>
     </div>
-    <div class="side white"><span class="king">♔</span><span class="pt" id="advWhite"></span></div>
+    <div class="side white"><span class="king"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#cp-king"/></svg></span><span class="pt" id="advWhite"></span></div>
   </header>
 
   <div id="boardArea">
@@ -325,8 +372,8 @@
       </div>
     </div>
     <div id="capBar">
-      <div class="capgroup wk"><span class="who">♔</span><span class="capchips" id="capByWhite"></span></div>
-      <div class="capgroup bk"><span class="capchips" id="capByBlack"></span><span class="who">♚</span></div>
+      <div class="capgroup wk"><span class="who"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#cp-king"/></svg></span><span class="capchips" id="capByWhite"></span></div>
+      <div class="capgroup bk"><span class="capchips" id="capByBlack"></span><span class="who"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#cp-king"/></svg></span></div>
     </div>
   </div>
 
@@ -393,10 +440,10 @@
       <p class="sub" data-i18n="promo_sub">폰이 끝 줄에 닿았습니다. 어떤 기물로 바꿀까요?</p>
     </div>
     <div class="promo-row" id="promoRow">
-      <button type="button" data-promo="5" aria-label="Queen">♛</button>
-      <button type="button" data-promo="4" aria-label="Rook">♜</button>
-      <button type="button" data-promo="3" aria-label="Bishop">♝</button>
-      <button type="button" data-promo="2" aria-label="Knight">♞</button>
+      <button type="button" data-promo="5" aria-label="Queen"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#cp-queen"/></svg></button>
+      <button type="button" data-promo="4" aria-label="Rook"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#cp-rook"/></svg></button>
+      <button type="button" data-promo="3" aria-label="Bishop"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#cp-bishop"/></svg></button>
+      <button type="button" data-promo="2" aria-label="Knight"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#cp-knight"/></svg></button>
     </div>
   </div>
 </div>
@@ -1007,6 +1054,10 @@
   }
 
   var GLY = ['', '♟', '♞', '♝', '♜', '♛', '♚'];
+  var PIECE_ID = ['', 'pawn', 'knight', 'bishop', 'rook', 'queen', 'king'];
+  function pieceIconHtml(name) {
+    return '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#cp-' + name + '"/></svg>';
+  }
   var FILES = 'abcdefgh';
   var S = {
     board: null, turn: 1, cast: 15, ep: -1, half: 0, full: 1,
@@ -1123,8 +1174,11 @@
       if (i === chk) cl += ' chk';
       if (el.className !== cl) el.className = cl;
       var glyphEl = el.querySelector('.pc');
-      var g = p ? GLY[p > 0 ? p : -p] : '';
-      if (glyphEl.textContent !== g) glyphEl.textContent = g;
+      var g = p ? PIECE_ID[p > 0 ? p : -p] : '';
+      if (glyphEl.dataset.g !== g) {
+        glyphEl.dataset.g = g;
+        glyphEl.innerHTML = g ? pieceIconHtml(g) : '';
+      }
     }
     notesPanel();
   }
@@ -1177,11 +1231,11 @@
     var v = [0, 1, 3, 3, 5, 9, 0];
     for (var a = 1; a <= 5; a++) {
       var missB = Math.max(0, init[a] - cntN[a]), missW = Math.max(0, init[a] - cnt[a]);
-      for (var k = 0; k < missB; k++) { byW += GLY[a]; wScore += v[a]; }
-      for (var k2 = 0; k2 < missW; k2++) { byB += GLY[a]; bScore += v[a]; }
+      for (var k = 0; k < missB; k++) { byW += '<i class="ci">' + pieceIconHtml(PIECE_ID[a]) + '</i>'; wScore += v[a]; }
+      for (var k2 = 0; k2 < missW; k2++) { byB += '<i class="ci">' + pieceIconHtml(PIECE_ID[a]) + '</i>'; bScore += v[a]; }
     }
-    $('capByWhite').innerHTML = byW ? escHtml(byW) : '<span class="capnone">—</span>';
-    $('capByBlack').innerHTML = byB ? escHtml(byB) : '<span class="capnone">—</span>';
+    $('capByWhite').innerHTML = byW || '<span class="capnone">—</span>';
+    $('capByBlack').innerHTML = byB || '<span class="capnone">—</span>';
     $('advWhite').textContent = wScore > bScore ? t('adv_fmt', wScore - bScore) : '';
     $('advBlack').textContent = bScore > wScore ? t('adv_fmt', bScore - wScore) : '';
   }
