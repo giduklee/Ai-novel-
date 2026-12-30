@@ -69,6 +69,7 @@
   .ov-best{font-size:calc(var(--s)*11); color:#ffe08a; letter-spacing:.06em;}
   .ov-guide{margin:calc(var(--s)*2) 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:calc(var(--s)*3.5); font-size:calc(var(--s)*10.2); line-height:1.35; color:#c6d0ec;}
   .ov-guide li{padding:calc(var(--s)*4) calc(var(--s)*9); border-radius:calc(var(--s)*8); background:rgba(20,26,48,.74); border:1px solid rgba(90,110,170,.28);}
+  .ov-ctrl{margin:0; max-width:96%; padding:calc(var(--s)*6) calc(var(--s)*11); border-radius:calc(var(--s)*9); font-size:calc(var(--s)*10.2); font-weight:800; line-height:1.4; color:#ffffff; background:linear-gradient(180deg, rgba(79,216,255,.28), rgba(138,125,255,.2)); border:1px solid var(--acc); box-shadow:0 0 calc(var(--s)*14) var(--glow); word-break:keep-all;}
   .ov-btn{margin-top:calc(var(--s)*3); font-family:inherit; font-weight:900; font-size:calc(var(--s)*13.5); color:#06121c; background:linear-gradient(180deg,#ffffff, var(--acc) 58%, var(--acc2)); border:none; border-radius:999px; padding:calc(var(--s)*9) calc(var(--s)*26); cursor:pointer; box-shadow:0 0 calc(var(--s)*18) var(--glow), 0 calc(var(--s)*3) 0 rgba(0,0,0,.45); letter-spacing:.02em;}
   .ov-btn:active{transform:translateY(1px);}
   .ov-btn.ghost{background:rgba(20,26,48,.86); color:#dbe4ff; border:1px solid var(--line); box-shadow:none; font-size:calc(var(--s)*11.5); padding:calc(var(--s)*6.5) calc(var(--s)*17); margin-top:0;}
@@ -82,17 +83,34 @@
   .ov-btns{display:flex; flex-direction:column; gap:calc(var(--s)*6); align-items:center; margin-top:calc(var(--s)*2);}
   @media (max-height:600px){ .ov-guide{display:none;} }
 
-  /* ---------- 터치 컨트롤 ---------- */
-  #controls{flex:0 0 auto; display:flex; align-items:center; justify-content:center; gap:clamp(26px, 12vw, 90px); padding:4px 12px calc(8px + env(safe-area-inset-bottom, 0px)); height:146px;}
+  /* ---------- 터치 컨트롤 (+ 화살표·버튼 옆 설명 라벨) ---------- */
+  #controls{flex:0 0 auto; display:flex; align-items:center; justify-content:center; gap:clamp(10px, 4vw, 48px); padding:2px 8px calc(8px + env(safe-area-inset-bottom, 0px));}
+  .padwrap{position:relative; flex:0 0 auto; padding:17px 38px;}
   .dpad{display:grid; grid-template-columns:repeat(3, 42px); grid-template-rows:repeat(3, 42px); gap:4px; touch-action:none;}
   .pbtn{display:flex; align-items:center; justify-content:center; font-size:14px; color:#dfe8ff; background:linear-gradient(180deg,#232a46,#121729); border:1px solid #36406a; border-bottom-width:3px; border-radius:12px; font-family:inherit; cursor:pointer; touch-action:none; padding:0;}
   .pbtn:active,.pbtn.dn{background:linear-gradient(180deg,var(--acc),var(--acc2)); color:#08111d; border-color:#fff; transform:translateY(1px);}
   .pbtn.up{grid-area:1/2;} .pbtn.left{grid-area:2/1;} .pbtn.right{grid-area:2/3;} .pbtn.down{grid-area:3/2;}
-  body[data-g="star"] .pbtn.up, body[data-g="star"] .pbtn.down{visibility:hidden;}
+  body[data-g="star"] .pbtn.up, body[data-g="star"] .pbtn.down,
+  body[data-g="star"] .c-up, body[data-g="star"] .c-down{visibility:hidden;}
+  .clbl{position:absolute; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:800; line-height:1.12; color:#d3def8; white-space:nowrap; pointer-events:none; text-align:center; letter-spacing:-.01em;}
+  .clbl i{font-style:normal; font-weight:700; font-size:8.4px; color:#93a5d2;}
+  .clbl.side{flex-direction:column; gap:1px; width:38px;}
+  .c-left{left:0; top:50%; transform:translateY(-50%);}
+  .c-right{right:0; top:50%; transform:translateY(-50%);}
+  .c-up{left:50%; top:0; transform:translateX(-50%); gap:3px;}
+  .c-down{left:50%; bottom:0; transform:translateX(-50%); gap:3px;}
+  .actwrap{position:relative; flex:0 0 auto; display:flex; flex-direction:column; align-items:center; gap:5px;}
+  .clbl.actlbl{position:static; flex-direction:column; gap:1px;}
   .abtn{width:82px; height:82px; border-radius:50%; font-family:inherit; font-weight:900; font-size:15px; letter-spacing:.03em; color:#0a1018; background:radial-gradient(circle at 35% 30%, #ffffff, var(--acc) 46%, var(--acc2) 100%); border:3px solid rgba(255,255,255,.72); box-shadow:0 0 24px var(--glow), 0 6px 0 rgba(0,0,0,.5); cursor:pointer; touch-action:none;}
   .abtn:active,.abtn.dn{transform:translateY(2px); box-shadow:0 0 30px var(--glow), 0 2px 0 rgba(0,0,0,.5);}
+  @media (max-width:430px){
+    .clbl{font-size:9.2px;}
+    .clbl i{font-size:7.8px;}
+    .padwrap{padding:15px 34px;}
+    .clbl.side{width:34px;}
+  }
   @media (max-height:640px){
-    #controls{height:128px; padding-top:2px;}
+    .padwrap{padding:15px 36px;}
     .dpad{grid-template-columns:repeat(3, 37px); grid-template-rows:repeat(3, 37px);}
     .abtn{width:72px; height:72px;}
   }
@@ -126,13 +144,22 @@
 </main>
 
 <div id="controls">
-  <div class="dpad">
-    <button type="button" class="pbtn up" data-k="up" data-i18n-aria="dp_up">▲</button>
-    <button type="button" class="pbtn left" data-k="left" data-i18n-aria="dp_left">◀</button>
-    <button type="button" class="pbtn right" data-k="right" data-i18n-aria="dp_right">▶</button>
-    <button type="button" class="pbtn down" data-k="down" data-i18n-aria="dp_down">▼</button>
+  <div class="padwrap">
+    <div class="dpad" role="group" aria-label="Direction">
+      <button type="button" class="pbtn up" data-k="up" data-i18n-aria="dp_up">▲</button>
+      <button type="button" class="pbtn left" data-k="left" data-i18n-aria="dp_left">◀</button>
+      <button type="button" class="pbtn right" data-k="right" data-i18n-aria="dp_right">▶</button>
+      <button type="button" class="pbtn down" data-k="down" data-i18n-aria="dp_down">▼</button>
+    </div>
+    <span class="clbl c-up"><b data-i18n="lbl_up">위·사다리</b><i>(W/↑)</i></span>
+    <span class="clbl c-down"><b data-i18n="lbl_down">아래</b><i>(S/↓)</i></span>
+    <span class="clbl side c-left"><b data-i18n="lbl_left">왼쪽</b><i>(A/←)</i></span>
+    <span class="clbl side c-right"><b data-i18n="lbl_right">오른쪽</b><i>(D/→)</i></span>
   </div>
-  <button type="button" class="abtn" id="btnAct" data-k="act">발사</button>
+  <div class="actwrap">
+    <button type="button" class="abtn" id="btnAct" data-k="act">발사</button>
+    <span class="clbl actlbl"><b id="lblActTxt" data-i18n="lbl_fire">발사 FIRE</b><i>(Space)</i></span>
+  </div>
 </div>
 
 <script>
@@ -182,6 +209,9 @@ tab_star: '🚀 별빛 편대', tab_pantry: '🐿️ 다람쥐 창고', tab_towe
 mute: '소리 끄기', unmute: '소리 켜기', pause: '일시정지',
 act_fire: '발사', act_jump: '점프',
 dp_left: '왼쪽', dp_right: '오른쪽', dp_up: '위', dp_down: '아래',
+lbl_left: '왼쪽', lbl_right: '오른쪽', lbl_up: '위·사다리', lbl_down: '아래', lbl_fire: '발사 FIRE', lbl_jump: '점프 JUMP',
+ctrl_star: '🎮 화면 버튼 클릭 또는 키보드 — ◀ ▶ 이동 (A·D / ←→) · 발사 (Space)',
+ctrl_plat: '🎮 화면 버튼 클릭 또는 키보드 — ◀ ▶ 이동 · ▲ ▼ 사다리 · 점프 (Space)',
 kicker: '추억의 오락실 · ORIGINAL 3',
 start: '▶ 시작하기', resume: '▶ 계속하기', restart: '↺ 처음부터', again: '🔁 다시하기',
 paused_title: '⏸ 일시정지', paused_sub: 'P 또는 버튼을 누르면 계속',
@@ -215,6 +245,9 @@ tab_star: '🚀 Star Squadron', tab_pantry: '🐿️ Acorn Pantry', tab_tower: '
 mute: 'Mute', unmute: 'Unmute', pause: 'Pause',
 act_fire: 'FIRE', act_jump: 'JUMP',
 dp_left: 'Left', dp_right: 'Right', dp_up: 'Up', dp_down: 'Down',
+lbl_left: 'Left', lbl_right: 'Right', lbl_up: 'Up·Ladder', lbl_down: 'Down', lbl_fire: 'FIRE', lbl_jump: 'JUMP',
+ctrl_star: '🎮 Click the buttons or use keys — ◀ ▶ move (A·D / ←→) · FIRE (Space)',
+ctrl_plat: '🎮 Click the buttons or use keys — ◀ ▶ move · ▲ ▼ ladder · JUMP (Space)',
 kicker: 'RETRO ARCADE · 3 ORIGINALS',
 start: '▶ Play', resume: '▶ Resume', restart: '↺ Restart', again: '🔁 Play Again',
 paused_title: '⏸ Paused', paused_sub: 'Press P or tap Resume to continue',
@@ -249,6 +282,13 @@ if (d && d[k] != null) return d[k];
 if (STR.ko[k] != null) return STR.ko[k];
 return k;
 }
+function updateCtrlLabels(){
+var fire = GAME === 'star';
+var ab = document.getElementById('btnAct');
+if (ab){ ab.textContent = t(fire ? 'act_fire' : 'act_jump'); ab.setAttribute('aria-label', ab.textContent); }
+var lt = document.getElementById('lblActTxt');
+if (lt){ var kk = fire ? 'lbl_fire' : 'lbl_jump'; lt.setAttribute('data-i18n', kk); lt.textContent = t(kk); }
+}
 function applyI18n(){
 document.documentElement.lang = lang;
 document.title = t('doc_title');
@@ -261,9 +301,7 @@ for (var k = 0; k < ti.length; k++) ti[k].setAttribute('title', t(ti[k].getAttri
 var lb = document.getElementById('langBtn');
 lb.textContent = lang === 'ko' ? 'EN' : '한';
 updateSoundBtn();
-var ab = document.getElementById('btnAct');
-ab.textContent = t(GAME === 'star' ? 'act_fire' : 'act_jump');
-ab.setAttribute('aria-label', ab.textContent);
+updateCtrlLabels();
 if (state === 'menu' || state === 'paused' || state === 'over') showOverlay(state);
 }
 
@@ -363,16 +401,23 @@ frameEl.style.setProperty('--s', (w / W) + 'px');
 ============================================================ */
 var keys = {};
 var touch = { left:false, right:false, up:false, down:false, act:false };
+var tapQ = { left:false, right:false, up:false, down:false, act:false };
+var tapUntil = { left:0, right:0, up:0, down:0 };
+var TAP_MS = 130;
 var KEYMAP = { ArrowLeft:'left', KeyA:'left', ArrowRight:'right', KeyD:'right', ArrowUp:'up', KeyW:'up', ArrowDown:'down', KeyS:'down', Space:'act' };
 
 function snap(){
-return {
-left: !!(keys.left || touch.left),
-right: !!(keys.right || touch.right),
-up: !!(keys.up || touch.up),
-down: !!(keys.down || touch.down),
-act: !!(keys.act || touch.act)
+/* 빠른 클릭(pointerdown→pointerup이 같은 프레임 안)도 한 번은 반영: tapQ(1프레임) + 방향키는 130ms 짧은 유지 */
+var now = performance.now();
+var s = {
+left: !!(keys.left || touch.left || tapQ.left || tapUntil.left > now),
+right: !!(keys.right || touch.right || tapQ.right || tapUntil.right > now),
+up: !!(keys.up || touch.up || tapQ.up || tapUntil.up > now),
+down: !!(keys.down || touch.down || tapQ.down || tapUntil.down > now),
+act: !!(keys.act || touch.act || tapQ.act)
 };
+tapQ.left = tapQ.right = tapQ.up = tapQ.down = tapQ.act = false;
+return s;
 }
 var prevSnap = { left:false, right:false, up:false, down:false, act:false };
 
@@ -398,6 +443,10 @@ if (k) keys[k] = false;
 });
 window.addEventListener('blur', function(){
 for (var k in keys) keys[k] = false;
+for (var k2 in touch) touch[k2] = false;
+tapUntil.left = tapUntil.right = tapUntil.up = tapUntil.down = 0;
+var dns = document.querySelectorAll('.pbtn.dn,.abtn.dn');
+for (var di = 0; di < dns.length; di++) dns[di].classList.remove('dn');
 if (state === 'playing') togglePause();
 });
 document.addEventListener('visibilitychange', function(){
@@ -410,10 +459,12 @@ for (var i = 0; i < btns.length; i++){
 (function(btn){
 var k = btn.getAttribute('data-k');
 function dn(e){
-e.preventDefault();
+if (e.cancelable) e.preventDefault();
 Snd.init();
 if (state === 'menu' || state === 'over'){ if (k === 'act'){ startRun(); } }
 touch[k] = true;
+tapQ[k] = true;
+if (k !== 'act') tapUntil[k] = performance.now() + TAP_MS;
 btn.classList.add('dn');
 }
 function up(e){
@@ -424,6 +475,7 @@ btn.addEventListener('pointerdown', dn);
 btn.addEventListener('pointerup', up);
 btn.addEventListener('pointercancel', up);
 btn.addEventListener('pointerleave', up);
+btn.addEventListener('lostpointercapture', up);
 btn.addEventListener('contextmenu', function(e){ e.preventDefault(); });
 })(btns[i]);
 }
@@ -915,7 +967,7 @@ if (introT > 0 && state === 'playing') drawIntro(c, t('wave') + ' ' + stage);
 }
 
 return {
-id:'star', hiKey:'arcade.star.hi', emoji:'🚀',
+id:'star', hiKey:'arcade.star.hi', emoji:'🚀', ctrlKey:'ctrl_star',
 keyName:'star_name', keySub:'star_sub',
 guideKeys:['star_g1', 'star_g2', 'star_g3', 'star_g4'],
 get hi(){ return hi; }, set hi(v){ hi = v; },
@@ -946,7 +998,7 @@ floors:[ { y:120, segs:[[0, 360]] }, { y:235, segs:[[0, 190], [230, 360]] }, { y
 ladders:[ { x:300, top:120, bot:235 }, { x:90, top:235, bot:350 }, { x:250, top:350, bot:465 } ],
 acorns:[ [60, 465], [200, 465], [300, 465], [60, 350], [200, 350], [60, 235], [150, 235], [320, 235] ],
 golden:[80, 120],
-thorns:[ { x:250, y:235, w:28 }, { x:260, y:350, w:36 }, { x:130, y:465, w:32 } ],
+thorns:[ { x:130, y:465, w:32 }, { x:20, y:350, w:24 }, { x:340, y:350, w:24 }, { x:180, y:120, w:28 } ],
 enemies:[ { x:200, y:350, x0:170, x1:225, speed:52, kind:0 }, { x:300, y:465, x0:275, x1:340, speed:46, kind:1 }, { x:140, y:235, x0:115, x1:180, speed:50, kind:0 } ],
 start:[36, 465]
 },
@@ -956,7 +1008,7 @@ floors:[ { y:120, segs:[[0, 140], [180, 360]] }, { y:235, segs:[[0, 360]] }, { y
 ladders:[ { x:320, top:120, bot:235 }, { x:60, top:235, bot:350 }, { x:220, top:350, bot:465 }, { x:320, top:235, bot:350 } ],
 acorns:[ [60, 465], [100, 465], [280, 465], [40, 350], [160, 350], [330, 350], [40, 235], [180, 235], [300, 235], [60, 120] ],
 golden:[300, 120],
-thorns:[ { x:325, y:465, w:28 }, { x:100, y:350, w:32 }, { x:230, y:235, w:30 }, { x:220, y:120, w:28 } ],
+thorns:[ { x:340, y:465, w:26 }, { x:230, y:235, w:28 }, { x:220, y:120, w:28 } ],
 enemies:[ { x:150, y:350, x0:100, x1:195, speed:54, kind:0 }, { x:200, y:235, x0:100, x1:290, speed:48, kind:1 }, { x:230, y:120, x0:190, x1:270, speed:58, kind:0 }, { x:300, y:465, x0:250, x1:340, speed:50, kind:0 } ],
 start:[30, 465]
 },
@@ -966,7 +1018,7 @@ floors:[ { y:120, segs:[[0, 360]] }, { y:235, segs:[[0, 100], [140, 220], [260, 
 ladders:[ { x:310, top:120, bot:235 }, { x:80, top:235, bot:350 }, { x:280, top:350, bot:465 }, { x:300, top:235, bot:350 } ],
 acorns:[ [60, 465], [180, 465], [320, 465], [60, 350], [120, 350], [310, 350], [40, 235], [200, 235], [330, 235], [60, 120], [180, 120] ],
 golden:[320, 120],
-thorns:[ { x:120, y:465, w:30 }, { x:240, y:350, w:32 }, { x:160, y:235, w:26 }, { x:130, y:120, w:30 } ],
+thorns:[ { x:125, y:465, w:28 }, { x:152, y:235, w:22 }, { x:120, y:120, w:28 } ],
 enemies:[ { x:230, y:350, x0:210, x1:255, speed:56, kind:1 }, { x:220, y:465, x0:190, x1:250, speed:50, kind:0 }, { x:250, y:120, x0:215, x1:285, speed:56, kind:0 } ],
 start:[36, 465]
 }
@@ -1061,7 +1113,7 @@ if (inp.up) dy -= 1;
 if (inp.down) dy += 1;
 if (dy !== 0) moving = true;
 py += dy * cspd * dt;
-if (py <= l.top){ py = l.top; climb = null; onGround = true; }
+if (py <= l.top){ py = l.top; climb = null; onGround = true; invuln = Math.max(invuln, 0.35); }
 else if (py >= l.bot){ py = l.bot; climb = null; onGround = true; }
 if (inp.actP){ climb = null; onGround = false; vy = -250; }
 } else {
@@ -1400,7 +1452,7 @@ if (introT > 0 && state === 'playing') drawIntro(c, t('stage') + ' ' + stage + '
 }
 
 return {
-id:'pantry', hiKey:'arcade.pantry.hi', emoji:'🐿️',
+id:'pantry', hiKey:'arcade.pantry.hi', emoji:'🐿️', ctrlKey:'ctrl_plat',
 keyName:'pantry_name', keySub:'pantry_sub',
 guideKeys:['pantry_g1', 'pantry_g2', 'pantry_g3', 'pantry_g4'],
 get hi(){ return hi; }, set hi(v){ hi = v; },
@@ -1409,6 +1461,7 @@ startHi: 0,
 reset:reset, start:start, update:update, idle:idle, updateFx:updateFx, draw:draw, nextStage:nextStage,
 dbgHurt:function(){ invuln = 0; shield = 0; hurt(); },
 dbgClear:function(){ addScore(100); stageClear({ main:t('stage_clear'), sub:'+100' }); },
+dbgWarp:function(x, y){ px = x; py = y; vy = 0; climb = null; onGround = true; invuln = 0; deadT = 0; facing = 1; },
 dbg:function(){ return { px:px, py:py, onGround:onGround, climb:!!climb, remaining:remaining, shield:shield, deadT:deadT, enemies:enemies.filter(function(e){ return e.alive; }).length }; }
 };
 }
@@ -1863,7 +1916,7 @@ if (introT > 0 && state === 'playing') drawIntro(c, t('stage') + ' ' + stage + '
 }
 
 return {
-id:'tower', hiKey:'arcade.tower.hi', emoji:'🔨',
+id:'tower', hiKey:'arcade.tower.hi', emoji:'🔨', ctrlKey:'ctrl_plat',
 keyName:'tower_name', keySub:'tower_sub',
 guideKeys:['tower_g1', 'tower_g2', 'tower_g3', 'tower_g4'],
 get hi(){ return hi; }, set hi(v){ hi = v; },
@@ -1899,6 +1952,7 @@ html = '<div class="ov">' +
 '<p class="ov-sub">' + t(g.keySub) + '</p>' +
 '<div class="ov-best">' + t('best') + ' ' + pad(g.hi, 6) + '</div>' +
 '<ul class="ov-guide">' + g.guideKeys.map(function(k){ return '<li>' + t(k) + '</li>'; }).join('') + '</ul>' +
+'<p class="ov-ctrl">' + t(g.ctrlKey || 'ctrl_plat') + '</p>' +
 '<button type="button" class="ov-btn" data-ov="start">' + t('start') + '</button>' +
 '<p class="ov-hint">' + t('hint_keys') + '</p>' +
 '</div>';
@@ -1965,8 +2019,8 @@ tabs[i].classList.toggle('on', on);
 tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
 }
 var ab = document.getElementById('btnAct');
-ab.textContent = t(id === 'star' ? 'act_fire' : 'act_jump');
-ab.setAttribute('aria-label', ab.textContent);
+ab.setAttribute('aria-label', t(id === 'star' ? 'act_fire' : 'act_jump'));
+updateCtrlLabels();
 games[id].reset();
 state = 'menu';
 showOverlay('menu');
