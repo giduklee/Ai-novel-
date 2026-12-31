@@ -269,8 +269,8 @@
     #app{
       display:grid;
       grid-template-columns:minmax(0,1fr) 300px;
-      grid-template-rows:auto auto 1fr auto;
-      grid-template-areas:"top top" "board hud" "board notes" "board ctl";
+      grid-template-rows:auto auto 1fr auto auto;
+      grid-template-areas:"top top" "board hud" "board notes" "board chat" "board ctl";
       gap:12px 18px;
       padding:14px 20px 18px;
       max-width:1080px;margin:0 auto;
@@ -283,6 +283,7 @@
     #notes .nrow{display:flex;gap:8px;padding:2px 0;border-bottom:1px solid rgba(230,196,137,.07)}
     #notes .nrow .no{color:#8e7a63;min-width:24px}
     #notes .nrow .nmv{min-width:64px;color:#f0d9b5}
+    #chatDock{grid-area:chat}
     #controls{grid-area:ctl;align-self:start}
     #toast{bottom:110px}
   }
@@ -302,6 +303,62 @@
     .btn{min-height:42px;font-size:15px}
     #capBar{height:20px}
   }
+
+  /* ---------- 통합 업데이트: 전적·채팅·기보·급수 ---------- */
+  .rec-line{font-size:11.5px;color:#e6c489;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #btnKifu{flex:0 0 auto}
+  #chatDock{display:none;flex:0 0 auto;flex-direction:column;gap:4px;padding:6px 8px;border-radius:12px;background:linear-gradient(180deg,#33200f,#1e1209);border:1px solid rgba(214,170,104,.28);min-width:0}
+  #chatDock.on{display:flex}
+  .chat-warn{font-size:11px;line-height:1.35;color:#ffd9a8;background:rgba(150,70,25,.35);border:1px solid rgba(230,150,90,.35);border-radius:8px;padding:4px 8px;word-break:keep-all}
+  .chat-warn small{display:block;font-size:9.5px;color:#e9bd95;margin-top:1px;word-break:normal}
+  .chat-head{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+  .chat-toggle{display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:0 10px;border-radius:999px;border:1px solid rgba(214,170,104,.3);background:rgba(42,26,14,.7);color:#f0dcbd;font-family:'Jua',sans-serif;font-size:12.5px;line-height:1.1;cursor:pointer;white-space:nowrap}
+  .chat-badge{display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#d2532f;color:#fff;font-size:10.5px;font-weight:700}
+  .chat-body{display:flex;flex-direction:column;gap:4px;min-height:0}
+  .chat-msgs{max-height:112px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;padding:2px;min-height:34px}
+  .chat-row{display:flex;align-items:flex-end;gap:4px;max-width:100%;min-width:0}
+  .chat-row.mine{justify-content:flex-end}
+  .chat-msg{max-width:80%;padding:5px 9px;border-radius:11px;background:rgba(60,38,20,.85);border:1px solid rgba(214,170,104,.18);font-size:12.5px;line-height:1.35;color:#f4e4c8;word-break:break-word;overflow-wrap:anywhere;text-align:left}
+  .chat-row.mine .chat-msg{background:linear-gradient(180deg,#6b4522,#4a2f15);border-color:rgba(230,196,137,.4);color:#fff1d8}
+  .chat-who{display:block;font-size:9.5px;color:#c2a684;margin-bottom:1px}
+  .chat-rep{flex:0 0 auto;font-size:10px;color:#c9a67c;background:none;border:1px solid rgba(214,170,104,.25);border-radius:999px;padding:1px 6px;cursor:pointer;line-height:1.4;white-space:nowrap}
+  .chat-rep:disabled{opacity:.45}
+  .chat-empty{font-size:11.5px;color:#8e7a63;text-align:center;padding:6px 0}
+  .chat-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  .chat-presets button{min-height:31px;padding:2px 2px;border-radius:9px;border:1px solid rgba(214,170,104,.25);background:linear-gradient(180deg,#3a2413,#241508);color:#f0dcbd;font-family:'Jua',sans-serif;font-size:11.5px;line-height:1.15;letter-spacing:-.2px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chat-presets button:active{transform:translateY(1px)}
+  .chat-inputrow{display:flex;gap:5px;min-width:0}
+  .chat-inputrow input{flex:1 1 auto;min-width:0;width:auto;padding:7px 9px;font-size:13px;border-radius:10px;border:1px solid rgba(214,170,104,.28);background:#1d120a;color:#f6e8d4;font-family:inherit;outline:none;-webkit-user-select:text;user-select:text}
+  .chat-send{flex:0 0 auto;min-height:36px;padding:0 12px;font-size:13.5px}
+  .chat-notice{font-size:11.5px;color:#ffb38f;text-align:center;line-height:1.35}
+  #sheetKifu{z-index:55}
+  .kf-pane{display:flex;flex-direction:column;gap:8px}
+  .kf-list{display:flex;flex-direction:column;gap:6px}
+  .kf-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:11px;background:rgba(42,26,14,.55);border:1px solid rgba(214,170,104,.2);cursor:pointer;text-align:left;color:#f3e1c4;font-family:inherit;font-size:13px;width:100%}
+  .kf-item .kf-l{min-width:0;flex:1 1 auto}
+  .kf-item .kf-t{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  .kf-item .kf-s{font-size:11px;color:#a58d70;margin-top:2px;display:block}
+  .kf-res{flex:0 0 auto;font-size:11px;border-radius:999px;padding:2px 8px;font-weight:700;white-space:nowrap}
+  .kf-res.win{background:#3f6b32;color:#e8ffdd}
+  .kf-res.loss{background:#6b2f2f;color:#ffdddd}
+  .kf-res.draw{background:#54452c;color:#f3e3bf}
+  .kf-empty{font-size:12.5px;color:#8e7a63;text-align:center;padding:14px 0;line-height:1.5}
+  .kf-view{display:flex;flex-direction:column;gap:8px}
+  .kf-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+  .kf-title{font-size:12.5px;color:#f0d9b5;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .kf-count{font-size:12px;color:#c9ab80;white-space:nowrap}
+  .kf-board{width:100%;max-width:320px;aspect-ratio:1/1;margin:0 auto;border-radius:10px;background:#c08a4a;box-shadow:inset 0 0 0 1px rgba(60,30,10,.5),0 4px 12px rgba(0,0,0,.4);overflow:hidden}
+  .kf-board svg{width:100%;height:100%;display:block}
+  .kf-ctl{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+  .kf-ctl button{min-height:36px;min-width:40px;padding:0 9px;border-radius:10px;border:1px solid rgba(214,170,104,.28);background:linear-gradient(180deg,#3a2413,#241508);color:#f0dcbd;font-family:'Jua',sans-serif;font-size:14px;cursor:pointer;white-space:nowrap}
+  .kf-ctl button:disabled{opacity:.4}
+  .kf-ctl button.kf-play{background:linear-gradient(180deg,#d0a45f,#a97a33);color:#2a1806;border-color:#eec98d}
+  .kf-ctl button.kf-del{border-color:rgba(220,110,90,.4);color:#ffb9a8}
+  .kf-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;color:#a58d70;min-width:0}
+  .rank-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-top:6px}
+  .rank-grid button{min-height:38px;border-radius:9px;border:1px solid rgba(214,170,104,.22);background:linear-gradient(180deg,#31200f,#21140b);color:#e6d3b6;font-family:'Jua',sans-serif;font-size:13px;cursor:pointer;padding:0 2px}
+  .rank-grid button.on{border-color:#e6c489;background:linear-gradient(180deg,#6b4522,#3f270f);color:#fff3da;box-shadow:0 0 0 1px rgba(230,196,137,.45)}
+  .rank-now{font-size:12px;color:#e6c489;text-align:center;margin:2px 0 4px}
 </style>
 </head>
 <body>
@@ -351,6 +408,7 @@
   <div id="topbar">
     <a class="top-link" href="https://ainovel.io/" id="backLink" data-i18n="back">← AI 소설가든으로 돌아가기</a>
     <div class="top-right">
+      <button type="button" class="top-chip" id="btnKifu" data-i18n="btn_kifu">📜 기보</button>
       <button type="button" class="top-chip" id="btnOnline" data-i18n="chip_online">🌐 온라인 대전</button>
       <button type="button" class="top-chip gear" id="btnTopSet" aria-label="설정">⚙</button>
     </div>
@@ -361,6 +419,7 @@
     <div class="mid">
       <div class="turn-pill w" id="turnPill">백 차례</div>
       <div id="modeLine">1인 대전 · 입문 AI</div>
+      <div id="recLine" class="rec-line"></div>
     </div>
     <div class="side white"><span class="king"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#cp-king"/></svg></span><span class="pt" id="advWhite"></span></div>
   </header>
@@ -378,6 +437,23 @@
   </div>
 
   <div id="notes"></div>
+
+  <!-- 온라인 방 채팅 (통합 업데이트) -->
+  <div id="chatDock">
+    <div class="chat-warn" id="chatWarn"></div>
+    <div class="chat-head">
+      <button type="button" class="chat-toggle" id="chatToggle"><span id="chatToggleTxt">💬 채팅</span> <span class="chat-badge" id="chatBadge" hidden>0</span></button>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="chat-msgs" id="chatMsgs"></div>
+      <div class="chat-presets" id="chatPresets"></div>
+      <div class="chat-inputrow">
+        <input id="chatInput" class="txt" type="text" maxlength="80" autocomplete="off" enterkeyhint="send">
+        <button type="button" class="btn primary chat-send" id="chatSend"></button>
+      </div>
+      <div class="chat-notice" id="chatNotice" hidden></div>
+    </div>
+  </div>
 
   <footer id="controls">
     <button class="btn ghost" id="btnUndo" data-i18n="btn_undo">무르기</button>
@@ -579,6 +655,10 @@
         <div><div class="t" data-i18n="set_vib">진동</div><div class="d" data-i18n="set_vib_d">둘 때 짧게 울림</div></div>
         <div class="sw on" id="swVib"></div>
       </div>
+      <div class="row" id="rowRec">
+        <div><div class="t" data-i18n="rec_title">전적</div><div class="d" id="recRowDesc"></div></div>
+        <button class="btn ghost" id="btnRecReset" style="min-height:34px;font-size:12.5px;padding:0 10px" data-i18n="rec_reset">전적 초기화</button>
+      </div>
       <div class="field">
         <div class="label" data-i18n="set_lang">언어</div>
         <div class="seg" id="segLang">
@@ -624,6 +704,41 @@
     <div class="dlg-foot">
       <button class="btn ghost" id="cfCancel" data-i18n="cancel">취소</button>
       <button class="btn primary" id="cfOk" data-i18n="cf_ok">확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- 기보 다시보기 -->
+<div class="overlay" id="sheetKifu" hidden>
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="kfTitle">📜 기보 다시보기</h2>
+      <button class="xbtn" data-close="sheetKifu">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="kf-pane" id="kfListPane">
+        <div class="kf-foot"><span id="kfListNote"></span></div>
+        <div class="kf-list" id="kfList"></div>
+      </div>
+      <div class="kf-pane" id="kfViewPane" hidden>
+        <div class="kf-head">
+          <button type="button" class="btn ghost" id="kfBack" style="min-height:32px;font-size:12.5px;padding:0 10px">← 목록</button>
+          <span class="kf-title" id="kfViewTitle"></span>
+          <span class="kf-count" id="kfCount"></span>
+        </div>
+        <div class="kf-board" id="kfBoard"></div>
+        <div class="kf-ctl">
+          <button type="button" id="kfFirst" aria-label="처음">|◀</button>
+          <button type="button" id="kfPrev" aria-label="이전">◀</button>
+          <button type="button" class="kf-play" id="kfPlay">▶ 재생</button>
+          <button type="button" id="kfNext" aria-label="다음">▶</button>
+          <button type="button" id="kfLast" aria-label="끝">▶|</button>
+        </div>
+        <div class="kf-foot">
+          <span id="kfHint"></span>
+          <button type="button" class="btn ghost kf-del" id="kfDel" style="min-height:34px;font-size:12.5px;padding:0 10px">기보 삭제</button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -1029,6 +1144,9 @@
       notes_title: 'Moves', notes_empty: 'No moves yet.'
     }
   };
+  Object.assign(DICT.ko, {"chat_warn": "⚠️ 욕설·비방·광고 및 신고 누적 시 채팅이 금지됩니다.", "chat_open": "채팅 펼치기", "chat_fold": "채팅 접기", "chat_ph": "메시지 입력 (최대 80자)", "chat_send": "전송", "chat_empty": "아직 메시지가 없습니다. 인사 버튼을 눌러 보세요!", "chat_blocked": "욕설·비방 또는 광고/링크는 보낼 수 없습니다.", "chat_cool": "조금만 천천히 보내 주세요 (2초)", "chat_rep": "신고", "chat_reported": "신고됨", "chat_rep_ok": "신고가 접수되었습니다. 운영자가 확인합니다.", "chat_rep_dup": "이미 신고한 메시지입니다.", "chat_rep_fail": "신고를 접수하지 못했습니다", "rec_win": "승", "rec_loss": "패", "rec_draw": "무", "rec_title": "전적", "rec_reset": "전적 초기화", "rec_reset_t": "전적 초기화", "rec_reset_b": "저장된 승·패·무 기록을 0으로 되돌립니다. 급수와 기보는 그대로 남습니다.", "rec_reset_ok": "초기화", "rec_reset_done": "전적을 초기화했습니다", "btn_kifu": "📜 기보", "kf_title": "📜 기보 다시보기", "kf_empty": "아직 저장된 기보가 없습니다. 대국이 끝나면 최근 20판이 자동으로 저장됩니다.", "kf_recent": "최근 %1판 저장됨 (최대 20판)", "kf_back": "← 목록", "kf_moves_n": "%1수", "kf_count": "%1 / %2수", "kf_play": "▶ 재생", "kf_pause": "⏸ 정지", "kf_del": "기보 삭제", "kf_del_t": "기보 삭제", "kf_del_b": "이 기보를 저장 목록에서 지웁니다.", "kf_del_ok": "삭제", "kf_deleted": "기보를 삭제했습니다", "kf_local": "2인", "kf_online": "온라인", "res_win": "승", "res_loss": "패", "res_draw": "무", "x_res_b": "흑 승", "x_res_w": "백 승", "x_res_c": "楚 초 승", "x_res_h": "漢 한 승", "rank_title": "바둑 급수 선택", "rank_desc": "본인 실력에 맞는 급수를 고르세요. 18급~1급은 이기면 한 급씩 올라가고 지면 한 급 내려가며, 1급에서 이기면 1단이 됩니다. 1단~9단은 누적 순승 3승마다 승단합니다.", "rank_ok": "이 급수로 시작", "rank_saved": "급수를 저장했습니다: %1", "rank_promo": "승단! %1 → %2", "rk_row_t": "내 급수", "rk_change": "바꾸기", "rk_none": "아직 선택하지 않았습니다", "rk_now": "선택한 급수: %1"});
+  Object.assign(DICT.en, {"chat_warn": "⚠️ Profanity, abuse, spam, or repeated reports will result in a chat ban.", "chat_open": "Open chat", "chat_fold": "Hide chat", "chat_ph": "Type a message (max 80)", "chat_send": "Send", "chat_empty": "No messages yet — try a greeting button!", "chat_blocked": "Profanity, abuse, or ads/links are not allowed.", "chat_cool": "Please wait a moment (2s)", "chat_rep": "Report", "chat_reported": "Reported", "chat_rep_ok": "Report received — our team will review it.", "chat_rep_dup": "You already reported this message.", "chat_rep_fail": "Could not send the report", "rec_win": "W", "rec_loss": "L", "rec_draw": "D", "rec_title": "Record", "rec_reset": "Reset", "rec_reset_t": "Reset record", "rec_reset_b": "Resets your wins, losses and draws to zero. Rank and replays stay.", "rec_reset_ok": "Reset", "rec_reset_done": "Record reset", "btn_kifu": "📜 Kifu", "kf_title": "📜 Game replays", "kf_empty": "No saved games yet. The last 20 finished games are saved automatically.", "kf_recent": "Last %1 games saved (max 20)", "kf_back": "← List", "kf_moves_n": "%1 moves", "kf_count": "%1 / %2", "kf_play": "▶ Play", "kf_pause": "⏸ Pause", "kf_del": "Delete replay", "kf_del_t": "Delete replay", "kf_del_b": "Removes this replay from your saved list.", "kf_del_ok": "Delete", "kf_deleted": "Replay deleted", "kf_local": "2 players", "kf_online": "Online", "res_win": "Win", "res_loss": "Loss", "res_draw": "Draw", "x_res_b": "Black wins", "x_res_w": "White wins", "x_res_c": "Ch'o wins", "x_res_h": "Han wins", "rank_title": "Choose your Go rank", "rank_desc": "Pick the rank that fits you. From 18 kyu to 1 kyu, a win moves you up one kyu and a loss down one. 1 kyu promotes to 1 dan on a win. From 1 dan to 9 dan, every 3 net wins promote you.", "rank_ok": "Start with this rank", "rank_saved": "Rank saved: %1", "rank_promo": "Promoted! %1 → %2", "rk_row_t": "My rank", "rk_change": "Change", "rk_none": "Not chosen yet", "rk_now": "Selected rank: %1"});
+
   function t(k, a, b, c, d) {
     var dict = DICT[S.lang] || DICT.ko;
     var s = dict[k];
@@ -1062,7 +1180,7 @@
   var S = {
     board: null, turn: 1, cast: 15, ep: -1, half: 0, full: 1,
     mode: 'ai', userSide: 1, aiSide: -1, level: 'easy',
-    history: [], lastMove: null, moveNo: 0, moves: [],
+    history: [], lastMove: null, moveNo: 0, moves: [], mvlog: [],
     sel: -1, legal: [], promo: null, over: null,
     thinking: false, sound: true, vibrate: true, lang: 'ko'
   };
@@ -1218,6 +1336,7 @@
     $('btnDraw').disabled = !(S.mode === 'online' && ON.room && ON.room.status === 'playing') || ON.pending;
     $('btnResign').disabled = !(S.mode === 'online' && ON.room && ON.room.status === 'playing') || ON.pending;
     updateOnlineLabels();
+    upHud();
   }
   function updateCaptures() {
     var init = [0, 8, 2, 2, 2, 1, 1]; // P,N,B,R,Q,K
@@ -1277,13 +1396,13 @@
   /* ---------- 로컬 대전 ---------- */
   function snapshot() {
     return { b: Int8Array.from(S.board), turn: S.turn, cast: S.cast, ep: S.ep, half: S.half, full: S.full,
-      lm: S.lastMove ? { f: S.lastMove.f, t: S.lastMove.t } : null, mv: S.moveNo, moves: S.moves.slice() };
+      lm: S.lastMove ? { f: S.lastMove.f, t: S.lastMove.t } : null, mv: S.moveNo, moves: S.moves.slice(), mvlog: S.mvlog.slice() };
   }
   function pushHistory() { S.history.push(snapshot()); if (S.history.length > 400) S.history.shift(); }
   function restoreSnap(sn) {
     S.board = Int8Array.from(sn.b); S.turn = sn.turn; S.cast = sn.cast; S.ep = sn.ep; S.half = sn.half; S.full = sn.full;
     S.lastMove = sn.lm ? { f: sn.lm.f, t: sn.lm.t } : null;
-    S.moveNo = sn.mv; S.moves = sn.moves.slice();
+    S.moveNo = sn.mv; S.moves = sn.moves.slice(); S.mvlog = Array.isArray(sn.mvlog) ? sn.mvlog.slice() : [];
   }
 
   function checkEndState(notify) {
@@ -1298,6 +1417,7 @@
     else S.over = { type: 'material', winner: 0, headline: t('rs_material') };
     S.sel = -1; S.legal = [];
     playSound('win');
+    upOnOver();
     updateHud(); save();
     setTimeout(showResult, 80);
     return true;
@@ -1311,7 +1431,7 @@
     var ns = CH.apply(st, m);
     S.board = ns.b; S.turn = ns.turn; S.cast = ns.cast; S.ep = ns.ep; S.half = ns.half; S.full = ns.full;
     S.lastMove = { f: m.f, t: m.t };
-    S.moveNo++; S.moves.push(notation);
+    S.moveNo++; S.moves.push(notation); S.mvlog.push([m.f, m.t, m.pr | 0, m.fl | 0]);
     S.sel = -1; S.legal = [];
     if (cap) { playSound('capture'); vibrate(18); } else { playSound('move'); vibrate(8); }
     if (!checkEndState(true)) {
@@ -1335,7 +1455,7 @@
       var ns = CH.apply(st, m);
       S.board = ns.b; S.turn = ns.turn; S.cast = ns.cast; S.ep = ns.ep; S.half = ns.half; S.full = ns.full;
       S.lastMove = { f: m.f, t: m.t };
-      S.moveNo++; S.moves.push(notation);
+      S.moveNo++; S.moves.push(notation); S.mvlog.push([m.f, m.t, m.pr | 0, m.fl | 0]);
       S.sel = -1; S.legal = [];
       if (cap) { playSound('capture'); vibrate(18); } else { playSound('move'); vibrate(8); }
       checkEndState(true);
@@ -1459,7 +1579,8 @@
     var st = CH.start();
     S.board = st.b; S.turn = st.turn; S.cast = st.cast; S.ep = st.ep; S.half = st.half; S.full = st.full;
     S.lastMove = null; S.moveNo = 0; S.moves = []; S.over = null; S.sel = -1; S.legal = []; S.promo = null;
-    S.history = []; S.thinking = false;
+    S.history = []; S.thinking = false; S.mvlog = [];
+    S.gid = upNewGid();
     closeAll();
     refreshLegal(); render(); updateHud(); save();
     if (S.mode === 'ai' && S.turn === S.aiSide) maybeAI();
@@ -1473,6 +1594,7 @@
     var rt = $('rulesText'); if (rt) rt.innerHTML = t('rules_html');
     paintLangSeg();
     refreshLegal(); render(); updateHud(); paintOnlineSheet();
+    try { upApplyLang(); } catch (e) { }
   }
 
   /* ---------- 온라인 대전 (Firebase Auth + Firestore) ---------- */
@@ -1587,7 +1709,7 @@
       html += '<div class="roomitem">' +
         '<div class="ri-main">' +
           '<div class="ri-title">' + escHtml(r.title || 'chess') + (mine ? ' <span class="mine">' + escHtml(t('on_mine')) + '</span>' : '') + '</div>' +
-          '<div class="ri-sub">' + escHtml(r.hostName || '?') + ' · ' + escHtml(sideTxt) + ' · ' + escHtml(timeAgo(r.createdAt)) + '</div>' +
+          '<div class="ri-sub">' + escHtml(r.hostName || '?') + escHtml(upRoomBadge(r.hostRank, r.hostRecord)) + ' · ' + escHtml(sideTxt) + ' · ' + escHtml(timeAgo(r.createdAt)) + '</div>' +
         '</div>' +
         '<button type="button" class="btn ' + (mine ? 'ghost' : 'primary') + ' ri-btn" data-join="' + escHtml(it.id) + '">' + escHtml(mine ? t('on_enter') : t('on_join_btn')) + '</button>' +
       '</div>';
@@ -1627,8 +1749,8 @@
       title: title, hostUid: AU.user.uid, hostName: myName(), hostSide: onDraft.side,
       guestUid: null, guestName: null,
       board: Array.from(st.b), turn: 'w', cast: st.cast, ep: -1, half: 0, full: 1,
-      lastMove: null, moveNo: 0, moves: [],
-      status: 'waiting', winner: null, over: null, drawOffer: null, createdAt: Date.now()
+      lastMove: null, moveNo: 0, moves: [], mvlog: [],
+      status: 'waiting', winner: null, over: null, drawOffer: null, gameId: upNewGid(), hostRecord: recText(), createdAt: Date.now()
     };
     AU.api.setDoc(AU.api.doc(AU.db, 'chess_rooms', roomId), data).then(function () {
       AU.busy = false; $('btnCreate').disabled = false;
@@ -1689,6 +1811,7 @@
     if (d.hostUid === uid) { ON.role = 'host'; ON.mySide = d.hostSide; }
     else if (d.guestUid === uid) { ON.role = 'guest'; ON.mySide = d.hostSide === 'w' ? 'b' : 'w'; }
     ON.room = d; ON.shownMoveNo = d.moveNo | 0; ON.prevStatus = d.status; ON.pending = false;
+    chatEnsure();
     if (!Array.isArray(d.board) || d.board.length !== 64) return;
 
     S.board = Int8Array.from(d.board);
@@ -1698,6 +1821,7 @@
     S.lastMove = (d.lastMove && typeof d.lastMove.from === 'number') ? { f: d.lastMove.from, t: d.lastMove.to } : null;
     S.moveNo = d.moveNo | 0;
     S.moves = Array.isArray(d.moves) ? d.moves.slice() : [];
+    S.mvlog = Array.isArray(d.mvlog) ? d.mvlog.map(function (x) { return x.slice(); }) : [];
     S.over = d.over || null;
     S.sel = -1; S.legal = []; S.thinking = false; S.history = []; S.promo = null;
 
@@ -1721,7 +1845,7 @@
     } else if (d.status === 'playing' && prevStatus === null && ON.role === 'guest') {
       toast(t('t_started_guest', d.hostName || '…', sideLabel(ON.mySide)));
     }
-    if (d.status === 'over' && prevStatus !== 'over') { playSound('win'); setTimeout(showResult, 60); }
+    if (d.status === 'over' && prevStatus !== 'over') { playSound('win'); upOnOver(); setTimeout(showResult, 60); }
     if (d.status !== 'over' && prevStatus === 'over') closeOverlay('dlgResult');
 
     // 무승부 제안
@@ -1773,6 +1897,7 @@
         var upd = {
           board: Array.from(ns.b), turn: ns.turn === 1 ? 'w' : 'b', cast: ns.cast, ep: ns.ep, half: ns.half, full: ns.full,
           lastMove: { from: mv.f, to: mv.t }, moveNo: (d.moveNo | 0) + 1, moves: (d.moves || []).concat([notation]),
+          mvlog: (d.mvlog || []).concat([[mv.f, mv.t, mv.pr | 0, mv.fl | 0]]),
           drawOffer: null
         };
         var stt = CH.status(ns);
@@ -1847,8 +1972,9 @@
           var st = CH.start();
           tx.update(ref, {
             board: Array.from(st.b), turn: 'w', cast: st.cast, ep: -1, half: 0, full: 1,
-            lastMove: null, moveNo: 0, moves: [], drawOffer: null,
-            status: d.guestUid ? 'playing' : 'waiting', winner: null, over: null
+            lastMove: null, moveNo: 0, moves: [], mvlog: [], drawOffer: null,
+            status: d.guestUid ? 'playing' : 'waiting', winner: null, over: null,
+            gameId: upNewGid(), hostRecord: recText()
           });
         });
       }).catch(function (err) { toast(fbErrText(err)); });
@@ -1871,7 +1997,7 @@
           tx.update(ref, {
             guestUid: null, guestName: null, status: 'waiting',
             board: Array.from(st.b), turn: 'w', cast: st.cast, ep: -1, half: 0, full: 1,
-            lastMove: null, moveNo: 0, moves: [], winner: null, over: null, drawOffer: null
+            lastMove: null, moveNo: 0, moves: [], mvlog: [], winner: null, over: null, drawOffer: null
           });
         });
       }).then(function () { leaveRoomLocal(false); toast(t('t_left_room')); })
@@ -1880,6 +2006,7 @@
   }
   function leaveRoomLocal(silent) {
     detachRoom();
+    chatLeave();
     ON.roomId = null; ON.room = null; ON.role = null; ON.mySide = null;
     ON.pending = false; ON.waitShown = false; ON.shownMoveNo = -1; ON.prevStatus = null; ON.shownOffer = null;
     ON.joinRoomId = null; ON.inviteRoomId = null;
@@ -1888,7 +2015,7 @@
     if (S.mode === 'online') S.mode = 'pvp';
     var st = CH.start();
     S.board = st.b; S.turn = st.turn; S.cast = st.cast; S.ep = st.ep; S.half = st.half; S.full = st.full;
-    S.lastMove = null; S.moveNo = 0; S.moves = []; S.over = null; S.sel = -1; S.legal = []; S.history = []; S.thinking = false;
+    S.lastMove = null; S.moveNo = 0; S.moves = []; S.mvlog = []; S.over = null; S.sel = -1; S.legal = []; S.history = []; S.thinking = false;
     if (!silent) { refreshLegal(); render(); }
     updateHud(); paintOnlineSheet();
   }
@@ -1921,7 +2048,7 @@
         var d = snap.data();
         if (d.hostUid === uid) return;
         if (d.status !== 'waiting' || d.guestUid) throw new Error(t('t_room_started'));
-        tx.update(ref, { guestUid: uid, guestName: nm, status: 'playing' });
+        tx.update(ref, { guestUid: uid, guestName: nm, guestRecord: recText(), status: 'playing' });
       });
     }).then(function () {
       ON.pending = false;
@@ -1941,8 +2068,8 @@
     var wName = d.hostSide === 'w' ? d.hostName : d.guestName;
     var bName = d.hostSide === 'b' ? d.hostName : d.guestName;
     $('rmPlayers').innerHTML =
-      '<div class="plrow"><span><span class="sdot w"></span>' + escHtml(t('white')) + ' · ' + escHtml(t('side_w_s')) + '</span><span>' + escHtml(wName || '…') + (ON.mySide === 'w' ? escHtml(t('rm_me')) : '') + '</span></div>' +
-      '<div class="plrow"><span><span class="sdot b"></span>' + escHtml(t('black')) + ' · ' + escHtml(t('side_b_s')) + '</span><span>' + escHtml(bName || '…') + (ON.mySide === 'b' ? escHtml(t('rm_me')) : '') + '</span></div>';
+      '<div class="plrow"><span><span class="sdot w"></span>' + escHtml(t('white')) + ' · ' + escHtml(t('side_w_s')) + '</span><span>' + escHtml(wName || '…') + (ON.mySide === 'w' ? escHtml(t('rm_me')) : '') + escHtml(upPlExtra(d.hostSide === 'w' ? d.hostRank : d.guestRank, d.hostSide === 'w' ? d.hostRecord : d.guestRecord)) + '</span></div>' +
+      '<div class="plrow"><span><span class="sdot b"></span>' + escHtml(t('black')) + ' · ' + escHtml(t('side_b_s')) + '</span><span>' + escHtml(bName || '…') + (ON.mySide === 'b' ? escHtml(t('rm_me')) : '') + escHtml(upPlExtra(d.hostSide === 'b' ? d.hostRank : d.guestRank, d.hostSide === 'b' ? d.hostRecord : d.guestRecord)) + '</span></div>';
     $('rmInviteBox').hidden = !waiting;
     $('rmLink').value = waiting ? inviteLink() : '';
     $('rmCode').textContent = waiting ? (ON.roomId || '') : '';
@@ -2161,12 +2288,540 @@
   }
   setTimeout(function () { if (!AU.online) { AU.ready = true; paintOnlineSheet(); } }, 6000);
   requestAnimationFrame(function () { fit(); });
+
+  /* ---------- 체스 전용: 결과 판정 · 기보 재생 ---------- */
+  function XT(k, a, b, c, d) { return t(k, a, b, c, d); }
+  function upOverResult() {
+    var o = S.over; if (!o) return null;
+    var w = o.winner, res;
+    if (w === 'd' || w === 0 || w == null) res = 'draw';
+    else {
+      var win = (S.mode === 'online') ? ON.mySide : (S.mode === 'ai' ? sideLetter(S.userSide) : 'w');
+      res = (w === win) ? 'win' : 'loss';
+    }
+    return { res: res, winner: w, pvp: S.mode === 'pvp' };
+  }
+  function kfPvpWinnerLabel(w) { return w === 'w' ? XT('x_res_w') : (w === 'b' ? XT('x_res_b') : XT('res_draw')); }
+  function upKifuMoves() { return Array.isArray(S.mvlog) ? S.mvlog.map(function (x) { return x.slice(); }) : []; }
+  function upKifuExtra(it) { }
+  function kfBuildStates(it) {
+    var st = CH.start(), states = [Int8Array.from(st.b)];
+    var mv = it.moves || [];
+    for (var i = 0; i < mv.length; i++) {
+      var x = mv[i];
+      var m = { f: x[0] | 0, t: x[1] | 0, pr: x[2] | 0, fl: x[3] | 0 };
+      try { st = CH.apply(st, m); } catch (e) { break; }
+      states.push(Int8Array.from(st.b));
+    }
+    return states;
+  }
+  function kfMoveAt(it, step) { return (it.moves && step > 0) ? it.moves[step - 1] : null; }
+  var KF_GLY = ['', '♟', '♞', '♝', '♜', '♛', '♚'];
+  function kfBoardHtml(b, lastM) {
+    var s = '<svg viewBox="0 0 8 8" aria-hidden="true">';
+    var lf = lastM ? (lastM[0] | 0) : -1, lt = lastM ? (lastM[1] | 0) : -1;
+    for (var i = 0; i < 64; i++) {
+      var r = i >> 3, c = i & 7;
+      var light = ((r + c) & 1) === 0;
+      s += '<rect x="' + c + '" y="' + r + '" width="1" height="1" fill="' + (light ? '#d9b688' : '#7d542c') + '"/>';
+      if (i === lf || i === lt) s += '<rect x="' + c + '" y="' + r + '" width="1" height="1" fill="none" stroke="#e6c489" stroke-width="0.09"/>';
+    }
+    for (var j = 0; j < 64; j++) {
+      var p = b[j]; if (!p) continue;
+      var rr = j >> 3, cc = j & 7, a = p > 0 ? p : -p;
+      var white = p > 0;
+      s += '<text x="' + (cc + 0.5) + '" y="' + (rr + 0.55) + '" text-anchor="middle" dominant-baseline="central" font-size="0.78" font-family="Segoe UI Symbol,Noto Sans Symbols2,Apple Symbols,sans-serif" fill="' + (white ? '#fffaf0' : '#1a110c') + '" stroke="' + (white ? '#2a1806' : '#e8d3ad') + '" stroke-width="0.035">' + KF_GLY[a] + '</text>';
+    }
+    return s + '</svg>';
+  }
+
+  /* ==========================================================
+     통합 업데이트: 온라인 채팅 · 전적/급수 · 기보 다시보기
+     ========================================================== */
+  var XUP = { game: 'chess', roomCol: 'chess_rooms', recKey: 'chess_record', rankKey: 'chess_rank', kifuKey: 'chess_kifu', keysKey: 'chess_rec_keys', repKey: 'chess_chat_reported', hasRank: false };
+  var XCHAT = {
+    PRESETS: [
+      { ko: '안녕하세요', en: 'Hello!' },
+      { ko: '잘 두시네요', en: 'Nice move!' },
+      { ko: '잠시만요', en: 'One moment' },
+      { ko: '좋은 한 수네요', en: 'What a good move' },
+      { ko: '수고하셨습니다', en: 'Good game' },
+      { ko: '👏', en: '👏' }
+    ],
+    msgs: [], unsub: null, roomId: null, collapsed: false, unread: 0, lastSentAt: 0,
+    seen: {}, loaded: false, reported: {}
+  };
+  var XKF = { list: [], cur: null, step: 0, states: null, timer: null, playing: false };
+  var XRANK = { cur: { chosen: false, r: 11, p: 0 }, pick: 11, openNextSetup: false };
+
+  function upLang() { return (typeof S !== 'undefined' && S && S.lang === 'en') ? 'en' : 'ko'; }
+  function upNewGid() { return String(Date.now()) + '-' + Math.floor(Math.random() * 1000000); }
+
+  /* ---------- 전적 ---------- */
+  function recLoad() { try { var d = JSON.parse(lsGet(XUP.recKey, '{}')) || {}; return { w: d.w | 0, l: d.l | 0, d: d.d | 0 }; } catch (e) { return { w: 0, l: 0, d: 0 }; } }
+  function recSave(r) { lsSet(XUP.recKey, JSON.stringify({ w: r.w | 0, l: r.l | 0, d: r.d | 0 })); }
+  function recPct(r) { var n = r.w + r.l; return n > 0 ? Math.round(r.w / n * 100) : 0; }
+  function recText(r) {
+    r = r || recLoad();
+    var s = r.w + XT('rec_win') + ' ' + r.l + XT('rec_loss');
+    if (r.d > 0) s += ' ' + r.d + XT('rec_draw');
+    return s + ' · ' + recPct(r) + '%';
+  }
+  function recApply(res) {
+    var rec = recLoad();
+    if (res === 'win') rec.w++; else if (res === 'loss') rec.l++; else rec.d++;
+    recSave(rec);
+  }
+
+  /* ---------- 바둑 급수 ---------- */
+  var PROMO_PTS = 3;
+  function rankLoad2() {
+    try {
+      var d = JSON.parse(lsGet(XUP.rankKey, 'null'));
+      if (d && d.r >= 1 && d.r <= 27) { XRANK.cur = { chosen: true, r: d.r | 0, p: d.p | 0 }; return; }
+    } catch (e) { }
+    XRANK.cur = { chosen: false, r: 11, p: 0 };
+  }
+  function rankSave2() { lsSet(XUP.rankKey, JSON.stringify({ r: XRANK.cur.r, p: XRANK.cur.p, chosen: XRANK.cur.chosen ? 1 : 0 })); }
+  function rankName(r, koOnly) {
+    var en = !koOnly && upLang() === 'en';
+    return r <= 18 ? ((19 - r) + (en ? ' kyu' : '급')) : ((r - 18) + (en ? ' dan' : '단'));
+  }
+  function rankApply(res) {
+    if (!XUP.hasRank || !XRANK.cur.chosen || !res) return;
+    var c = XRANK.cur, before = c.r, prom = false;
+    if (res === 'win') {
+      if (c.r <= 18) { c.r++; if (c.r === 19) { c.p = 0; prom = true; } }
+      else { c.p++; if (c.p >= PROMO_PTS && c.r < 27) { c.r++; c.p = 0; prom = true; } }
+    } else if (res === 'loss') {
+      if (c.r <= 18) { if (c.r > 1) c.r--; }
+      else if (c.p > 0) c.p--;
+    }
+    rankSave2();
+    if (prom) toast(XT('rank_promo', rankName(before), rankName(c.r)));
+  }
+  function rankPaintGrid() {
+    var box = $('rankGrid'); if (!box) return;
+    var html = '';
+    for (var r = 1; r <= 18; r++) html += '<button type="button" data-r="' + r + '"' + (r === XRANK.pick ? ' class="on"' : '') + '>' + rankName(r) + '</button>';
+    box.innerHTML = html;
+    var now = $('rkNow'); if (now) now.textContent = XT('rk_now', rankName(XRANK.pick));
+  }
+  function rankOpen(nextSetup) {
+    if (!XUP.hasRank) return;
+    XRANK.openNextSetup = !!nextSetup;
+    XRANK.pick = (XRANK.cur.chosen && XRANK.cur.r <= 18) ? XRANK.cur.r : (XRANK.cur.chosen ? 18 : 11);
+    $('rkTitle').textContent = XT('rank_title');
+    $('rkDesc').textContent = XT('rank_desc');
+    $('rkOk').textContent = XT('rank_ok');
+    rankPaintGrid();
+    openOverlay('dlgRank');
+  }
+  function rankConfirm() {
+    if (!XUP.hasRank) return;
+    XRANK.cur = { chosen: true, r: XRANK.pick <= 18 ? XRANK.pick : 11, p: 0 };
+    rankSave2();
+    closeOverlay('dlgRank');
+    toast(XT('rank_saved', rankName(XRANK.cur.r)));
+    upRecLine();
+    var next = XRANK.openNextSetup; XRANK.openNextSetup = false;
+    if (next) setTimeout(openSetup, 90);
+  }
+
+  /* ---------- 전적/급수 표시 ---------- */
+  function upRecLine() {
+    var el = $('recLine'); if (!el) return;
+    var txt = recText();
+    if (XUP.hasRank && XRANK.cur.chosen) txt = '[' + rankName(XRANK.cur.r) + '] ' + txt;
+    if (el.textContent !== txt) el.textContent = txt;
+    var rd = $('recRowDesc'); if (rd) rd.textContent = txt;
+    if (XUP.hasRank) {
+      var rk = $('rkRowDesc'); if (rk) rk.textContent = XRANK.cur.chosen ? rankName(XRANK.cur.r) : XT('rk_none');
+    }
+  }
+  function upRoomBadge(rank, record) {
+    var s = '';
+    if (rank) s += ' [' + rank + ']';
+    if (record) s += ' ' + record;
+    return s;
+  }
+  function upPlExtra(rank, record) { return upRoomBadge(rank, record); }
+  function upHostRank() { return (XUP.hasRank && XRANK.cur.chosen) ? rankName(XRANK.cur.r, true) : null; }
+
+  /* ---------- 대국 종료 공통 ---------- */
+  function upKeysLoad() { try { var a = JSON.parse(lsGet(XUP.keysKey, '[]')); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function upGid() {
+    if (S.mode === 'online') {
+      if (ON.room) return 'on|' + (ON.roomId || '') + '|' + (ON.room.gameId || ON.room.createdAt || 0);
+      return '';
+    }
+    if (!S.gid) S.gid = upNewGid();
+    return S.mode + '|' + S.gid;
+  }
+  function upOnOver() {
+    if (!XUP || !S.over) return;
+    var key = upGid(); if (!key) return;
+    var keys = upKeysLoad();
+    if (keys.indexOf(key) >= 0) return;
+    keys.push(key); while (keys.length > 40) keys.shift();
+    try { lsSet(XUP.keysKey, JSON.stringify(keys)); } catch (e) { }
+    var rr = upOverResult(); if (!rr) return;
+    if (S.mode === 'ai' || S.mode === 'online') {
+      recApply(rr.res);
+      if (XUP.hasRank) rankApply(rr.res);
+    }
+    var mv = upKifuMoves();
+    if (mv) {
+      var item = { id: String(Date.now()) + Math.floor(Math.random() * 100000), at: Date.now(), mode: S.mode, opp: upOppName(), res: rr.res, winner: rr.winner, moves: mv, n: mv.length };
+      upKifuExtra(item);
+      var all = kfLoadAll(); all.unshift(item); kfSaveAll(all);
+    }
+    upRecLine();
+  }
+  function upOppName() {
+    if (S.mode === 'ai') return 'AI';
+    if (S.mode === 'pvp') return XT('kf_local');
+    if (ON.room) return ON.role === 'host' ? (ON.room.guestName || XT('kf_online')) : (ON.room.hostName || XT('kf_online'));
+    return XT('kf_online');
+  }
+
+  /* ---------- 온라인 채팅 ---------- */
+  var XCHAT_BAD = [
+    /(시|씨|씌)[이ㅣ]*발/, /(시|씨)팔/, /씨[이ㅣ]*팔/, /ㅅㅣ?발/, /ㅆㅣ?발/, /ㅅㅂ/, /ㅆㅂ/, /ㅂㅅ/, /ㄱㅅㄲ/, /ㅈㄹ/, /ㅈ같/,
+    /개새끼/, /개색기/, /개새기/, /새끼/, /색끼/, /병신/, /븅신/, /빙신/, /지랄/, /좆/, /좃/, /엠창/,
+    /니애미/, /니미/, /후레자식/, /호로/, /쌍년/, /쌍놈/, /창녀/, /매춘/, /강간/, /섹스/, /자위행위/, /존나/,
+    /미친놈/, /미친년/, /fuck/, /phuck/, /fck/, /motherfuck/, /shit/, /bitch/, /asshole/, /bastard/, /cunt/,
+    /dick/, /whore/, /slut/, /nigg/, /faggot/, /fagot/, /retard/, /pussy/, /penis/, /wanker/, /twat/, /blowjob/, /porn/
+  ];
+  function chatNorm(s) {
+    s = String(s == null ? '' : s).toLowerCase();
+    s = s.replace(/0/g, 'o').replace(/[1!|]/g, 'i').replace(/3/g, 'e').replace(/4/g, 'a').replace(/[5$]/g, 's').replace(/7/g, 't').replace(/@/g, 'a');
+    s = s.replace(/[^a-z0-9가-힣ㄱ-ㅎㅏ-ㅣ]/g, '');
+    s = s.replace(/(.)\1+/g, '$1');
+    return s;
+  }
+  function chatHasLink(raw) {
+    var s = String(raw == null ? '' : raw).toLowerCase();
+    if (/(https?:\/\/|www\.|t\.me\/|bit\.ly|discord\.gg|tinyurl|\.(com|net|org|xyz|kr|io|me|gg|ly|shop|store|link|top)(?![a-z]))/.test(s)) return true;
+    var n = s.replace(/[^a-z0-9가-힣]/g, '');
+    if (/(http|www|tme|bitly|discord)/.test(n)) return true;
+    if (/(카톡|카카오톡|텔레그램|오픈채팅|광고문의|구매문의|최저가|무료체험|telegram|kakaotalk|promo\s*code|buy\s*now)/.test(s)) return true;
+    return false;
+  }
+  function chatCheck(raw) {
+    var txt = String(raw == null ? '' : raw).replace(/\s+/g, ' ').trim();
+    if (!txt) return { ok: false, msg: '' };
+    if (txt.length > 80) txt = txt.slice(0, 80);
+    var n = chatNorm(txt);
+    for (var i = 0; i < XCHAT_BAD.length; i++) if (XCHAT_BAD[i].test(n)) return { ok: false, msg: XT('chat_blocked') };
+    if (chatHasLink(txt)) return { ok: false, msg: XT('chat_blocked') };
+    return { ok: true, text: txt };
+  }
+  function chatMillis(ts) {
+    if (!ts) return 0;
+    if (typeof ts === 'number') return ts;
+    if (typeof ts.toMillis === 'function') { try { return ts.toMillis(); } catch (e) { } }
+    if (typeof ts.seconds === 'number') return ts.seconds * 1000;
+    return 0;
+  }
+  function chatMsgText(m) {
+    if (m.kind === 'preset' && typeof m.preset === 'number' && XCHAT.PRESETS[m.preset]) {
+      var p = XCHAT.PRESETS[m.preset];
+      return upLang() === 'en' ? p.en : p.ko;
+    }
+    return m.text || '';
+  }
+  function chatSetNotice(msg) {
+    var el = $('chatNotice'); if (!el) return;
+    if (!msg) { el.hidden = true; el.textContent = ''; return; }
+    el.hidden = false; el.textContent = msg;
+  }
+  function chatSaveReported() { try { lsSet(XUP.repKey, JSON.stringify(XCHAT.reported)); } catch (e) { } }
+  function chatRender() {
+    var box = $('chatMsgs'); if (!box) return;
+    var my = AU.user ? AU.user.uid : '';
+    if (!XCHAT.msgs.length) {
+      box.innerHTML = '<div class="chat-empty">' + escHtml(XT('chat_empty')) + '</div>';
+    } else {
+      var html = '';
+      for (var i = 0; i < XCHAT.msgs.length; i++) {
+        var m = XCHAT.msgs[i], mine = m.uid === my;
+        var rep = XCHAT.reported[m._id] ? ' disabled' : '';
+        html += '<div class="chat-row' + (mine ? ' mine' : '') + '" data-mid="' + escHtml(m._id) + '">';
+        if (!mine) html += '<button type="button" class="chat-rep" data-rep="' + escHtml(m._id) + '"' + rep + '>' + escHtml(XCHAT.reported[m._id] ? XT('chat_reported') : XT('chat_rep')) + '</button>';
+        html += '<div class="chat-msg">' + (mine ? '' : '<span class="chat-who">' + escHtml(m.name || '?') + '</span>') + escHtml(chatMsgText(m)) + '</div>';
+        html += '</div>';
+      }
+      box.innerHTML = html;
+      box.scrollTop = box.scrollHeight;
+    }
+    updateChatHead();
+  }
+  function updateChatHead() {
+    var dock = $('chatDock'); if (!dock) return;
+    var on = S.mode === 'online' && !!ON.roomId;
+    dock.classList.toggle('on', on);
+    var tt = $('chatToggleTxt');
+    if (tt) tt.textContent = '💬 ' + (XCHAT.collapsed ? XT('chat_open') : XT('chat_fold'));
+    var b = $('chatBadge');
+    if (b) { b.hidden = !XCHAT.unread; b.textContent = String(XCHAT.unread); }
+    var body = $('chatBody'); if (body) body.hidden = XCHAT.collapsed;
+  }
+  function chatPaintPresets() {
+    var box = $('chatPresets'); if (!box) return;
+    var html = '', en = upLang() === 'en';
+    for (var i = 0; i < XCHAT.PRESETS.length; i++) html += '<button type="button" data-preset="' + i + '">' + escHtml(en ? XCHAT.PRESETS[i].en : XCHAT.PRESETS[i].ko) + '</button>';
+    box.innerHTML = html;
+  }
+  function chatEnsure() {
+    if (!XUP || !ON.roomId || !AU.online || !AU.user) return;
+    if (XCHAT.roomId === ON.roomId && XCHAT.unsub) return;
+    chatLeave();
+    XCHAT.roomId = ON.roomId;
+    XCHAT.msgs = []; XCHAT.seen = {}; XCHAT.loaded = false; XCHAT.unread = 0;
+    try {
+      var api = AU.api;
+      XCHAT.unsub = api.onSnapshot(api.collection(AU.db, XUP.roomCol, ON.roomId, 'messages'), function (snap) {
+        var arr = [], first = !XCHAT.loaded;
+        XCHAT.loaded = true;
+        snap.forEach(function (ds) { var d = ds.data(); d._id = ds.id; arr.push(d); });
+        arr.sort(function (a, b) { return chatMillis(a.createdAt) - chatMillis(b.createdAt); });
+        var mine = AU.user ? AU.user.uid : '';
+        for (var i = 0; i < arr.length; i++) {
+          var id = arr[i]._id;
+          if (!XCHAT.seen[id]) {
+            XCHAT.seen[id] = 1;
+            if (!first && XCHAT.collapsed && arr[i].uid !== mine) XCHAT.unread++;
+          }
+        }
+        XCHAT.msgs = arr.slice(-80);
+        chatRender();
+      }, function (err) { console.warn('[chat] listen error', err && err.code); });
+    } catch (e) { console.warn('[chat] attach', e); }
+    chatRender();
+  }
+  function chatLeave() {
+    if (!XUP) return;
+    if (XCHAT.unsub) { try { XCHAT.unsub(); } catch (e) { } }
+    XCHAT.unsub = null; XCHAT.roomId = null; XCHAT.msgs = []; XCHAT.unread = 0; XCHAT.seen = {}; XCHAT.loaded = false;
+    chatSetNotice('');
+    chatRender();
+  }
+  function chatSendDoc(payload) {
+    if (!AU.online || !AU.user || !ON.roomId) return;
+    try {
+      var api = AU.api;
+      api.setDoc(api.doc(api.collection(AU.db, XUP.roomCol, ON.roomId, 'messages')), payload).catch(function (err) {
+        var msg = (typeof fbErrText === 'function') ? fbErrText(err) : String((err && err.message) || '');
+        toast(msg); chatSetNotice(msg);
+      });
+    } catch (e) { toast(XT('chat_rep_fail')); }
+  }
+  function chatSendPreset(idx) {
+    if (!ON.roomId || !AU.user) return;
+    var p = XCHAT.PRESETS[idx]; if (!p) return;
+    chatSetNotice('');
+    chatSendDoc({ uid: AU.user.uid, name: myName(), text: p.ko, kind: 'preset', preset: idx, createdAt: AU.api.serverTimestamp() });
+  }
+  function chatSendText() {
+    if (!ON.roomId || !AU.user) return;
+    var inp = $('chatInput');
+    var raw = inp ? inp.value : '';
+    var chk = chatCheck(raw);
+    if (!chk.ok) {
+      if (chk.msg) { chatSetNotice(chk.msg); toast(chk.msg); }
+      return;
+    }
+    var now = Date.now();
+    if (now - XCHAT.lastSentAt < 2000) { chatSetNotice(XT('chat_cool')); toast(XT('chat_cool')); return; }
+    XCHAT.lastSentAt = now;
+    chatSetNotice('');
+    if (inp) inp.value = '';
+    chatSendDoc({ uid: AU.user.uid, name: myName(), text: chk.text, kind: 'text', createdAt: AU.api.serverTimestamp() });
+  }
+  function chatReport(msgId) {
+    if (!AU.user || !ON.roomId) return;
+    if (XCHAT.reported[msgId]) { toast(XT('chat_rep_dup')); return; }
+    var m = null;
+    for (var i = 0; i < XCHAT.msgs.length; i++) if (XCHAT.msgs[i]._id === msgId) { m = XCHAT.msgs[i]; break; }
+    if (!m || m.uid === AU.user.uid) return;
+    var api = AU.api;
+    var rid = ('r_' + XUP.game.charAt(0) + '_' + ON.roomId + '_' + msgId + '_' + AU.user.uid).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 200);
+    var payload = { reporterUid: AU.user.uid, roomId: ON.roomId, game: XUP.game, msgId: String(msgId), targetUid: String(m.uid || ''), text: String(m.text || '').slice(0, 80), reason: 'chat', createdAt: api.serverTimestamp() };
+    api.setDoc(api.doc(AU.db, 'chat_reports', rid), payload).then(function () {
+      XCHAT.reported[msgId] = 1; chatSaveReported(); chatRender(); toast(XT('chat_rep_ok'));
+    }).catch(function (err) {
+      toast(XT('chat_rep_fail') + ' — ' + ((typeof fbErrText === 'function') ? fbErrText(err) : ''));
+    });
+  }
+
+  /* ---------- 기보 다시보기 ---------- */
+  function kfLoadAll() { try { var a = JSON.parse(lsGet(XUP.kifuKey, '[]')); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function kfSaveAll(a) { try { lsSet(XUP.kifuKey, JSON.stringify((a || []).slice(0, 20))); } catch (e) { } }
+  function kfFmtTime(ts) {
+    var d = new Date(ts || 0); if (isNaN(d.getTime())) return '';
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function kfModeLabel(mode) { return mode === 'ai' ? 'AI' : (mode === 'pvp' ? XT('kf_local') : XT('kf_online')); }
+  function kfResClass(it) { return it.res === 'win' ? 'win' : (it.res === 'loss' ? 'loss' : 'draw'); }
+  function kfResLabel(it) {
+    if (it.mode === 'pvp') return (it.winner === 0 || it.winner === 'd' || it.winner == null) ? XT('res_draw') : kfPvpWinnerLabel(it.winner);
+    return it.res === 'win' ? XT('res_win') : (it.res === 'loss' ? XT('res_loss') : XT('res_draw'));
+  }
+  function kfStop() {
+    if (XKF.timer) { clearInterval(XKF.timer); XKF.timer = null; }
+    XKF.playing = false;
+    var b = $('kfPlay'); if (b) b.textContent = XT('kf_play');
+  }
+  function kfOpen() {
+    kfStop();
+    XKF.cur = null; XKF.states = null; XKF.step = 0;
+    kfShowList();
+    openOverlay('sheetKifu');
+  }
+  function kfShowList() {
+    XKF.list = kfLoadAll();
+    $('kfListPane').hidden = false; $('kfViewPane').hidden = true;
+    $('kfTitle').textContent = XT('kf_title');
+    $('kfListNote').textContent = XKF.list.length ? XT('kf_recent', XKF.list.length) : '';
+    var box = $('kfList');
+    if (!XKF.list.length) { box.innerHTML = '<div class="kf-empty">' + escHtml(XT('kf_empty')) + '</div>'; return; }
+    var html = '';
+    for (var i = 0; i < XKF.list.length; i++) {
+      var it = XKF.list[i];
+      var nm = (it.n || (it.moves || []).length) || 0;
+      html += '<button type="button" class="kf-item" data-kf="' + i + '">' +
+        '<span class="kf-l"><span class="kf-t">' + escHtml(kfModeLabel(it.mode)) + ' · ' + escHtml(it.opp || '') + ' · ' + escHtml(XT('kf_moves_n', nm)) + '</span>' +
+        '<span class="kf-s">' + escHtml(kfFmtTime(it.at)) + '</span></span>' +
+        '<span class="kf-res ' + kfResClass(it) + '">' + escHtml(kfResLabel(it)) + '</span></button>';
+    }
+    box.innerHTML = html;
+  }
+  function kfOpenItem(i) {
+    var it = XKF.list[i]; if (!it) return;
+    kfStop();
+    XKF.cur = it; XKF.step = 0;
+    XKF.states = kfBuildStates(it);
+    $('kfListPane').hidden = true; $('kfViewPane').hidden = false;
+    $('kfTitle').textContent = XT('kf_title');
+    $('kfViewTitle').textContent = kfModeLabel(it.mode) + ' · ' + (it.opp || '') + ' · ' + kfFmtTime(it.at);
+    $('kfHint').textContent = '';
+    $('kfDel').textContent = XT('kf_del');
+    kfRenderStep();
+  }
+  function kfRenderStep() {
+    var it = XKF.cur; if (!it || !XKF.states) return;
+    var n = XKF.states.length - 1;
+    if (XKF.step < 0) XKF.step = 0; if (XKF.step > n) XKF.step = n;
+    var lm = XKF.step > 0 ? kfMoveAt(it, XKF.step) : null;
+    $('kfBoard').innerHTML = kfBoardHtml(XKF.states[XKF.step], lm);
+    $('kfCount').textContent = XT('kf_count', XKF.step, n);
+    $('kfFirst').disabled = XKF.step <= 0; $('kfPrev').disabled = XKF.step <= 0;
+    $('kfNext').disabled = XKF.step >= n; $('kfLast').disabled = XKF.step >= n;
+  }
+  function kfTogglePlay() {
+    if (!XKF.cur || !XKF.states) return;
+    if (XKF.playing) { kfStop(); return; }
+    var n = XKF.states.length - 1;
+    if (XKF.step >= n) XKF.step = 0;
+    XKF.playing = true; $('kfPlay').textContent = XT('kf_pause');
+    kfRenderStep();
+    XKF.timer = setInterval(function () {
+      if (!XKF.cur || !XKF.states || ($('sheetKifu') && $('sheetKifu').hidden)) { kfStop(); return; }
+      var nn = XKF.states.length - 1;
+      if (XKF.step >= nn) { kfStop(); return; }
+      XKF.step++; kfRenderStep();
+    }, 650);
+  }
+  function kfDelete() {
+    var it = XKF.cur; if (!it) return;
+    ask(XT('kf_del_t'), XT('kf_del_b'), XT('kf_del_ok'), function () {
+      var all = kfLoadAll().filter(function (x) { return x.id !== it.id; });
+      kfSaveAll(all);
+      kfStop(); XKF.cur = null;
+      toast(XT('kf_deleted'));
+      kfShowList();
+    });
+  }
+
+  function upApplyLang() {
+    if (!XUP) return;
+    var w = $('chatWarn'); if (w) { w.textContent = XT('chat_warn'); }
+    var s = $('chatSend'); if (s) s.textContent = XT('chat_send');
+    var i = $('chatInput'); if (i) i.placeholder = XT('chat_ph');
+    var bk = $('btnKifu'); if (bk) { bk.textContent = XT('btn_kifu'); bk.setAttribute('aria-label', XT('kf_title')); }
+    chatPaintPresets();
+    var kb = $('kfBack'); if (kb) kb.textContent = XT('kf_back');
+    upRecLine();
+    updateChatHead();
+    if (XKF.cur && XKF.states && $('sheetKifu') && !$('sheetKifu').hidden) kfRenderStep();
+  }
+  function upHud() { if (!XUP) return; upRecLine(); updateChatHead(); }
+
+  function upBind() {
+    var bk = $('btnKifu'); if (bk) bk.addEventListener('click', kfOpen);
+    var kb = $('kfBack'); if (kb) kb.addEventListener('click', function () { kfStop(); kfShowList(); });
+    var kl = $('kfList'); if (kl) kl.addEventListener('click', function (ev) { var b = ev.target.closest('[data-kf]'); if (b) kfOpenItem(+b.dataset.kf); });
+    if ($('kfFirst')) $('kfFirst').addEventListener('click', function () { kfStop(); XKF.step = 0; kfRenderStep(); });
+    if ($('kfPrev')) $('kfPrev').addEventListener('click', function () { kfStop(); XKF.step--; kfRenderStep(); });
+    if ($('kfNext')) $('kfNext').addEventListener('click', function () { kfStop(); XKF.step++; kfRenderStep(); });
+    if ($('kfLast')) $('kfLast').addEventListener('click', function () { kfStop(); XKF.step = XKF.states.length - 1; kfRenderStep(); });
+    if ($('kfPlay')) $('kfPlay').addEventListener('click', kfTogglePlay);
+    if ($('kfDel')) $('kfDel').addEventListener('click', kfDelete);
+    var ct = $('chatToggle'); if (ct) ct.addEventListener('click', function () {
+      XCHAT.collapsed = !XCHAT.collapsed; if (!XCHAT.collapsed) XCHAT.unread = 0;
+      if (!XCHAT.collapsed) chatRender(); else updateChatHead();
+    });
+    var cs = $('chatSend'); if (cs) cs.addEventListener('click', chatSendText);
+    var ci = $('chatInput'); if (ci) ci.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); chatSendText(); } });
+    var cm = $('chatMsgs'); if (cm) cm.addEventListener('click', function (ev) { var b = ev.target.closest('[data-rep]'); if (b) chatReport(b.dataset.rep); });
+    var cp = $('chatPresets'); if (cp) cp.addEventListener('click', function (ev) { var b = ev.target.closest('button[data-preset]'); if (b) chatSendPreset(+b.dataset.preset); });
+    var br = $('btnRecReset'); if (br) br.addEventListener('click', function () {
+      ask(XT('rec_reset_t'), XT('rec_reset_b'), XT('rec_reset_ok'), function () {
+        recSave({ w: 0, l: 0, d: 0 }); upRecLine(); toast(XT('rec_reset_done'));
+      });
+    });
+    if (XUP.hasRank) {
+      if ($('btnRankChange')) $('btnRankChange').addEventListener('click', function () { rankOpen(false); });
+      if ($('rankGrid')) $('rankGrid').addEventListener('click', function (ev) { var b = ev.target.closest('button[data-r]'); if (!b) return; XRANK.pick = +b.dataset.r; rankPaintGrid(); });
+      if ($('rkOk')) $('rkOk').addEventListener('click', rankConfirm);
+    }
+  }
+
+  function upInit() {
+    if (!S.gid) S.gid = upNewGid();
+    if (XUP.hasRank) rankLoad2();
+    try { XCHAT.reported = JSON.parse(lsGet(XUP.repKey, '{}')) || {}; } catch (e) { XCHAT.reported = {}; }
+    upBind();
+    upApplyLang();
+    upRecLine();
+    if (XUP.hasRank && !XRANK.cur.chosen) {
+      setTimeout(function () { closeOverlay('sheetSetup'); rankOpen(!ON.inviteRoomId); }, 380);
+    }
+  }
+
+  window.__boardExtra = {
+    game: XUP.game,
+    state: function () { return { rec: recLoad(), rank: XUP.hasRank ? { r: XRANK.cur.r, p: XRANK.cur.p, chosen: XRANK.cur.chosen } : null, kifu: kfLoadAll(), chat: XCHAT.msgs.length, room: ON.roomId, mode: S.mode }; },
+    record: function (res) { recApply(res); if (XUP.hasRank) rankApply(res); upRecLine(); return recLoad(); },
+    rankSet: function (r) { if (!XUP.hasRank) return; XRANK.cur = { chosen: true, r: r, p: 0 }; rankSave2(); upRecLine(); },
+    rankApply: function (res) { if (!XUP.hasRank) return null; rankApply(res); upRecLine(); return rankName(XRANK.cur.r); },
+    over: function () { upOnOver(); },
+    kifuOpen: kfOpen,
+    saveKifu: function (item) { var all = kfLoadAll(); all.unshift(item); kfSaveAll(all); },
+    chatCheck: function (txt) { var c = chatCheck(txt); return { ok: c.ok, msg: c.msg || '' }; },
+    kfStep: function () { return XKF.step; }
+  };
+
+  upInit();
+
 })();
 </script>
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getAuth, signInAnonymously, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-import { getFirestore, collection, doc, query, where, limit, onSnapshot, setDoc, updateDoc, deleteDoc, runTransaction } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { getFirestore, collection, doc, query, where, limit, onSnapshot, setDoc, updateDoc, deleteDoc, runTransaction, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 const firebaseConfig = {
   apiKey: "AIzaSyB7pyTzjT2nksTJ0WvN8-ttPeBDT7lXsnI",
   authDomain: "ai-novel-garden.firebaseapp.com",
@@ -2182,7 +2837,7 @@ try {
   if (typeof window.ChessCloudInit === 'function') {
     window.ChessCloudInit({
       auth: auth, db: db,
-      api: { signInAnonymously, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut, collection, doc, query, where, limit, onSnapshot, setDoc, updateDoc, deleteDoc, runTransaction }
+      api: { signInAnonymously, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut, collection, doc, query, where, limit, onSnapshot, setDoc, updateDoc, deleteDoc, runTransaction, serverTimestamp }
     });
   }
 } catch (e) {
