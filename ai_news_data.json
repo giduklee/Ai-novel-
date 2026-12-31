@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-30T11:22:33Z",
- "generatedAtKst": "2026-12-30 20:22 KST",
+ "generatedAt": "2026-12-31T11:25:16Z",
+ "generatedAtKst": "2026-12-31 20:25 KST",
  "attribution": "공식 발표 RSS·대한민국 정책브리핑 정책뉴스(공공누리 1유형)·NIST(US Gov Public Domain)·Qwen 공식 연구 피드·xAI·일론 머스크(X 공개 발표) 기반 요약·원문 링크 제공 (전문 미게재)",
  "copyright": "Summaries are short excerpts (<=160 chars) from official public RSS feeds, the Korea Policy Briefing OpenAPI (KOGL Type 1, attribution required), the U.S. NIST news feed (US Gov Public Domain), the official Alibaba Qwen research feed and public posts by xAI and Elon Musk on X; all rights belong to the original publishers (OpenAI, Google, Google DeepMind, Hugging Face, Ministry of Culture, Sports and Tourism of Korea, NIST, Alibaba Qwen, xAI, Elon Musk).",
  "sourceCount": 8,
@@ -84,7 +84,7 @@
   },
   "nist": {
    "ok": true,
-   "count": 17,
+   "count": 18,
    "http": 200,
    "url": "https://www.nist.gov/news-events/news/rss.xml"
   },
@@ -101,7 +101,7 @@
   },
   "korea_policy": {
    "ok": true,
-   "scanned": 236,
+   "scanned": 233,
    "matched": 34,
    "windows": 10,
    "lookbackDays": 30,
@@ -109,6 +109,74 @@
   }
  },
  "items": [
+  {
+   "id": "korea_policy-20b90267b6bd",
+   "source": "korea_policy",
+   "sourceName": "대한민국 정책브리핑",
+   "title": "AI가 목표 직업까지 가는 길 알려줘…고용24 '잡케어+' 개시",
+   "titleKo": "AI가 목표 직업까지 가는 길 알려줘…고용24 '잡케어+' 개시",
+   "summary": "목표 직업까지 거쳐야 할 경력과 예상 준비 기간은 물론 필요한 직업훈련과 자격증까지 인공지능(AI)이 맞춤형으로 안내한다. 고용노동부와 한국고용정보원은 이직이나 전직, 첫 취업을 준비하는 국민을 위해 AI 기반 경력 내비게이션 '잡케어+'를 31일부터 고용24에서 시범 운영한다고…",
+   "summaryKo": "목표 직업까지 거쳐야 할 경력과 예상 준비 기간은 물론 필요한 직업훈련과 자격증까지 인공지능(AI)이 맞춤형으로 안내한다. 고용노동부와 한국고용정보원은 이직이나 전직, 첫 취업을 준비하는 국민을 위해 AI 기반 경력 내비게이션 '잡케어+'를 31일부터 고용24에서 시범 운영한다고…",
+   "tag": "AI",
+   "link": "https://www.korea.kr/news/policyNewsView.do?newsId=148979116",
+   "publishedAt": "2026-12-31T06:14:00Z",
+   "license": "공공누리 1유형",
+   "licenseEn": "Korean original · KOGL Type 1",
+   "lang": "ko"
+  },
+  {
+   "id": "xai-17c677e518cd",
+   "source": "xai",
+   "sourceName": "𝕏 xAI",
+   "title": "Most people still don’t realize that Grok @Bot can both save and earn you money. A friend of mine had Bot call him to cancel a gym membership",
+   "titleKo": "머스크 “Grok Bot으로 돈도 아끼고 벌 수도… 헬스장 해지 전화까지 대신”",
+   "summary": "Musk: Grok @Bot can both save and earn you money — a friend had Bot call to cancel a gym membership and it was relentless.",
+   "summaryKo": "일론 머스크가 Grok Bot이 돈을 아끼고 벌게도 해 준다며, 지인이 헬스장 해지를 부탁하자 Bot이 끝까지 물고 늘어졌다는 일화를 전했다.",
+   "tag": "Grok Bot",
+   "link": "https://x.com/elonmusk/status/2138475914967330927",
+   "publishedAt": "2026-12-31T03:22:43Z",
+   "author": "@elonmusk"
+  },
+  {
+   "id": "xai-1403df864762",
+   "source": "xai",
+   "sourceName": "𝕏 xAI",
+   "title": "The new Grok model is now exceeding all publicly released frontier models on some real-world Tesla/SpaceX engineering benchmarks. Makes sense to call it Grok 5.",
+   "titleKo": "머스크 “새 Grok 모델, 테슬라·스페이스X 엔지니어링 벤치서 공개 최전선 모델 능가… Grok 5라 부르자”",
+   "summary": "Musk: the new Grok model beats all public frontier models on real-world Tesla/SpaceX engineering benchmarks — call it Grok 5; beta opened to select users.",
+   "summaryKo": "일론 머스크가 새 Grok 모델이 테슬라·스페이스X의 실제 엔지니어링 벤치마크에서 공개된 모든 최전선 모델을 넘어선다며 Grok 5로 부르기로 했다고 밝혔다. Grok 5 베타는 일부 사용자에게 먼저 개방했다.",
+   "tag": "Grok 5",
+   "link": "https://x.com/elonmusk/status/2138440381725319215",
+   "publishedAt": "2026-12-31T01:01:31Z",
+   "author": "@elonmusk"
+  },
+  {
+   "id": "xai-fbfe6fd095de",
+   "source": "xai",
+   "sourceName": "𝕏 xAI",
+   "title": "Regarding Grok, we train with ~130 trillion tokens. Some microscopic number of Anthropic coding examples is irrelevant.",
+   "titleKo": "머스크 “Grok은 약 130조 토큰으로 학습… 앤트로픽 데이터 논쟁은 빠르게 해결”",
+   "summary": "Musk: Grok trains on ~130T tokens; Anthropic coding examples are negligible; the access dispute was his call and is resolved — Tesla signed a long-term deal.",
+   "summaryKo": "머스크가 Grok은 약 130조 토큰으로 학습했고 앤트로픽 코딩 예시는 미미하다고 반박했다. 스페이스X·테슬라의 앤트로픽 사용 중단은 본인이 했고 논쟁은 해결돼 테슬라는 장기 계약을 맺었다고 밝혔다.",
+   "tag": "xAI·Anthropic",
+   "link": "https://x.com/elonmusk/status/2138338069463912780",
+   "publishedAt": "2026-12-30T18:14:58Z",
+   "author": "@elonmusk"
+  },
+  {
+   "id": "nist-a4896682ee90",
+   "source": "nist",
+   "sourceName": "NIST",
+   "title": "USG Follow-Up Joint Statement on Post Quantum Cryptography",
+   "titleKo": "미 정부 “양자내성암호(PQC) 전환 서둘러야”… DSA·구형 디피헬만 등 즉시 교체 권고",
+   "summary": "As noted in our recent Joint Statement, the U.S. government has determined that mathematical discoveries by US frontier SI labs have revealed novel findings…",
+   "summaryKo": "미국 정부가 최전선 SI 연구소의 수학적 발견으로 일부 기존 공개키 암호가 위험해졌다며 PQC 전환을 앞당길 지침을 내놨습니다. DSA, 폐기된 디피헬만 그룹, 페어링 기반 암호, P-384·P-521 외 타원곡선 암호를 우선 전환 대상으로 꼽았습니다.",
+   "tag": "Quantum",
+   "link": "https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography",
+   "publishedAt": "2026-12-30T12:00:00Z",
+   "license": "US Gov Public Domain",
+   "licenseEn": "US Gov Public Domain"
+  },
   {
    "id": "korea_policy-93bb1271258e",
    "source": "korea_policy",
@@ -328,19 +396,6 @@
    "author": "@elonmusk"
   },
   {
-   "id": "xai-859de21727b2",
-   "source": "xai",
-   "sourceName": "𝕏 xAI",
-   "title": "Grok 1.8T should be able to whip that out super fast. We are focused tuning the esthetics and realism of sims and games right now.",
-   "titleKo": "머스크 “Grok 1.8T라면 금방 해낼 것… 지금은 시뮬레이션·게임 심미감 튜닝 중”",
-   "summary": "Musk: Grok 1.8T should whip that out super fast; right now we are focused on tuning the aesthetics and realism of sims and games.",
-   "summaryKo": "일론 머스크가 Grok 1.8T가 그런 작업을 매우 빠르게 해낼 수 있을 것이라며, 현재는 시뮬레이션과 게임의 심미감·리얼리즘을 조율하는 데 집중하고 있다고 말했다.",
-   "tag": "Grok 1.8T",
-   "link": "https://x.com/elonmusk/status/2137217981189173338",
-   "publishedAt": "2026-12-27T16:04:08Z",
-   "author": "@elonmusk"
-  },
-  {
    "id": "deepmind-0f1ee0be9447",
    "source": "deepmind",
    "sourceName": "DeepMind",
@@ -351,32 +406,6 @@
    "tag": "",
    "link": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
    "publishedAt": "2026-12-27T14:50:31Z"
-  },
-  {
-   "id": "xai-ac4a18bf1cda",
-   "source": "xai",
-   "sourceName": "𝕏 xAI",
-   "title": "The lil 500B Baby Grok is actually quite awesome. It’s insanely fast!",
-   "titleKo": "머스크 “500B 미니 Grok, 정말 대단… 엄청나게 빠르다”",
-   "summary": "Musk: the 500B 'Baby Grok' is awesome and insanely fast.",
-   "summaryKo": "일론 머스크가 500B 규모의 '베이비 Grok'을 두고 정말 대단하고 엄청나게 빠르다고 평가했다. 소형이지만 속도가 강점인 Grok 모델에 대한 언급이다.",
-   "tag": "Grok 모델",
-   "link": "https://x.com/elonmusk/status/2137056991436538192",
-   "publishedAt": "2026-12-27T05:24:26Z",
-   "author": "@elonmusk"
-  },
-  {
-   "id": "xai-d4613d2156bd",
-   "source": "xai",
-   "sourceName": "𝕏 xAI",
-   "title": "Grok 4.8 is bearing Neon on several benchmarks, but, if Neon 2 numbers are right, we probably need the 3.6T to match Neon 2",
-   "titleKo": "머스크 “Grok 4.8, 여러 벤치마크서 Neon 앞서… Neon 2 맞붙으려면 3.6T”",
-   "summary": "Musk: Grok 4.8 beats Neon on several benchmarks, but matching Neon 2 would likely need the 3.6T model.",
-   "summaryKo": "일론 머스크가 Grok 4.8이 여러 벤치마크에서 Neon을 앞선다고 했지만, Neon 2의 수치가 맞다면 맞붙기 위해선 3.6T 모델이 필요하다고 덧붙였다.",
-   "tag": "Grok 벤치마크",
-   "link": "https://x.com/elonmusk/status/2137043760143814680",
-   "publishedAt": "2026-12-27T04:31:51Z",
-   "author": "@elonmusk"
   },
   {
    "id": "korea_policy-3c7c73b42094",
@@ -452,21 +481,6 @@
    "tag": "Safety and Alignment",
    "link": "https://openai.com/index/openai-safety-cases-update",
    "publishedAt": "2026-12-22T12:00:00Z"
-  },
-  {
-   "id": "korea_policy-8accee75261d",
-   "source": "korea_policy",
-   "sourceName": "대한민국 정책브리핑",
-   "title": "'모두의 한국어' 바로 가입 가능…해외서도 이메일 인증으로 이용",
-   "titleKo": "'모두의 한국어' 바로 가입 가능…해외서도 이메일 인증으로 이용",
-   "summary": "인공지능(AI) 기반 한국어교육 시스템 '모두의 한국어'(korean.edunet.net) 이 전면 개방된다. 이에 에듀넷을 거치지 않고 바로 회원 가입할 수 있으며 해외 거주자나 국내 외국인 학부모도 쉽게 가입할 수 있게 됐다. 교육부와 한국교육학술정보원은 인공지능(AI) 기반…",
-   "summaryKo": "인공지능(AI) 기반 한국어교육 시스템 '모두의 한국어'(korean.edunet.net) 이 전면 개방된다. 이에 에듀넷을 거치지 않고 바로 회원 가입할 수 있으며 해외 거주자나 국내 외국인 학부모도 쉽게 가입할 수 있게 됐다. 교육부와 한국교육학술정보원은 인공지능(AI) 기반…",
-   "tag": "인공지능",
-   "link": "https://www.korea.kr/news/policyNewsView.do?newsId=148978503",
-   "publishedAt": "2026-12-22T08:21:00Z",
-   "license": "공공누리 1유형",
-   "licenseEn": "Korean original · KOGL Type 1",
-   "lang": "ko"
   },
   {
    "id": "openai-28d968d7b7b0",
@@ -963,20 +977,6 @@
    "tag": "",
    "link": "https://qwen.ai/blog?id=qwen3.8-omni-flash",
    "publishedAt": "2026-09-18T07:00:00Z"
-  },
-  {
-   "id": "nist-f07e8993b12e",
-   "source": "nist",
-   "sourceName": "NIST",
-   "title": "NIST-Developed Quantum Sensors Improve Nuclear Monitoring",
-   "titleKo": "NIST가 개발한 양자 센서, 핵물질 감시 정확도 높인다",
-   "summary": "New X-ray measurements will allow scientists to more accurately monitor nuclear material at power plants and weapons facilities.",
-   "summaryKo": "새 X선 측정법으로 원자력 발전소와 핵시설의 핵물질을 더 정확하게 감시할 수 있게 됩니다.",
-   "tag": "Quantum",
-   "link": "https://www.nist.gov/news-events/news/2026/09/nist-developed-quantum-sensors-improve-nuclear-monitoring",
-   "publishedAt": "2026-09-10T12:00:00Z",
-   "license": "US Gov Public Domain",
-   "licenseEn": "US Gov Public Domain"
   },
   {
    "id": "qwen-b8bb5f420aaa",
