@@ -114,6 +114,71 @@
     .dpad{grid-template-columns:repeat(3, 37px); grid-template-rows:repeat(3, 37px);}
     .abtn{width:72px; height:72px;}
   }
+
+  /* ---------- 🏆 온라인 TOP 10 랭킹 ---------- */
+  .rk-chip{gap:4px;}
+  .rk-chip .rk-long{font-size:11px; letter-spacing:.02em;}
+  @media (max-width:560px){ .rk-chip .rk-long{display:none;} }
+  @media (max-width:430px){
+    #topbar{gap:5px; padding:7px 8px 4px;}
+    .top-link{padding:6px 8px; font-size:11px;}
+    .top-right{gap:4px;}
+    .chip{padding:6px 8px; min-width:30px;}
+  }
+
+  .ov-rank{width:min(100%, 262px); display:flex; flex-direction:column; align-items:stretch; gap:calc(var(--s)*2.5); margin:0; padding:calc(var(--s)*6) calc(var(--s)*10); border-radius:calc(var(--s)*11); background:rgba(16,22,44,.82); border:1px solid rgba(90,110,170,.36); color:#dfe8ff; font-family:inherit; font-size:calc(var(--s)*9.4); line-height:1.25; cursor:pointer; text-align:left;}
+  .ov-rank:hover{border-color:var(--acc);}
+  .ov-rank:active{transform:translateY(1px);}
+  .ov-rank .rkp-head{display:flex; justify-content:space-between; align-items:baseline; gap:6px; font-weight:900; font-size:calc(var(--s)*10); color:#fff; letter-spacing:.02em;}
+  .ov-rank .rkp-head i{font-style:normal; font-weight:700; font-size:calc(var(--s)*8.4); color:var(--dim);}
+  .ov-rank .rkp-row{display:grid; grid-template-columns:calc(var(--s)*16) minmax(0,1fr) auto; align-items:center; gap:calc(var(--s)*5);}
+  .ov-rank .rkp-row b{font-size:calc(var(--s)*10); text-align:center;}
+  .ov-rank .rkp-name{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:800; color:#f0f4ff;}
+  .ov-rank .rkp-score{color:#ffe08a; font-weight:900; font-variant-numeric:tabular-nums;}
+  .ov-rank .rkp-empty{color:#aab7dd; font-size:calc(var(--s)*9.2);}
+  .ov-rank .rkp-more{font-size:calc(var(--s)*8.4); color:var(--acc); text-align:right; font-weight:800;}
+
+  #rkEntry:empty{display:none;}
+  .rk-inline{display:flex; flex-direction:column; align-items:center; width:100%;}
+  .rk-entry{width:min(100%, 300px); display:flex; flex-direction:column; gap:6px; padding:8px 10px; border-radius:12px; background:rgba(16,22,44,.88); border:1px solid rgba(90,110,170,.36); text-align:left; color:#e8edff;}
+  .rk-entry.rk-wait,.rk-entry.rk-done{align-items:center; text-align:center;}
+  .rk-entry .rk-qual{font-size:12px; font-weight:900; color:#ffe08a; text-align:center; line-height:1.3;}
+  .rk-entry .rk-qual i{font-style:normal; font-weight:800; color:var(--acc); margin-left:4px;}
+  .rk-entry .rk-form{display:flex; flex-direction:column; gap:6px;}
+  .rk-input{width:100%; min-width:0; font-family:inherit; font-size:13px; font-weight:700; color:#fff; background:#0a1022; border:1px solid #3c4c85; border-radius:9px; padding:8px 9px; outline:none; -webkit-user-select:text; user-select:text; -webkit-text-size-adjust:100%;}
+  .rk-input:focus{border-color:var(--acc); box-shadow:0 0 0 2px rgba(79,216,255,.22);}
+  .rk-input::placeholder{color:#7d8ab5; font-weight:600;}
+  .rk-btn{flex:0 0 auto; font-family:inherit; font-weight:900; font-size:12.5px; line-height:1.15; color:#06121c; background:linear-gradient(180deg,#ffffff, var(--acc) 58%, var(--acc2)); border:none; border-radius:9px; padding:8px 11px; cursor:pointer; white-space:nowrap; box-shadow:0 0 12px var(--glow);}
+  .rk-btn:active{transform:translateY(1px);}
+  .rk-btn:disabled{opacity:.6; cursor:default;}
+  .rk-btn.ghost{background:rgba(20,26,48,.9); color:#dbe4ff; border:1px solid var(--line); box-shadow:none; font-size:11.5px; padding:6px 11px;}
+  .rk-btn.small{font-size:11px; padding:6px 10px;}
+  .rk-msg{font-size:11.5px; line-height:1.35; color:#b9c5ea; font-weight:700;}
+  .rk-msg.bad{color:#ffb3c1;}
+  .rk-msg.good{color:#9dffd0;}
+  .ov-toplink{margin:0; padding:4px 10px; font-family:inherit; font-size:calc(var(--s)*9.2); font-weight:800; letter-spacing:.02em; color:#bcd0ff; background:rgba(18,24,46,.8); border:1px solid var(--line); border-radius:999px; cursor:pointer;}
+  .ov-toplink:hover{border-color:var(--acc);}
+
+  #rankModal{position:fixed; inset:0; z-index:70; display:flex; align-items:center; justify-content:center; padding:14px; background:rgba(3,5,12,.8); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);}
+  .rk-sheet{width:min(100%, 430px); max-height:min(88dvh, 620px); overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; padding:13px 13px 15px; border-radius:18px; background:linear-gradient(180deg,#182040,#0b1020 78%); border:1px solid #36457a; box-shadow:0 22px 60px rgba(0,0,0,.72), 0 0 30px var(--glow); color:var(--ink);}
+  .rk-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:9px;}
+  .rk-title{margin:0; font-size:17px; font-weight:900; letter-spacing:-.01em; text-shadow:0 0 12px var(--glow);}
+  .rk-close{flex:0 0 auto; width:32px; height:32px; border-radius:999px; border:1px solid var(--line); background:rgba(20,26,48,.9); color:#dbe4ff; font-family:inherit; font-size:14px; cursor:pointer;}
+  .rk-close:hover{border-color:var(--acc);}
+  .rk-gtabs{display:flex; gap:5px; margin-bottom:9px;}
+  .rk-gtab{flex:1 1 0; min-width:0; padding:7px 4px; border-radius:10px; border:1px solid var(--line); background:rgba(16,21,40,.9); color:#9aa7cf; font-family:inherit; font-size:11.5px; font-weight:800; cursor:pointer; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .rk-gtab.on{color:#fff; border-color:var(--acc); background:linear-gradient(180deg,#22305e,#141b36); box-shadow:0 0 12px var(--glow);}
+  .rk-note{margin:0 2px 8px; font-size:11.5px; color:var(--dim); letter-spacing:.01em;}
+  .rk-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:5px;}
+  .rk-row{display:grid; grid-template-columns:34px minmax(0,1fr) auto 70px; align-items:center; gap:8px; padding:8px 9px; border-radius:11px; background:rgba(18,24,46,.78); border:1px solid rgba(80,100,160,.24);}
+  .rk-row .rk-pos{font-size:13px; font-weight:900; text-align:center; color:#c9d4f5; white-space:nowrap;}
+  .rk-row .rk-name{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px; font-weight:800; color:#fff;}
+  .rk-row .rk-name em{font-style:normal; font-size:10px; font-weight:900; color:#07121e; background:var(--acc); border-radius:999px; padding:1px 6px; margin-left:4px; vertical-align:1px;}
+  .rk-row .rk-score{font-size:13.5px; font-weight:900; color:#ffe08a; text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .rk-row .rk-stage{font-size:10.5px; color:var(--dim); text-align:right; white-space:nowrap;}
+  .rk-row.me{background:linear-gradient(90deg, rgba(79,216,255,.24), rgba(138,125,255,.13)); border-color:var(--acc); box-shadow:0 0 14px var(--glow);}
+  .rk-empty{list-style:none; padding:22px 10px; text-align:center; font-size:12.5px; line-height:1.55; color:#b9c5ea; background:rgba(16,21,40,.6); border:1px dashed #3a4877; border-radius:12px;}
+  .rk-empty.bad{color:#ffc0cc;}
 </style>
 </head>
 <body data-g="star">
@@ -121,6 +186,7 @@
 <header id="topbar">
   <a class="top-link" href="https://ainovel.io/" data-i18n="back">← AI 소설가든으로 돌아가기</a>
   <div class="top-right">
+    <button type="button" class="chip rk-chip" id="rankBtn" data-i18n-aria="rank_aria" data-i18n-title="rank_aria">🏆<span class="rk-long" data-i18n="rank_btn">TOP 10</span></button>
     <button type="button" class="chip" id="langBtn" aria-label="Language">EN</button>
     <button type="button" class="chip" id="soundBtn" data-i18n-aria="mute">🔊</button>
     <button type="button" class="chip" id="pauseBtn" data-i18n-aria="pause" data-i18n-title="pause">⏸</button>
@@ -159,6 +225,22 @@
   <div class="actwrap">
     <button type="button" class="abtn" id="btnAct" data-k="act">발사</button>
     <span class="clbl actlbl"><b id="lblActTxt" data-i18n="lbl_fire">발사 FIRE</b><i>(Space)</i></span>
+  </div>
+</div>
+
+<div id="rankModal" hidden>
+  <div class="rk-sheet" role="dialog" aria-modal="true" aria-labelledby="rkTitle">
+    <div class="rk-head">
+      <strong class="rk-title" id="rkTitle" data-i18n="rk_modal_title">🏆 온라인 TOP 10</strong>
+      <button type="button" class="rk-close" id="rkClose" data-i18n-aria="rk_close" aria-label="닫기">✕</button>
+    </div>
+    <div class="rk-gtabs" id="rkGtabs" role="tablist" aria-label="Games">
+      <button type="button" class="rk-gtab" role="tab" data-rgame="star" aria-selected="false" data-i18n="tab_star">🚀 별빛 편대</button>
+      <button type="button" class="rk-gtab" role="tab" data-rgame="pantry" aria-selected="false" data-i18n="tab_pantry">🐿️ 다람쥐 창고</button>
+      <button type="button" class="rk-gtab" role="tab" data-rgame="tower" aria-selected="false" data-i18n="tab_tower">🔨 철탑의 망치</button>
+    </div>
+    <div class="rk-note" id="rkNote"></div>
+    <ol class="rk-list" id="rkList"></ol>
   </div>
 </div>
 
@@ -236,7 +318,34 @@ tower_g4: '꼭대기 구조 신호등까지 오르면 클리어!',
 wave: '웨이브', stage: '스테이지',
 wave_clear: '웨이브 클리어!', stage_clear: '스테이지 클리어!',
 acorn_bonus: '도토리 보너스', tower_bonus: '구조 보너스',
-towerA: '철탑 A', towerB: '철탑 B'
+towerA: '철탑 A', towerB: '철탑 B',
+rank_btn: 'TOP 10',
+rank_aria: '온라인 TOP 10 랭킹 보기',
+rk_modal_title: '🏆 온라인 TOP 10',
+rk_modal_sub: '{game} · 온라인 최고 점수',
+rk_close: '닫기',
+rk_loading: '랭킹 불러오는 중…',
+rk_empty: '아직 기록이 없어요. 첫 1위의 주인이 되어 보세요!',
+rk_error: '랭킹을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.',
+rk_retry: '↻ 다시 시도',
+rk_me: '나',
+rk_stage: '스테이지 {n}',
+rk_preview_sub: '온라인',
+rk_preview_empty: '아직 기록 없음 · 첫 1위를 노려 보세요!',
+rk_preview_more: '전체 보기 ›',
+rk_qualify_title: '🏆 TOP 10 등록 가능!',
+rk_qualify_sub: '예상 {rank}위',
+rk_nick_ph: '닉네임 1~12자',
+rk_register: '🏆 랭킹 등록',
+rk_registering: '등록 중…',
+rk_registered: '🏆 {rank}위로 등록 완료!',
+rk_view: '🏆 TOP 10 보기',
+rk_out: '아쉽게도 TOP 10 밖이에요 (10위 {score}점)',
+rk_nick_err_len: '닉네임을 1~12자로 입력해 주세요.',
+rk_nick_err_bad: '쓸 수 없는 닉네임이에요 (욕설·광고 링크 금지).',
+rk_fail_auth: '로그인에 실패해 등록하지 못했어요. 다시 시도해 주세요.',
+rk_fail_net: '네트워크 오류로 등록하지 못했어요. 다시 시도해 주세요.',
+rk_fail_perm: '지금은 랭킹 등록을 할 수 없어요.'
 },
 en: {
 back: '← Back to AI Novel Garden',
@@ -272,7 +381,34 @@ tower_g4: 'Climb to the rescue beacon at the top!',
 wave: 'WAVE', stage: 'STAGE',
 wave_clear: 'WAVE CLEAR!', stage_clear: 'STAGE CLEAR!',
 acorn_bonus: 'Acorn bonus', tower_bonus: 'Rescue bonus',
-towerA: 'Iron Tower A', towerB: 'Iron Tower B'
+towerA: 'Iron Tower A', towerB: 'Iron Tower B',
+rank_btn: 'TOP 10',
+rank_aria: 'View online TOP 10 ranking',
+rk_modal_title: '🏆 Online TOP 10',
+rk_modal_sub: '{game} · Best online scores',
+rk_close: 'Close',
+rk_loading: 'Loading rankings…',
+rk_empty: 'No scores yet. Be the first to claim #1!',
+rk_error: 'Couldn’t load the ranking. Please try again in a moment.',
+rk_retry: '↻ Try again',
+rk_me: 'me',
+rk_stage: 'Stage {n}',
+rk_preview_sub: 'online',
+rk_preview_empty: 'No scores yet · Be the first #1!',
+rk_preview_more: 'See all ›',
+rk_qualify_title: '🏆 You made the TOP 10!',
+rk_qualify_sub: 'Projected #{rank}',
+rk_nick_ph: 'Nickname (1–12)',
+rk_register: '🏆 Submit score',
+rk_registering: 'Submitting…',
+rk_registered: '🏆 Registered at #{rank}!',
+rk_view: '🏆 View TOP 10',
+rk_out: 'Just outside the TOP 10 (10th: {score})',
+rk_nick_err_len: 'Enter a nickname of 1–12 characters.',
+rk_nick_err_bad: 'That nickname isn’t allowed (no profanity or links).',
+rk_fail_auth: 'Sign-in failed, so your score wasn’t saved. Please try again.',
+rk_fail_net: 'Network error — your score wasn’t saved. Please try again.',
+rk_fail_perm: 'Ranking submissions aren’t available right now.'
 }
 };
 var lang = lsGet('arcade.lang', 'ko') === 'en' ? 'en' : 'ko';
@@ -303,6 +439,7 @@ lb.textContent = lang === 'ko' ? 'EN' : '한';
 updateSoundBtn();
 updateCtrlLabels();
 if (state === 'menu' || state === 'paused' || state === 'over') showOverlay(state);
+if (rankOpen) renderRankModal();
 }
 
 /* ============================================================
@@ -422,6 +559,16 @@ return s;
 var prevSnap = { left:false, right:false, up:false, down:false, act:false };
 
 window.addEventListener('keydown', function(e){
+var tg = e.target;
+var tag = tg && tg.tagName ? tg.tagName : '';
+if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (tg && tg.isContentEditable)){
+if (e.code === 'Escape' && tg.blur) tg.blur();
+return;
+}
+if (rankOpen){
+if (e.code === 'Escape'){ e.preventDefault(); closeRankModal(); }
+return;
+}
 var k = KEYMAP[e.code];
 if (k){
 if (e.repeat) { e.preventDefault(); return; }
@@ -1970,6 +2117,7 @@ html = '<div class="ov">' +
 '<div class="ov-best">' + t('best') + ' ' + pad(g.hi, 6) + '</div>' +
 '<ul class="ov-guide">' + g.guideKeys.map(function(k){ return '<li>' + t(k) + '</li>'; }).join('') + '</ul>' +
 '<p class="ov-ctrl">' + t(g.ctrlKey || 'ctrl_plat') + '</p>' +
+'<button type="button" class="ov-rank" id="ovRankBtn" data-ov="rank">' + rankPreviewHTML(GAME) + '</button>' +
 '<button type="button" class="ov-btn" data-ov="start">' + t('start') + '</button>' +
 '<p class="ov-hint">' + t('hint_keys') + '</p>' +
 '</div>';
@@ -1990,8 +2138,10 @@ html = '<div class="ov">' +
 '<div><span>' + t('score') + '</span><b>' + pad(g.score, 6) + '</b></div>' +
 '<div><span>' + t('best') + '</span><b class="bestv">' + pad(g.hi, 6) + '</b></div>' +
 '</div>' +
+'<div id="rkEntry" class="rk-inline">' + rankEntryHTML() + '</div>' +
 '<button type="button" class="ov-btn" data-ov="again">' + t('again') + '</button>' +
 '<p class="ov-hint">' + t('hint_keys') + '</p>' +
+'<button type="button" class="ov-toplink" data-ov="rank">' + t('rk_view') + '</button>' +
 '</div>';
 }
 ovl.innerHTML = html;
@@ -2023,6 +2173,7 @@ if (g.score > g.hi) g.hi = g.score;
 lsSet(g.hiKey, String(g.hi));
 state = 'over';
 Snd.over();
+beginOverRank(g);
 showOverlay('over');
 }
 function switchGame(id){
@@ -2042,6 +2193,7 @@ games[id].reset();
 state = 'menu';
 showOverlay('menu');
 lsSet('arcade.game', id);
+menuRank(id);
 }
 function toggleSound(){
 Snd.on = !Snd.on;
@@ -2057,6 +2209,347 @@ b.setAttribute('aria-label', t(Snd.on ? 'mute' : 'unmute'));
 b.title = t(Snd.on ? 'mute' : 'unmute');
 }
 
+
+/* ============================================================
+🏆 온라인 TOP 10 랭킹 (Cloud Firestore · ai-novel-garden 인증 재사용)
+============================================================ */
+var FB_CFG = {
+apiKey: "AIzaSyB7pyTzjT2nksTJ0WvN8-ttPeBDT7lXsnI",
+authDomain: "ai-novel-garden.firebaseapp.com",
+projectId: "ai-novel-garden",
+storageBucket: "ai-novel-garden.firebasestorage.app",
+messagingSenderId: "1004051898897",
+appId: "1:1004051898897:web:adddb486ec11a09d3407b0"
+};
+var CLOUD = { promise:null, app:null, auth:null, db:null, api:null };
+var RANK_GAMES = ['star', 'pantry', 'tower'];
+var rankCache = { star:null, pantry:null, tower:null };
+var rankState = { star:'idle', pantry:'idle', tower:'idle' };
+var rankSeq = { star:0, pantry:0, tower:0 };
+var rankInflight = { star:null, pantry:null, tower:null };
+var rankStub = {};
+var rankOpen = false, rankView = 'star';
+var nickDraft = '', pendingDisplayName = '';
+var myReg = {};
+(function(){ for (var i = 0; i < RANK_GAMES.length; i++){ var g = RANK_GAMES[i]; try { var raw = lsGet('arcade.myreg.' + g, ''); if (raw) myReg[g] = JSON.parse(raw); } catch (e) {} } })();
+var NICK_BAD = ['시발','씨발','시팔','씨팔','시봉','ㅅㅂ','ㅆㅂ','씹','좆','좃','존나','좆같','개새끼','개색끼','새끼','병신','뱅신','ㅂㅅ','등신','미친놈','미친년','염병','지랄','닥쳐','꺼져','걸레','창녀','야동','섹스','자위','애미','애비','후레자식','느금마','엠창','ㅈㄴ','ㄲㅈ','fuck','shit','bitch','asshole','bastard','cunt','dick','pussy','porn','nude','nigger','fag','slut','whore','rape','hitler','nazi'];
+var NICK_LINK_RE = /(https?:|www\.|t\.me\/|bit\.ly|\.(com|net|org|kr|io|xyz|gg|me|ly)\b)/i;
+var overRank = { phase:'none', game:'', score:0, stage:0, rank:0, busy:false, msg:'', msgKind:'' };
+
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(ch){ return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[ch]; }); }
+function fmtScore(n){ n = Math.max(0, Math.floor(Number(n) || 0)); var s = String(n), out = ''; while (s.length > 3){ out = ',' + s.slice(-3) + out; s = s.slice(0, -3); } return s + out; }
+function medal(i){ return i === 0 ? '🥇' : (i === 1 ? '🥈' : (i === 2 ? '🥉' : String(i + 1))); }
+function fmtKey(key, vars){
+var s = t(key);
+for (var k in vars){ if (vars.hasOwnProperty(k)) s = s.split('{' + k + '}').join(String(vars[k])); }
+return s;
+}
+
+function loadCloud(){
+if (CLOUD.promise) return CLOUD.promise;
+CLOUD.promise = Promise.all([
+import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),
+import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js'),
+import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js')
+]).then(function(m){
+var A = m[0], AU = m[1], DB = m[2];
+var app = A.initializeApp(FB_CFG);
+var auth = AU.getAuth(app);
+var db = DB.getFirestore(app);
+CLOUD.app = app; CLOUD.auth = auth; CLOUD.db = db;
+CLOUD.api = {
+signInAnonymously: AU.signInAnonymously, onAuthStateChanged: AU.onAuthStateChanged,
+GoogleAuthProvider: AU.GoogleAuthProvider, signInWithPopup: AU.signInWithPopup,
+collection: DB.collection, query: DB.query, orderBy: DB.orderBy, limit: DB.limit,
+getDocs: DB.getDocs, addDoc: DB.addDoc, serverTimestamp: DB.serverTimestamp
+};
+try {
+AU.onAuthStateChanged(auth, function(u){
+if (u && u.displayName && !lsGet('arcade.nick', '')){ pendingDisplayName = String(u.displayName).trim().slice(0, 12); prefillNick(); }
+});
+} catch (e) {}
+return CLOUD;
+});
+CLOUD.promise.catch(function(){ CLOUD.promise = null; });
+return CLOUD.promise;
+}
+function prefillNick(){
+if (nickDraft || !pendingDisplayName) return;
+var inp = document.getElementById('rkNick');
+if (inp && !inp.value){ nickDraft = pendingDisplayName; inp.value = pendingDisplayName; }
+}
+
+function ensureRank(g, force){
+if (rankStub[g]){ rankCache[g] = rankStub[g]; rankState[g] = 'ready'; return Promise.resolve(rankStub[g]); }
+if (!force && rankState[g] === 'ready' && rankCache[g]) return Promise.resolve(rankCache[g]);
+if (!force && rankInflight[g]) return rankInflight[g];
+rankState[g] = 'loading';
+var seq = ++rankSeq[g];
+var p = loadCloud().then(function(C){
+var q = C.api.query(C.api.collection(C.db, 'arcade_scores', g, 'entries'), C.api.orderBy('score', 'desc'), C.api.limit(10));
+return C.api.getDocs(q);
+}).then(function(snap){
+var arr = [];
+snap.forEach(function(d){ var v = d.data() || {}; arr.push({ id:d.id, name:String(v.name == null ? '' : v.name), score:Number(v.score) || 0, stage:Number(v.stage) || 1, uid:String(v.uid || '') }); });
+arr.sort(function(a, b){ return b.score - a.score; });
+if (arr.length > 10) arr = arr.slice(0, 10);
+if (seq === rankSeq[g]){ rankCache[g] = arr; rankState[g] = 'ready'; }
+return arr;
+});
+rankInflight[g] = p;
+p.then(function(){ if (rankInflight[g] === p) rankInflight[g] = null; }, function(){ if (rankSeq[g] === seq) rankState[g] = 'error'; if (rankInflight[g] === p) rankInflight[g] = null; });
+return p;
+}
+function projectedRank(g, score){
+var list = rankCache[g] || [], r = 1;
+for (var i = 0; i < list.length; i++){ if (list[i].score > score) r++; }
+return r;
+}
+
+function rankPreviewHTML(g){
+var st = rankState[g];
+var head = '<span class="rkp-head">🏆 TOP 10 <i>' + esc(t('rk_preview_sub')) + '</i></span>';
+if (st === 'ready' && rankCache[g]){
+var list = rankCache[g];
+if (!list.length) return head + '<span class="rkp-empty">' + esc(t('rk_preview_empty')) + '</span>';
+var rows = '';
+for (var i = 0; i < Math.min(3, list.length); i++){
+var e = list[i];
+rows += '<span class="rkp-row"><b>' + medal(i) + '</b><span class="rkp-name">' + esc(e.name) + '</span><span class="rkp-score">' + fmtScore(e.score) + '</span></span>';
+}
+return head + rows + '<span class="rkp-more">' + esc(t('rk_preview_more')) + '</span>';
+}
+if (st === 'error') return head + '<span class="rkp-empty">' + esc(t('rk_error')) + '</span>';
+return head + '<span class="rkp-empty">' + esc(t('rk_loading')) + '</span>';
+}
+function paintMenuRank(){
+if (state !== 'menu') return;
+var el = document.getElementById('ovRankBtn');
+if (el) el.innerHTML = rankPreviewHTML(GAME);
+}
+function menuRank(id){
+if (GAME !== id) return;
+if (rankStub[id]){ rankCache[id] = rankStub[id]; rankState[id] = 'ready'; paintMenuRank(); return; }
+if (rankState[id] === 'ready' && rankCache[id]){ paintMenuRank(); return; }
+paintMenuRank();
+ensureRank(id, rankState[id] === 'error').then(function(){
+if (GAME === id && state === 'menu') paintMenuRank();
+if (rankOpen && rankView === id) renderRankModal();
+}, function(){
+if (GAME === id && state === 'menu') paintMenuRank();
+if (rankOpen && rankView === id) renderRankModal();
+});
+}
+
+function rankEntryHTML(){
+var o = overRank;
+if (o.phase === 'none') return '';
+if (o.phase === 'loading') return '<div class="rk-entry rk-wait"><span class="rk-msg">' + esc(t('rk_loading')) + '</span></div>';
+if (o.phase === 'error') return '<div class="rk-entry rk-wait"><span class="rk-msg bad">' + esc(t('rk_error')) + '</span><button type="button" class="rk-btn ghost" data-ov="rkretry">' + esc(t('rk_retry')) + '</button></div>';
+if (o.phase === 'out'){
+var list = rankCache[o.game] || [];
+var tenth = list.length ? list[list.length - 1].score : 0;
+return '<div class="rk-entry rk-wait"><span class="rk-msg">' + esc(fmtKey('rk_out', { score: fmtScore(tenth) })) + '</span></div>';
+}
+if (o.phase === 'done'){
+return '<div class="rk-entry rk-done"><span class="rk-msg good">' + esc(fmtKey('rk_registered', { rank: o.rank })) + '</span><button type="button" class="rk-btn" data-ov="rank">' + esc(t('rk_view')) + '</button></div>';
+}
+var val = nickDraft || pendingDisplayName || lsGet('arcade.nick', '');
+if (!nickDraft && val) nickDraft = val;
+var rank = projectedRank(o.game, o.score);
+return '<div class="rk-entry">' +
+'<div class="rk-qual">' + esc(t('rk_qualify_title')) + ' <i>' + esc(fmtKey('rk_qualify_sub', { rank: rank })) + '</i></div>' +
+'<div class="rk-form">' +
+'<input id="rkNick" class="rk-input" type="text" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="' + esc(t('rk_nick_ph')) + '" aria-label="' + esc(t('rk_nick_ph')) + '" value="' + esc(val) + '">' +
+'<button type="button" class="rk-btn" id="rkRegBtn" data-ov="rkregister"' + (o.busy ? ' disabled' : '') + '>' + esc(o.busy ? t('rk_registering') : t('rk_register')) + '</button>' +
+'</div>' +
+(o.msg ? '<span class="rk-msg ' + (o.msgKind === 'ok' ? 'good' : 'bad') + '">' + esc(o.msg) + '</span>' : '') +
+'</div>';
+}
+function paintOverRank(focus){
+if (state !== 'over') return;
+var el = document.getElementById('rkEntry');
+if (!el) return;
+el.innerHTML = rankEntryHTML();
+if (focus){ var inp = document.getElementById('rkNick'); if (inp){ try { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e) {} } }
+}
+function applyOverRankList(list){
+var o = overRank;
+if (!(o.score > 0) || o.score > 999999 || o.stage < 1 || o.stage > 999){ o.phase = 'none'; return; }
+if (list.length < 10 || o.score > list[9].score){ o.phase = 'qualify'; o.rank = projectedRank(o.game, o.score); }
+else o.phase = 'out';
+}
+function beginOverRank(g){
+var sc = Math.floor(g.score || 0), stg = Math.floor(g.stage || 1);
+overRank = { phase:'loading', game:GAME, score:sc, stage:stg, rank:0, busy:false, msg:'', msgKind:'' };
+if (!nickDraft) nickDraft = pendingDisplayName || lsGet('arcade.nick', '');
+if (!(sc > 0) || sc > 999999 || stg < 1 || stg > 999){ overRank.phase = 'none'; return; }
+if (rankStub[GAME]){ applyOverRankList(rankStub[GAME]); return; }
+ensureRank(GAME, true).then(function(list){
+if (state !== 'over' || overRank.game !== GAME) return;
+applyOverRankList(list);
+paintOverRank();
+}, function(){
+if (state !== 'over' || overRank.game !== GAME) return;
+overRank.phase = 'error';
+paintOverRank();
+});
+}
+function retryOverRank(){
+if (state !== 'over' || !overRank.game) return;
+if (overRank.score <= 0){ overRank.phase = 'none'; paintOverRank(); return; }
+overRank.phase = 'loading'; overRank.msg = '';
+paintOverRank();
+ensureRank(overRank.game, true).then(function(list){
+if (state !== 'over') return;
+applyOverRankList(list);
+paintOverRank();
+}, function(){
+if (state !== 'over') return;
+overRank.phase = 'error';
+paintOverRank();
+});
+}
+function validNick(n){
+if (typeof n !== 'string') return 'len';
+n = n.trim();
+var cl = Array.from(n).length;
+if (cl < 1 || cl > 12) return 'len';
+if (/[\u0000-\u001f\u007f<>]/.test(n)) return 'bad';
+var low = n.toLowerCase();
+var compact = low.replace(/[\s._\-·]+/g, '');
+for (var i = 0; i < NICK_BAD.length; i++){ if (compact.indexOf(NICK_BAD[i]) >= 0) return 'bad'; }
+if (NICK_LINK_RE.test(low)) return 'bad';
+return '';
+}
+function submitScore(){
+var o = overRank;
+if (state !== 'over' || o.phase !== 'qualify' || o.busy) return;
+var inp = document.getElementById('rkNick');
+var raw = inp ? inp.value : nickDraft;
+nickDraft = raw;
+var nick = String(raw == null ? '' : raw).trim().replace(/\s+/g, ' ');
+var bad = validNick(nick);
+if (bad){
+o.msg = t(bad === 'len' ? 'rk_nick_err_len' : 'rk_nick_err_bad'); o.msgKind = 'bad';
+paintOverRank(true);
+return;
+}
+o.busy = true; o.msg = ''; o.msgKind = '';
+paintOverRank();
+var game = o.game, score = o.score, stage = o.stage;
+ensureRank(game, true).then(function(list){
+if (overRank !== o) return;
+if (list.length >= 10 && score <= list[9].score){
+o.busy = false; o.phase = 'out';
+if (state === 'over') paintOverRank();
+if (rankOpen) renderRankModal();
+return;
+}
+return loadCloud().then(function(C){
+var authReady = C.auth.currentUser ? Promise.resolve(C.auth.currentUser) : C.api.signInAnonymously(C.auth).then(function(cred){ return cred.user; });
+return authReady.then(function(user){
+if (!user) throw { code: 'auth/no-user' };
+var ref = C.api.collection(C.db, 'arcade_scores', game, 'entries');
+return C.api.addDoc(ref, { game:game, name:nick, score:score, stage:stage, uid:user.uid, createdAt:C.api.serverTimestamp() });
+});
+}).then(function(docRef){
+lsSet('arcade.nick', nick);
+var reg = { id: docRef.id, name: nick, score: score, stage: stage };
+myReg[game] = reg;
+try { lsSet('arcade.myreg.' + game, JSON.stringify(reg)); } catch (e) {}
+return ensureRank(game, true).then(function(list2){
+var rk = projectedRank(game, score);
+for (var i = 0; i < list2.length; i++){ if (list2[i].id === docRef.id){ rk = i + 1; break; } }
+return { rank: rk };
+}, function(){ return { rank: projectedRank(game, score) }; });
+}).then(function(res){
+if (overRank !== o) return;
+o.busy = false; o.phase = 'done'; o.rank = res.rank; o.msg = ''; o.msgKind = '';
+if (state === 'over') paintOverRank();
+if (rankOpen) renderRankModal();
+Snd.power();
+});
+}).catch(function(err){
+if (overRank !== o) return;
+o.busy = false;
+var c = (err && err.code) || '';
+if (c === 'permission-denied') o.msg = t('rk_fail_perm');
+else if (c.indexOf('auth/') === 0) o.msg = t('rk_fail_auth');
+else o.msg = t('rk_fail_net');
+o.msgKind = 'bad';
+if (state === 'over') paintOverRank(true);
+});
+}
+
+function openRankModal(g){
+rankView = (g && rankCache.hasOwnProperty(g)) ? g : GAME;
+rankOpen = true;
+var m = document.getElementById('rankModal');
+if (m) m.hidden = false;
+renderRankModal();
+var need = rankState[rankView] === 'error';
+ensureRank(rankView, need).then(function(){
+if (rankOpen) renderRankModal();
+}, function(){
+if (rankOpen) renderRankModal();
+});
+}
+function closeRankModal(){
+rankOpen = false;
+var m = document.getElementById('rankModal');
+if (m) m.hidden = true;
+}
+function renderRankModal(){
+if (!rankOpen) return;
+var g = rankView;
+var tabs = document.querySelectorAll('#rkGtabs .rk-gtab');
+for (var i = 0; i < tabs.length; i++){
+var on = tabs[i].getAttribute('data-rgame') === g;
+tabs[i].classList.toggle('on', on);
+tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+}
+var note = document.getElementById('rkNote');
+if (note) note.textContent = fmtKey('rk_modal_sub', { game: t(g + '_name') });
+var listEl = document.getElementById('rkList');
+if (!listEl) return;
+var st = rankState[g];
+if (st === 'ready' && rankCache[g]){
+var list = rankCache[g];
+if (!list.length){ listEl.innerHTML = '<li class="rk-empty">🏆 ' + esc(t('rk_empty')) + '</li>'; return; }
+var html = '';
+for (var j = 0; j < list.length; j++){
+var e = list[j];
+var isMe = !!(myReg[g] && myReg[g].id === e.id);
+html += '<li class="rk-row' + (isMe ? ' me' : '') + '" data-rank="' + (j + 1) + '">' +
+'<span class="rk-pos">' + medal(j) + '</span>' +
+'<span class="rk-name">' + esc(e.name) + (isMe ? '<em>' + esc(t('rk_me')) + '</em>' : '') + '</span>' +
+'<span class="rk-score">' + fmtScore(e.score) + '</span>' +
+'<span class="rk-stage">' + esc(fmtKey('rk_stage', { n: e.stage })) + '</span>' +
+'</li>';
+}
+listEl.innerHTML = html;
+} else if (st === 'error'){
+listEl.innerHTML = '<li class="rk-empty bad">' + esc(t('rk_error')) + '<br><button type="button" class="rk-btn small" data-rkretry="1">' + esc(t('rk_retry')) + '</button></li>';
+} else {
+listEl.innerHTML = '<li class="rk-empty">' + esc(t('rk_loading')) + '</li>';
+}
+}
+function refreshRankModal(){
+if (!rankOpen) return;
+ensureRank(rankView, rankState[rankView] === 'error').then(function(){ if (rankOpen) renderRankModal(); }, function(){ if (rankOpen) renderRankModal(); });
+}
+document.getElementById('rankBtn').addEventListener('click', function(){ Snd.init(); Snd.pickup(); openRankModal(GAME); this.blur(); });
+document.getElementById('rankModal').addEventListener('click', function(e){
+var tgt = e.target;
+if (tgt === this){ closeRankModal(); return; }
+if (tgt && tgt.closest && tgt.closest('#rkClose')){ closeRankModal(); return; }
+var gt = tgt && tgt.closest ? tgt.closest('.rk-gtab') : null;
+if (gt){ Snd.init(); rankView = gt.getAttribute('data-rgame'); renderRankModal(); refreshRankModal(); return; }
+var rt = tgt && tgt.closest ? tgt.closest('[data-rkretry]') : null;
+if (rt){ Snd.init(); ensureRank(rankView, true).then(function(){ if (rankOpen) renderRankModal(); }, function(){ if (rankOpen) renderRankModal(); }); return; }
+});
+
 ovl.addEventListener('click', function(e){
 var el = e.target;
 while (el && el !== ovl && !el.getAttribute('data-ov')) el = el.parentElement;
@@ -2065,7 +2558,16 @@ var act = el.getAttribute('data-ov');
 Snd.init();
 if (act === 'start' || act === 'again' || act === 'restart') startRun();
 else if (act === 'resume') togglePause();
+else if (act === 'rank'){ Snd.pickup(); openRankModal(GAME); return; }
+else if (act === 'rkregister'){ submitScore(); return; }
+else if (act === 'rkretry'){ retryOverRank(); return; }
 if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+});
+ovl.addEventListener('input', function(e){
+if (e.target && e.target.id === 'rkNick') nickDraft = e.target.value;
+});
+ovl.addEventListener('keydown', function(e){
+if (e.target && e.target.id === 'rkNick' && e.key === 'Enter'){ e.preventDefault(); e.stopPropagation(); submitScore(); }
 });
 document.getElementById('tabs').addEventListener('click', function(e){
 var el = e.target;
@@ -2127,7 +2629,12 @@ window.__arcade = {
 state: function(){ return state; },
 game: function(){ return GAME; },
 info: function(){ var g = games[GAME]; return { state:state, game:GAME, score:g.score, hi:g.hi, lives:g.lives, stage:g.stage, dbg:g.dbg() }; },
-games: games, startRun: startRun, togglePause: togglePause
+games: games, startRun: startRun, togglePause: togglePause,
+rank: {
+info: function(){ return { open:rankOpen, view:rankView, state:rankState, cache:rankCache, over:overRank, nickDraft:nickDraft }; },
+setStub: function(g, list){ if (list == null){ delete rankStub[g]; rankState[g] = 'idle'; rankCache[g] = null; rankSeq[g]++; rankInflight[g] = null; } else { rankStub[g] = list; rankCache[g] = list; rankState[g] = 'ready'; rankSeq[g]++; } },
+open: openRankModal, close: closeRankModal, refresh: function(g){ return ensureRank(g || GAME, true); }
+}
 };
 }
 var savedGame = lsGet('arcade.game', 'star');
