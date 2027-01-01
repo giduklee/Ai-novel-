@@ -108,6 +108,7 @@ try {
   --heart: #bf3b58;
   --danger: var(--md-error);
   --danger-soft: var(--md-error-container);
+  --ok: #1a7f37;
   --shadow-sm: 0 1px 2px rgba(16,24,19,.07), 0 1px 3px rgba(16,24,19,.05);
   --shadow-md: 0 2px 6px rgba(16,24,19,.08), 0 8px 20px rgba(16,24,19,.08);
   --shadow-lg: 0 12px 32px rgba(12,20,15,.16), 0 4px 10px rgba(12,20,15,.08);
@@ -162,6 +163,7 @@ html[data-theme="dark"]{
   --heart: #ff8fa3;
   --danger: var(--md-error);
   --danger-soft: #5b1a17;
+  --ok: #7ee2a8;
   --shadow-sm: 0 1px 2px rgba(0,0,0,.4);
   --shadow-md: 0 2px 6px rgba(0,0,0,.45), 0 8px 20px rgba(0,0,0,.4);
   --shadow-lg: 0 14px 40px rgba(0,0,0,.6), 0 4px 12px rgba(0,0,0,.45);
@@ -643,6 +645,16 @@ dialog[open] .modal-card{animation:modalPop .18s ease-out}
 .nick-note{font-size:13.5px; line-height:1.6; color:var(--text-2); margin:0 0 14px; word-break:keep-all; overflow-wrap:anywhere}
 .nick-foot{justify-content:space-between; align-items:center; gap:4px 10px; flex-wrap:wrap}
 .nick-foot .hint{flex:1 1 auto; min-width:0; line-height:1.45}
+.nick-row{display:flex; gap:8px; align-items:stretch}
+.nick-row .input{flex:1 1 auto; min-width:0}
+.nick-check-btn{flex:0 0 auto; height:44px; padding:0 14px; white-space:nowrap; font-weight:800}
+.nick-check-btn.is-busy{opacity:.55; pointer-events:none}
+.nick-status{font-size:12.5px; font-weight:800; line-height:1.45; margin:0; word-break:keep-all; overflow-wrap:anywhere}
+.nick-status.ok{color:var(--ok)}
+.nick-status.err{color:var(--danger)}
+.nick-status.info{color:var(--muted)}
+.nick-warn{font-size:12px; font-weight:600; line-height:1.5; color:var(--text-2); background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:8px 10px; margin:0; word-break:keep-all; overflow-wrap:anywhere}
+@media (max-width:480px){ .nick-row{flex-direction:column} .nick-check-btn{width:100%} }
 .add-ep{width:100%; height:44px; border-radius:12px; border:1.5px dashed var(--border-strong); color:var(--accent-strong); font-weight:800; font-size:13.5px; display:inline-flex; align-items:center; justify-content:center; gap:6px; background:transparent; transition:all .14s}
 .add-ep:hover{border-color:var(--accent); background:var(--accent-soft)}
 .agree-field{display:flex; flex-direction:column; gap:6px}
@@ -2404,9 +2416,14 @@ html[lang="ja"] :is(.wb-title, .wb-desc), html[lang="zh"] :is(.wb-title, .wb-des
         <p class="nick-note" data-i18n="Google 이름·이메일은 공개되지 않으며, 이 사이트에서만 쓰는 닉네임이에요.">Google 이름·이메일은 공개되지 않으며, 이 사이트에서만 쓰는 닉네임이에요.</p>
         <div class="field">
           <label for="nickInput" data-i18n="사이트 전용 닉네임">사이트 전용 닉네임</label>
-          <input type="text" id="nickInput" class="input" maxlength="16" placeholder="예: 별꽃" data-i18n-ph="예: 별꽃" autocomplete="off" aria-describedby="nickHint nickCounter errNick">
+          <div class="nick-row">
+            <input type="text" id="nickInput" class="input" maxlength="16" placeholder="예: 별꽃" data-i18n-ph="예: 별꽃" autocomplete="off" aria-describedby="nickHint nickWarn nickCounter nickStatus">
+            <button type="button" class="btn btn-outline nick-check-btn" id="nickCheckBtn" data-i18n="중복 확인">중복 확인</button>
+          </div>
           <div class="input-foot nick-foot"><span class="hint" id="nickHint" data-i18n="2~16자 · 댓글과 글쓰기에 자동으로 채워져요">2~16자 · 댓글과 글쓰기에 자동으로 채워져요</span><span id="nickCounter" aria-live="polite">0/16</span></div>
-          <p class="field-error" id="errNick" role="alert" hidden></p>
+          <p class="nick-status" id="nickStatus" role="status" aria-live="polite" hidden></p>
+          <p class="nick-warn" id="nickWarn" data-i18n="⚠️ 욕설·비방·사칭·광고성 닉네임은 사용이 제한되며, 신고 누적 시 계정이 정지될 수 있습니다.">⚠️ 욕설·비방·사칭·광고성 닉네임은 사용이 제한되며, 신고 누적 시 계정이 정지될 수 있습니다.</p>
+          <p class="nick-warn" id="nickWarnCooldown" data-i18n="⏱️ 닉네임은 한 번 정하면 7일(일주일) 후에 다시 변경할 수 있습니다.">⏱️ 닉네임은 한 번 정하면 7일(일주일) 후에 다시 변경할 수 있습니다.</p>
         </div>
       </div>
       <footer class="modal-foot">
@@ -3097,6 +3114,23 @@ html[lang="ja"] :is(.wb-title, .wb-desc), html[lang="zh"] :is(.wb-title, .wb-des
     '나중에': 'Later',
     '닉네임이 저장되었어요: {nick}': 'Nickname saved: {nick}',
     'Google 로그인 후 사이트 전용 닉네임을 설정할 수 있어요.': 'You can set a site nickname after signing in with Google.',
+    '중복 확인': 'Check',
+    '확인 중…': 'Checking…',
+    '사용 가능한 닉네임이에요.': 'This nickname is available.',
+    '본인이 사용 중인 닉네임이에요. 바로 저장할 수 있어요.': 'This is your current nickname. You can save it right away.',
+    '이미 사용 중인 닉네임이에요.': 'This nickname is already taken.',
+    '부적절한 단어는 닉네임으로 사용할 수 없습니다.': 'Inappropriate words can’t be used in a nickname.',
+    '닉네임에는 링크나 광고성 문구를 넣을 수 없습니다.': 'Nicknames can’t contain links or advertising.',
+    '사용할 수 없는 문자가 포함되어 있어요.': 'It contains characters that can’t be used.',
+    '확인에 실패했어요. 잠시 후 다시 시도해 주세요.': 'Couldn’t check availability. Please try again in a moment.',
+    '오프라인 상태에서는 중복 확인을 할 수 없어요. 연결 후 다시 시도해 주세요.': 'You can’t check for duplicates while offline. Please try again once connected.',
+    '⚠️ 욕설·비방·사칭·광고성 닉네임은 사용이 제한되며, 신고 누적 시 계정이 정지될 수 있습니다.': '⚠️ Nicknames with profanity, abuse, impersonation or advertising are restricted, and accounts may be suspended after repeated reports.',
+    'Google 로그인 후 사이트 전용 닉네임을 설정할 수 있어요.': 'You can set a site nickname after signing in with Google.',
+    '⏱️ 닉네임은 한 번 정하면 7일(일주일) 후에 다시 변경할 수 있습니다.': '⏱️ Once set, a nickname can be changed again after 7 days (one week).',
+    '닉네임은 변경 후 7일이 지나야 다시 바꿀 수 있습니다. ({date} 이후 변경 가능 / 약 {left} 남음)': 'You can change your nickname again 7 days after the last change. (Available after {date} / about {left} left)',
+    '{d}일 {h}시간': '{d}d {h}h',
+    '{n}시간': '{n}h',
+    '{n}분': '{n}m',
     /* 📄 List pagination */
     '이전': 'Previous',
     '다음': 'Next',
@@ -3671,6 +3705,23 @@ html[lang="ja"] :is(.wb-title, .wb-desc), html[lang="zh"] :is(.wb-title, .wb-des
     '나중에': 'あとで',
     '닉네임이 저장되었어요: {nick}': 'ニックネームを保存しました: {nick}',
     'Google 로그인 후 사이트 전용 닉네임을 설정할 수 있어요.': 'Googleログイン後にサイト専用ニックネームを設定できます。',
+    '중복 확인': '重複確認',
+    '확인 중…': '確認中…',
+    '사용 가능한 닉네임이에요.': 'このニックネームは使用できます。',
+    '본인이 사용 중인 닉네임이에요. 바로 저장할 수 있어요.': '現在お使いのニックネームです。そのまま保存できます。',
+    '이미 사용 중인 닉네임이에요.': 'このニックネームはすでに使われています。',
+    '부적절한 단어는 닉네임으로 사용할 수 없습니다.': '不適切な言葉はニックネームに使用できません。',
+    '닉네임에는 링크나 광고성 문구를 넣을 수 없습니다.': 'ニックネームにリンクや宣伝文句は入れられません。',
+    '사용할 수 없는 문자가 포함되어 있어요.': '使用できない文字が含まれています。',
+    '확인에 실패했어요. 잠시 후 다시 시도해 주세요.': '確認に失敗しました。しばらくしてからもう一度お試しください。',
+    '오프라인 상태에서는 중복 확인을 할 수 없어요. 연결 후 다시 시도해 주세요.': 'オフラインでは重複確認ができません。接続後にもう一度お試しください。',
+    '⚠️ 욕설·비방·사칭·광고성 닉네임은 사용이 제한되며, 신고 누적 시 계정이 정지될 수 있습니다.': '⚠️ 暴言・誹謗・なりすまし・宣伝目的のニックネームは使用が制限され、通報が重なるとアカウントが停止されることがあります。',
+    'Google 로그인 후 사이트 전용 닉네임을 설정할 수 있어요.': 'Googleログイン後にサイト専用ニックネームを設定できます。',
+    '⏱️ 닉네임은 한 번 정하면 7일(일주일) 후에 다시 변경할 수 있습니다.': '⏱️ ニックネームは一度決めると、7日（1週間）後に再度変更できます。',
+    '닉네임은 변경 후 7일이 지나야 다시 바꿀 수 있습니다. ({date} 이후 변경 가능 / 약 {left} 남음)': 'ニックネームは変更から7日後に再度変更できます。（{date} 以降に変更可能／残り約{left}）',
+    '{d}일 {h}시간': '{d}日{h}時間',
+    '{n}시간': '{n}時間',
+    '{n}분': '{n}分',
     /* 📄 ページ送り */
     '이전': '前へ',
     '다음': '次へ',
@@ -4245,6 +4296,23 @@ html[lang="ja"] :is(.wb-title, .wb-desc), html[lang="zh"] :is(.wb-title, .wb-des
     '나중에': '以后',
     '닉네임이 저장되었어요: {nick}': '昵称已保存：{nick}',
     'Google 로그인 후 사이트 전용 닉네임을 설정할 수 있어요.': '使用 Google 登录后，即可设置本站专用昵称。',
+    '중복 확인': '检查重名',
+    '확인 중…': '检查中…',
+    '사용 가능한 닉네임이에요.': '该昵称可以使用。',
+    '본인이 사용 중인 닉네임이에요. 바로 저장할 수 있어요.': '这是你正在使用的昵称，可以直接保存。',
+    '이미 사용 중인 닉네임이에요.': '该昵称已被占用。',
+    '부적절한 단어는 닉네임으로 사용할 수 없습니다.': '不适当的词语不能用作昵称。',
+    '닉네임에는 링크나 광고성 문구를 넣을 수 없습니다.': '昵称中不能包含链接或广告内容。',
+    '사용할 수 없는 문자가 포함되어 있어요.': '包含不能使用的字符。',
+    '확인에 실패했어요. 잠시 후 다시 시도해 주세요.': '检查失败，请稍后再试。',
+    '오프라인 상태에서는 중복 확인을 할 수 없어요. 연결 후 다시 시도해 주세요.': '离线时无法检查重名，连接后请再试。',
+    '⚠️ 욕설·비방·사칭·광고성 닉네임은 사용이 제한되며, 신고 누적 시 계정이 정지될 수 있습니다.': '⚠️ 含有辱骂、诽谤、冒充或广告内容的昵称将受到限制，被多次举报的账号可能会被停用。',
+    'Google 로그인 후 사이트 전용 닉네임을 설정할 수 있어요.': '使用 Google 登录后，即可设置本站专用昵称。',
+    '⏱️ 닉네임은 한 번 정하면 7일(일주일) 후에 다시 변경할 수 있습니다.': '⏱️ 昵称一旦设定，7天（一周）后才能再次更改。',
+    '닉네임은 변경 후 7일이 지나야 다시 바꿀 수 있습니다. ({date} 이후 변경 가능 / 약 {left} 남음)': '昵称在更改 7 天后才能再次更改。（{date} 之后可更改／约剩余 {left}）',
+    '{d}일 {h}시간': '{d}天{h}小时',
+    '{n}시간': '{n}小时',
+    '{n}분': '{n}分钟',
     /* 📄 分页 */
     '이전': '上一页',
     '다음': '下一页',
@@ -4819,6 +4887,23 @@ html[lang="ja"] :is(.wb-title, .wb-desc), html[lang="zh"] :is(.wb-title, .wb-des
     '나중에': 'Más tarde',
     '닉네임이 저장되었어요: {nick}': 'Apodo guardado: {nick}',
     'Google 로그인 후 사이트 전용 닉네임을 설정할 수 있어요.': 'Puedes configurar un apodo para el sitio después de iniciar sesión con Google.',
+    '중복 확인': 'Comprobar',
+    '확인 중…': 'Comprobando…',
+    '사용 가능한 닉네임이에요.': 'Este apodo está disponible.',
+    '본인이 사용 중인 닉네임이에요. 바로 저장할 수 있어요.': 'Es tu apodo actual. Puedes guardarlo directamente.',
+    '이미 사용 중인 닉네임이에요.': 'Este apodo ya está en uso.',
+    '부적절한 단어는 닉네임으로 사용할 수 없습니다.': 'No se pueden usar palabras inapropiadas en el apodo.',
+    '닉네임에는 링크나 광고성 문구를 넣을 수 없습니다.': 'El apodo no puede incluir enlaces ni publicidad.',
+    '사용할 수 없는 문자가 포함되어 있어요.': 'Contiene caracteres que no se pueden usar.',
+    '확인에 실패했어요. 잠시 후 다시 시도해 주세요.': 'No se pudo comprobar. Inténtalo de nuevo en un momento.',
+    '오프라인 상태에서는 중복 확인을 할 수 없어요. 연결 후 다시 시도해 주세요.': 'No se puede comprobar si está en uso sin conexión. Inténtalo cuando vuelvas a conectarte.',
+    '⚠️ 욕설·비방·사칭·광고성 닉네임은 사용이 제한되며, 신고 누적 시 계정이 정지될 수 있습니다.': '⚠️ Los apodos con insultos, acoso, suplantación o publicidad están restringidos, y la cuenta puede suspenderse tras varias denuncias.',
+    'Google 로그인 후 사이트 전용 닉네임을 설정할 수 있어요.': 'Puedes configurar un apodo para el sitio después de iniciar sesión con Google.',
+    '⏱️ 닉네임은 한 번 정하면 7일(일주일) 후에 다시 변경할 수 있습니다.': '⏱️ Una vez elegido, el apodo se puede cambiar de nuevo después de 7 días (una semana).',
+    '닉네임은 변경 후 7일이 지나야 다시 바꿀 수 있습니다. ({date} 이후 변경 가능 / 약 {left} 남음)': 'Puedes cambiar el apodo de nuevo 7 días después del último cambio. (Disponible después de {date} / quedan aprox. {left})',
+    '{d}일 {h}시간': '{d} días {h} h',
+    '{n}시간': '{n} h',
+    '{n}분': '{n} min',
     /* 📄 Paginación */
     '이전': 'Anterior',
     '다음': 'Siguiente',
@@ -6880,16 +6965,32 @@ html[lang="ja"] :is(.wb-title, .wb-desc), html[lang="zh"] :is(.wb-title, .wb-des
   /* ============================================================
      SITE NICKNAME (Google 로그인 사용자 전용 · 공개 글/댓글에 쓰는 닉네임)
      - Google displayName/email 은 공개 글·댓글 작성자 필드에 절대 자동 입력하지 않는다.
-     - 저장: localStorage `aing.v1.nicknames` (uid 별) + Firestore `profiles/{uid}` 읽기/쓰기가
-       허용되면 동기화한다. (현재 게시된 보안 규칙은 profiles 경로를 거부하므로 로컬 저장만 동작 —
-       권한 오류는 조용히 무시하고, 규칙 자체는 임의로 넓히지 않는다)
+     - 저장: localStorage `aing.v1.nicknames`(uid 별 기기 캐시) + Firestore `profiles/{uid}`(본인 문서만 읽기/쓰기)
+       + Firestore `nicknames/{정규화 키}`(닉네임 선점·중복 확인 전용, 단건 get 만 허용·list 불가).
+     - 로그인 시 Firestore `profiles/{uid}` 를 먼저 읽어 저장된 닉네임을 복원하므로
+       새 기기·새 브라우저·도메인 변경으로 localStorage 가 비어 있어도 다시 묻지 않는다.
+     - 닉네임 필터: 기존 사이트 욕설 필터(findBadWord) + 게임 채팅 필터 방식(자모 분리·기호/공백/leet 정규화)으로
+       욕설·비방·성적 비속어·링크/광고 문구를 막는다. '중복 확인'과 '저장' 둘 다에서 검증한다.
      ============================================================ */
   var NICK_MIN = 2;
   var NICK_MAX = 16;
+  var NICK_BAD_CHAR_RE = /[\u0000-\u001F\u007F<>\\/]/;
+  var NICK_LINK_RE = /(https?:\/\/|www\.|t\.me\/|bit\.ly|discord\.gg|tinyurl|\.(com|net|org|xyz|kr|io|me|gg|ly|shop|store|link|top)(?![a-z]))/i;
+  var NICK_AD_RE = /(카톡|카카오톡|텔레그램|오픈채팅|광고문의|구매문의|최저가|무료체험|telegram|kakaotalk|promo\s*code|buy\s*now)/i;
+  var NICK_BAD_NORM = [
+    /(시|씨|씌)[이ㅣ]*발/, /(시|씨)팔/, /씨[이ㅣ]*팔/, /ㅅ[ㅣi]?발/, /ㅆ[ㅣi]?발/, /ㅅㅂ/, /ㅆㅂ/, /ㅂㅅ/, /ㄱㅅㄲ/, /ㅈㄹ/, /ㅈ같/,
+    /개새끼/, /개색기/, /개새기/, /새끼/, /색끼/, /병신/, /븅신/, /빙신/, /지랄/, /좆/, /좃/, /엠창/,
+    /니애미/, /니미/, /후레자식/, /호로/, /쌍년/, /쌍놈/, /창녀/, /매춘/, /강간/, /섹스/, /자위행위/, /존나/,
+    /미친놈/, /미친년/, /fuck/, /phuck/, /fck/, /motherfuck/, /shit/, /bitch/, /asshole/, /bastard/, /cunt/,
+    /dick/, /whore/, /slut/, /nigg/, /faggot/, /fagot/, /retard/, /pussy/, /penis/, /wanker/, /twat/, /blowjob/, /porn/
+  ];
   var nickModalMode = 'edit';
   var nickFlowUid = null;
-  var nickCloud = {}; // uid → 'pending' | 'ok' | 'denied'
+  var nickCloud = {}; // uid → 'ok' | 'missing' | 'offline' | 'error'
   var nickCloudPending = {};
+  var nickCheckSeq = 0;
+  var nickSaving = false;
+  var NICK_COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000; // 604,800,000 ms = 7일 (닉네임 변경 쿨다운)
 
   function charLen(s) {
     try { return Array.from(String(s == null ? '' : s)).length; } catch (e) { return String(s == null ? '' : s).length; }
@@ -6904,11 +7005,102 @@ html[lang="ja"] :is(.wb-title, .wb-desc), html[lang="zh"] :is(.wb-title, .wb-des
     var m = nickMap();
     return typeof m[uid] === 'string' ? cleanNick(m[uid]) : '';
   }
+  /* 닉네임 변경 쿨다운 — 마지막 설정/변경 시각(ms). localStorage 캐시 + profiles/{uid}.nicknameUpdatedAt 에서 복원 */
+  function nickChangedMap() {
+    var m = loadJSON('nickChangedAt', {});
+    return (m && typeof m === 'object' && !Array.isArray(m)) ? m : {};
+  }
+  function getNickChangedAt(uid) {
+    if (!uid) return 0;
+    var v = Number(nickChangedMap()[uid]);
+    return (v > 0 && isFinite(v)) ? v : 0;
+  }
+  function setNickChangedAt(uid, ms) {
+    if (!uid) return;
+    var m = nickChangedMap();
+    m[uid] = ms;
+    saveJSON('nickChangedAt', m);
+  }
+  function nickRemainingMs(uid) {
+    var t = getNickChangedAt(uid);
+    if (!t) return 0;
+    return Math.max(0, t + NICK_COOLDOWN_MS - Date.now());
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function nickTimeText(ms) {
+    var d = new Date(ms);
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function nickLeftText(rem) {
+    var mins = Math.max(1, Math.ceil(rem / 60000));
+    if (mins < 60) return T('{n}분', { n: mins });
+    var hours = Math.floor(mins / 60);
+    var days = Math.floor(hours / 24);
+    var h = hours % 24;
+    if (days > 0) return T('{d}일 {h}시간', { d: days, h: h });
+    return T('{n}시간', { n: hours });
+  }
+  function nickCooldownText(rem) {
+    return T('닉네임은 변경 후 7일이 지나야 다시 바꿀 수 있습니다. ({date} 이후 변경 가능 / 약 {left} 남음)', {
+      date: nickTimeText(Date.now() + rem),
+      left: nickLeftText(rem)
+    });
+  }
+  function nickCooldownLocked() {
+    var u = cloud.authUser;
+    if (!isGoogleUser(u)) return false;
+    if (!getNickForUid(u.uid)) return false; // 첫 닉네임 설정은 즉시 가능
+    return nickRemainingMs(u.uid) > 0;
+  }
+  /* 모달의 입력칸·중복 확인·저장 버튼을 7일 쿨다운 상태에 맞춘다. 잠긴 경우 남은 시간을 또렷하게 안내한다. */
+  function refreshNickCooldownUI() {
+    var u = cloud.authUser;
+    var uid = isGoogleUser(u) ? u.uid : '';
+    var cur = uid ? getNickForUid(uid) : '';
+    var rem = (uid && cur) ? nickRemainingMs(uid) : 0;
+    var locked = rem > 0;
+    var inp = $('#nickInput'), btn = $('#nickCheckBtn'), saveBtn = $('#nickSaveBtn');
+    if (inp) inp.disabled = locked;
+    if (btn) { btn.disabled = locked; btn.classList.remove('is-busy'); }
+    if (saveBtn) { saveBtn.disabled = locked; saveBtn.classList.remove('is-busy'); }
+    if (locked) setNickStatus('err', nickCooldownText(rem));
+    return locked;
+  }
+  /* 중복 확인 키 — 표시용 닉네임을 정규화(NFKC·공백 정리·소문자)해 Firestore 문서 ID 로 쓴다.
+     'Lee' 와 'lee', '별  꽃' 과 '별 꽃' 은 같은 닉네임으로 본다. */
+  function nickNorm(raw) {
+    var v = cleanNick(raw);
+    try { v = v.normalize('NFKC'); } catch (e) {}
+    return v.replace(/\s+/g, ' ').toLowerCase();
+  }
+  function nickKey(raw) { return 'n_' + encodeURIComponent(nickNorm(raw)); }
+  function nickHardNorm(raw) {
+    var s = normalizeForBadWord(raw);
+    s = s.replace(/0/g, 'o').replace(/[1!|]/g, 'i').replace(/3/g, 'e').replace(/4/g, 'a').replace(/[5$]/g, 's').replace(/7/g, 't').replace(/@/g, 'a');
+    s = s.replace(/[^a-z0-9가-힣ㄱ-ㅎㅏ-ㅣ]/g, '');
+    return s.replace(/(.)\1+/g, '$1');
+  }
+  function findBadNick(raw) {
+    var v = cleanNick(raw);
+    if (!v) return '';
+    if (findBadWord(v)) return 'bad';
+    var hard = nickHardNorm(v);
+    if (hard) {
+      for (var i = 0; i < NICK_BAD_NORM.length; i++) { if (NICK_BAD_NORM[i].test(hard)) return 'bad'; }
+    }
+    var s = normalizeForBadWord(v);
+    if (NICK_LINK_RE.test(s) || NICK_AD_RE.test(s)) return 'link';
+    var squeezed = s.replace(/[^a-z0-9가-힣]/g, '');
+    if (/(http|www|tme|bitly|discord)/.test(squeezed)) return 'link';
+    return '';
+  }
   function validateNick(raw) {
     var v = cleanNick(raw);
     var len = charLen(v);
     if (len < NICK_MIN || len > NICK_MAX) return { ok: false, code: 'len', value: v };
-    if (checkBadWords(v)) return { ok: false, code: 'bad', value: v };
+    var bad = findBadNick(v);
+    if (bad) return { ok: false, code: bad, value: v };
+    if (NICK_BAD_CHAR_RE.test(v)) return { ok: false, code: 'char', value: v };
     return { ok: true, value: v };
   }
   function siteNick() {
@@ -6930,21 +7122,145 @@ html[lang="ja"] :is(.wb-title, .wb-desc), html[lang="zh"] :is(.wb-title, .wb-des
     var nk = getNickForUid(uid);
     nickEl.textContent = nk ? T('🏷️ 닉네임: {nick}', { nick: nk }) : T('🏷️ 닉네임: 아직 없음');
   }
+  function setNickStatus(kind, msg) {
+    var el = $('#nickStatus');
+    if (!el) return;
+    if (!kind || !msg) {
+      el.hidden = true; el.textContent = ''; el.className = 'nick-status';
+      return;
+    }
+    el.className = 'nick-status ' + kind;
+    el.textContent = msg;
+    el.hidden = false;
+  }
+  function updateNickCounter() {
+    var inp = $('#nickInput'), cnt = $('#nickCounter');
+    if (inp && cnt) cnt.textContent = charLen(inp.value) + '/16';
+  }
+  function clearNickError() {
+    var inp = $('#nickInput');
+    if (inp) { inp.classList.remove('invalid'); inp.removeAttribute('aria-invalid'); }
+    setNickStatus(null);
+  }
+  function showNickError(msg) {
+    var inp = $('#nickInput');
+    if (inp) { inp.classList.add('invalid'); inp.setAttribute('aria-invalid', 'true'); }
+    setNickStatus('err', msg);
+  }
+  function nickErrorText(code) {
+    if (code === 'bad') return T('부적절한 단어는 닉네임으로 사용할 수 없습니다.');
+    if (code === 'link') return T('닉네임에는 링크나 광고성 문구를 넣을 수 없습니다.');
+    if (code === 'char') return T('사용할 수 없는 문자가 포함되어 있어요.');
+    if (code === 'taken') return T('이미 사용 중인 닉네임이에요.');
+    if (code === 'neterr') return T('확인에 실패했어요. 잠시 후 다시 시도해 주세요.');
+    return T('닉네임은 2~16자로 입력해 주세요.');
+  }
+  function resetNickCheckBtn() {
+    var btn = $('#nickCheckBtn');
+    if (btn) { btn.disabled = nickCooldownLocked(); btn.classList.remove('is-busy'); }
+  }
+  /* 중복 확인 — 닉네임 전용 문서 nicknames/{key} 단건 get. (users/profiles 목록은 절대 조회하지 않는다) */
+  function checkNickWithCloud(raw) {
+    var res = validateNick(raw);
+    if (!res.ok) return Promise.resolve({ ok: false, code: res.code, value: res.value });
+    var user = cloud.authUser;
+    var key = nickKey(res.value);
+    if (!cloud.db || !cloud.api || !cloud.api.getDoc || cloud.status === 'offline') {
+      return Promise.resolve({ ok: true, value: res.value, key: key, offline: true });
+    }
+    var api = cloud.api;
+    return api.getDoc(api.doc(cloud.db, 'nicknames', key)).then(function (snap) {
+      var exists = !!(snap && typeof snap.exists === 'function' && snap.exists());
+      if (!exists) return { ok: true, value: res.value, key: key };
+      var d = (snap.data && snap.data()) || {};
+      if (user && d.uid === user.uid) return { ok: true, own: true, value: res.value, key: key };
+      return { ok: false, code: 'taken', value: res.value, key: key };
+    }).catch(function (err) {
+      console.warn('[AI 소설가든] 닉네임 중복 확인 실패:', err && err.code, err && (err.message || err));
+      return { ok: false, code: 'neterr', value: res.value, key: key };
+    });
+  }
+  /* 저장 시 선점 — 문서가 없을 때만 create(규칙상 create 만 허용)되므로 동시에 같은 닉네임을 저장해도 한 명만 성공한다. */
+  function claimNick(user, value, key) {
+    var api = cloud.api, db = cloud.db;
+    if (!db || !api || !api.getDoc || !api.setDoc || cloud.status === 'offline') {
+      return Promise.resolve({ ok: true, offline: true });
+    }
+    var ref = api.doc(db, 'nicknames', key);
+    return api.getDoc(ref).then(function (snap) {
+      if (snap && typeof snap.exists === 'function' && snap.exists()) {
+        var d = (snap.data && snap.data()) || {};
+        if (d.uid === user.uid) return { ok: true, own: true };
+        return { ok: false, code: 'taken' };
+      }
+      return api.setDoc(ref, { uid: user.uid, nick: value, createdAt: new Date().toISOString() })
+        .then(function () { return { ok: true, claimed: true }; })
+        .catch(function (err) {
+          console.warn('[AI 소설가든] 닉네임 선점 실패:', err && err.code, err && (err.message || err));
+          // 레이스로 다른 사람이 먼저 선점했거나, 규칙 게시 전/권한 문제일 수 있다 → 다시 읽어 판별
+          return api.getDoc(ref).then(function (s2) {
+            if (s2 && typeof s2.exists === 'function' && s2.exists()) {
+              var d2 = (s2.data && s2.data()) || {};
+              if (d2.uid === user.uid) return { ok: true, own: true };
+              return { ok: false, code: 'taken' };
+            }
+            return { ok: true, unverified: true };
+          }).catch(function () { return { ok: true, unverified: true }; });
+        });
+    }).catch(function (err) {
+      console.warn('[AI 소설가든] 닉네임 확인 실패:', err && err.code, err && (err.message || err));
+      return { ok: true, unverified: true };
+    });
+  }
+  /* 닉네임을 바꾸면 이전 닉네임 선점 문서를 정리한다(본인 문서일 때만 삭제 허용). */
+  function releaseNickClaim(uid, oldKey) {
+    if (!uid || !oldKey || !cloud.db || !cloud.api || !cloud.api.deleteDoc) return;
+    var api = cloud.api;
+    var ref = api.doc(cloud.db, 'nicknames', oldKey);
+    api.getDoc(ref).then(function (snap) {
+      if (snap && typeof snap.exists === 'function' && snap.exists() && ((snap.data() || {}).uid === uid)) {
+        return api.deleteDoc(ref);
+      }
+    }).catch(function () {});
+  }
+  /* 서버 프로필에서 복원한 닉네임이 아직 선점 문서가 없으면 만들어 둔다(다른 사람이 같은 닉네임을 쓰지 못하게). */
+  function ensureNickClaim(user, value) {
+    if (!isGoogleUser(user) || !cloud.db || !cloud.api || !cloud.api.getDoc || !cloud.api.setDoc) return;
+    if (cloud.status === 'offline') return;
+    var api = cloud.api, key = nickKey(value);
+    var ref = api.doc(cloud.db, 'nicknames', key);
+    api.getDoc(ref).then(function (snap) {
+      if (snap && typeof snap.exists === 'function' && snap.exists()) return null;
+      return api.setDoc(ref, { uid: user.uid, nick: value, createdAt: new Date().toISOString() }).catch(function () {});
+    }).catch(function () {});
+  }
+  /* 로그인 직후 Firestore profiles/{uid} 를 먼저 읽어 닉네임을 복원한다. */
   function loadNickFromCloud(user) {
-    if (!isGoogleUser(user) || !cloud.db || !cloud.api || !cloud.api.getDoc) return Promise.resolve('');
+    if (!isGoogleUser(user)) return Promise.resolve('');
     var uid = user.uid;
+    if (!cloud.db || !cloud.api || !cloud.api.getDoc || cloud.status === 'offline') {
+      nickCloud[uid] = 'offline';
+      return Promise.resolve(getNickForUid(uid));
+    }
     if (nickCloudPending[uid]) return nickCloudPending[uid];
     var api = cloud.api;
-    nickCloud[uid] = 'pending';
     var oldNick = getNickForUid(uid);
+    nickCloud[uid] = 'pending';
     var p = Promise.resolve().then(function () {
       return api.getDoc(api.doc(cloud.db, 'profiles', uid));
     }).then(function (snap) {
-      nickCloud[uid] = 'ok';
-      var data = (snap && typeof snap.exists === 'function' && snap.exists()) ? (snap.data() || {}) : {};
+      var exists = !!(snap && typeof snap.exists === 'function' && snap.exists());
+      var data = exists ? (snap.data() || {}) : {};
       var res = validateNick(data.nick);
       if (res.ok) {
-        // 다른 기기에서 설정한 닉네임이 서버에 있으면 이 기기 캐시에도 반영
+        nickCloud[uid] = 'ok';
+        var upd = data.nicknameUpdatedAt;
+        var updMs = 0;
+        if (upd && typeof upd.toMillis === 'function') { try { updMs = upd.toMillis(); } catch (e0) {} }
+        else if (upd && typeof upd.seconds === 'number') updMs = upd.seconds * 1000;
+        else if (typeof upd === 'number') updMs = upd;
+        else if (typeof upd === 'string') updMs = Date.parse(upd) || 0;
+        if (updMs > 0) setNickChangedAt(uid, updMs);
         if (getNickForUid(uid) !== res.value) {
           storeNickForUid(uid, res.value);
           if (cloud.authUser && cloud.authUser.uid === uid) {
@@ -6952,12 +7268,17 @@ html[lang="ja"] :is(.wb-title, .wb-desc), html[lang="zh"] :is(.wb-title, .wb-des
             prefillNickFields(res.value, oldNick);
           }
         }
+        ensureNickClaim(user, res.value);
         return res.value;
       }
+      nickCloud[uid] = 'missing';
+      // 서버 프로필이 없거나 형식이 맞지 않으면 이 기기 캐시(있으면)를 그대로 쓴다
       return getNickForUid(uid);
-    }).catch(function () {
-      // 기존 Firestore 보안 규칙은 profiles/{uid} 를 거부한다(권한 오류) → 로컬 캐시만 사용
-      nickCloud[uid] = 'denied';
+    }).catch(function (err) {
+      var code = (err && err.code) || '';
+      console.warn('[AI 소설가든] 닉네임 불러오기 실패:', code, err && (err.message || err));
+      // 규칙 미게시(권한 오류)라도 예전처럼 로컬 저장 흐름은 이어 가도록 'missing' 으로 둔다
+      nickCloud[uid] = (code === 'permission-denied') ? 'missing' : 'error';
       return getNickForUid(uid);
     }).then(function (n) {
       delete nickCloudPending[uid];
@@ -6966,33 +7287,36 @@ html[lang="ja"] :is(.wb-title, .wb-desc), html[lang="zh"] :is(.wb-title, .wb-des
     nickCloudPending[uid] = p;
     return p;
   }
-  function syncNickToCloud(uid, nick) {
-    if (!uid || nickCloud[uid] !== 'ok') return;
-    if (!cloud.db || !cloud.api || !cloud.api.setDoc) return;
-    var api = cloud.api;
-    try {
-      api.setDoc(api.doc(cloud.db, 'profiles', uid), { nick: nick, updatedAt: new Date().toISOString() }, { merge: true }).catch(function () {
-        nickCloud[uid] = 'denied';
-      });
-    } catch (e) { nickCloud[uid] = 'denied'; }
-  }
-  function nickErrorText(code) {
-    if (code === 'bad') return T('욕설·비방 표현이 포함된 닉네임은 사용할 수 없어요. 다른 닉네임을 입력해 주세요.');
-    return T('닉네임은 2~16자로 입력해 주세요.');
-  }
-  function updateNickCounter() {
-    var inp = $('#nickInput'), cnt = $('#nickCounter');
-    if (inp && cnt) cnt.textContent = charLen(inp.value) + '/16';
-  }
-  function clearNickError() {
-    var inp = $('#nickInput'), err = $('#errNick');
-    if (inp) { inp.classList.remove('invalid'); inp.removeAttribute('aria-invalid'); }
-    if (err) { err.hidden = true; err.textContent = ''; }
-  }
-  function showNickError(msg) {
-    var inp = $('#nickInput'), err = $('#errNick');
-    if (inp) { inp.classList.add('invalid'); inp.setAttribute('aria-invalid', 'true'); inp.focus(); }
-    if (err) { err.textContent = msg; err.hidden = false; }
+  function onNickCheckClick() {
+    if (!isGoogleUser(cloud.authUser)) {
+      toast(T('Google 로그인 후 사이트 전용 닉네임을 설정할 수 있어요.'));
+      return;
+    }
+    if (nickCooldownLocked()) { refreshNickCooldownUI(); return; }
+    var inp = $('#nickInput');
+    clearNickError();
+    var res = validateNick(inp ? inp.value : '');
+    if (!res.ok) { showNickError(nickErrorText(res.code)); return; }
+    var seq = ++nickCheckSeq;
+    var btn = $('#nickCheckBtn');
+    if (btn) { btn.disabled = true; btn.classList.add('is-busy'); }
+    setNickStatus('info', T('확인 중…'));
+    checkNickWithCloud(res.value).then(function (out) {
+      if (btn) { btn.disabled = false; btn.classList.remove('is-busy'); }
+      if (seq !== nickCheckSeq) return;
+      if (out.ok) {
+        if (inp) { inp.classList.remove('invalid'); inp.removeAttribute('aria-invalid'); }
+        if (out.offline) {
+          setNickStatus('info', T('오프라인 상태에서는 중복 확인을 할 수 없어요. 연결 후 다시 시도해 주세요.'));
+        } else if (out.own) {
+          setNickStatus('ok', T('본인이 사용 중인 닉네임이에요. 바로 저장할 수 있어요.'));
+        } else {
+          setNickStatus('ok', T('사용 가능한 닉네임이에요.'));
+        }
+      } else {
+        showNickError(nickErrorText(out.code || 'neterr'));
+      }
+    });
   }
   function openNickModal(mode) {
     if (!isGoogleUser(cloud.authUser)) {
@@ -7002,10 +7326,13 @@ html[lang="ja"] :is(.wb-title, .wb-desc), html[lang="zh"] :is(.wb-title, .wb-des
     var d = $('#nickModal');
     if (!d) return;
     nickModalMode = (mode === 'first') ? 'first' : 'edit';
+    nickCheckSeq++;
+    resetNickCheckBtn();
     var inp = $('#nickInput');
     if (inp) inp.value = siteNick() || '';
     clearNickError();
     updateNickCounter();
+    refreshNickCooldownUI();
     var lbl = $('#nickCancelLabel');
     if (lbl) {
       lbl.setAttribute('data-i18n', nickModalMode === 'first' ? '나중에' : '취소');
@@ -7041,19 +7368,56 @@ html[lang="ja"] :is(.wb-title, .wb-desc), html[lang="zh"] :is(.wb-title, .wb-des
       toast(T('Google 로그인 후 사이트 전용 닉네임을 설정할 수 있어요.'));
       return;
     }
+    if (nickSaving) return;
     var inp = $('#nickInput');
     var res = validateNick(inp ? inp.value : '');
     if (!res.ok) { showNickError(nickErrorText(res.code)); return; }
-    var prev = getNickForUid(user.uid);
-    storeNickForUid(user.uid, res.value);
-    syncNickToCloud(user.uid, res.value);
-    applyNickLabel(user.uid);
-    prefillNickFields(res.value, prev);
-    closeDialog($('#nickModal'));
-    toast(T('닉네임이 저장되었어요: {nick}', { nick: res.value }), 'ok');
+    var uid = user.uid, value = res.value, key = nickKey(value);
+    var prev = getNickForUid(uid);
+    var prevKey = prev ? nickKey(prev) : '';
+    if (prev && value === prev) {
+      // 같은 닉네임을 다시 저장 → 변경이 아니므로 7일 쿨다운을 새로 시작하지 않는다
+      applyNickLabel(uid);
+      closeDialog($('#nickModal'));
+      toast(T('닉네임이 저장되었어요: {nick}', { nick: value }), 'ok');
+      return;
+    }
+    if (prev && nickCooldownLocked()) { refreshNickCooldownUI(); return; }
+    var saveBtn = $('#nickSaveBtn');
+    nickCheckSeq++;
+    resetNickCheckBtn();
+    nickSaving = true;
+    if (saveBtn) { saveBtn.disabled = true; saveBtn.classList.add('is-busy'); }
+    setNickStatus('info', T('확인 중…'));
+    claimNick(user, value, key).then(function (claim) {
+      nickSaving = false;
+      if (saveBtn) { saveBtn.disabled = false; saveBtn.classList.remove('is-busy'); }
+      if (!claim.ok) {
+        showNickError(nickErrorText(claim.code || 'taken'));
+        return;
+      }
+      storeNickForUid(uid, value);
+      setNickChangedAt(uid, Date.now());
+      applyNickLabel(uid);
+      prefillNickFields(value, prev);
+      if (cloud.db && cloud.api && cloud.api.setDoc) {
+        try {
+          var tsVal = (typeof cloud.api.serverTimestamp === 'function') ? cloud.api.serverTimestamp() : new Date();
+          cloud.api.setDoc(cloud.api.doc(cloud.db, 'profiles', uid), { nick: value, nicknameUpdatedAt: tsVal, updatedAt: new Date().toISOString() }, { merge: true }).then(function () {
+            nickCloud[uid] = 'ok';
+          }).catch(function (err) {
+            console.warn('[AI 소설가든] 닉네임 프로필 저장 실패:', err && err.code, err && (err.message || err));
+          });
+        } catch (e2) {}
+      }
+      if (prev && prevKey && prevKey !== key) releaseNickClaim(uid, prevKey);
+      closeDialog($('#nickModal'));
+      toast(T('닉네임이 저장되었어요: {nick}', { nick: value }), 'ok');
+    });
   }
   function maybeAutoPromptNick(user) {
     if (!isGoogleUser(user) || getNickForUid(user.uid)) return;
+    if (nickCloud[user.uid] === 'error' || nickCloud[user.uid] === 'offline') return;
     var prompted = nickPromptedMap();
     if (prompted[user.uid]) return;
     if (document.querySelector('dialog.modal[open]')) return;
@@ -7071,6 +7435,8 @@ html[lang="ja"] :is(.wb-title, .wb-desc), html[lang="zh"] :is(.wb-title, .wb-des
       maybeAutoPromptNick(user);
     });
   }
+  window.__AINovelValidateNick = validateNick;
+  window.__AINovelNickKey = nickKey;
 
   function updateAuthUI() {
     var loginBtn = $('#authLoginBtn'), profileBtn = $('#authProfileBtn'), menu = $('#authMenu');
@@ -9263,7 +9629,9 @@ html[lang="ja"] :is(.wb-title, .wb-desc), html[lang="zh"] :is(.wb-title, .wb-des
     if (nf) {
       nf.addEventListener('submit', submitNickForm);
       var ni = $('#nickInput');
-      if (ni) ni.addEventListener('input', function () { updateNickCounter(); clearNickError(); });
+      if (ni) ni.addEventListener('input', function () { nickCheckSeq++; resetNickCheckBtn(); updateNickCounter(); clearNickError(); });
+      var ncb = $('#nickCheckBtn');
+      if (ncb) ncb.addEventListener('click', onNickCheckClick);
     }
 
     // Write form
@@ -9614,7 +9982,7 @@ import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/fireba
 import { getAuth, signInAnonymously, onAuthStateChanged, GoogleAuthProvider, linkWithPopup, linkWithRedirect, signInWithPopup, signInWithRedirect, getRedirectResult, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import {
   getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, deleteDoc, updateDoc,
-  onSnapshot, query, increment
+  onSnapshot, query, increment, serverTimestamp
 } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
 // 공개 클라이언트 설정값 (비밀값 아님) — Firebase 웹 앱 ai-novel-web
@@ -9635,7 +10003,7 @@ try {
     window.AINovelCloudInit({
       auth: auth,
       db: db,
-      api: { signInAnonymously, onAuthStateChanged, GoogleAuthProvider, linkWithPopup, linkWithRedirect, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, collection, doc, getDoc, getDocs, setDoc, addDoc, deleteDoc, updateDoc, onSnapshot, query, increment }
+      api: { signInAnonymously, onAuthStateChanged, GoogleAuthProvider, linkWithPopup, linkWithRedirect, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, collection, doc, getDoc, getDocs, setDoc, addDoc, deleteDoc, updateDoc, onSnapshot, query, increment, serverTimestamp }
     });
   }
 } catch (e) {
