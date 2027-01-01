@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-31T11:25:16Z",
- "generatedAtKst": "2026-12-31 20:25 KST",
+ "generatedAt": "2027-01-01T11:20:32Z",
+ "generatedAtKst": "2027-01-01 20:20 KST",
  "attribution": "공식 발표 RSS·대한민국 정책브리핑 정책뉴스(공공누리 1유형)·NIST(US Gov Public Domain)·Qwen 공식 연구 피드·xAI·일론 머스크(X 공개 발표) 기반 요약·원문 링크 제공 (전문 미게재)",
  "copyright": "Summaries are short excerpts (<=160 chars) from official public RSS feeds, the Korea Policy Briefing OpenAPI (KOGL Type 1, attribution required), the U.S. NIST news feed (US Gov Public Domain), the official Alibaba Qwen research feed and public posts by xAI and Elon Musk on X; all rights belong to the original publishers (OpenAI, Google, Google DeepMind, Hugging Face, Ministry of Culture, Sports and Tourism of Korea, NIST, Alibaba Qwen, xAI, Elon Musk).",
  "sourceCount": 8,
@@ -96,19 +96,110 @@
   },
   "xai": {
    "ok": true,
-   "count": 8,
+   "count": 9,
    "file": "ai_news_x_posts.json"
   },
   "korea_policy": {
    "ok": true,
-   "scanned": 233,
-   "matched": 34,
+   "scanned": 225,
+   "matched": 32,
    "windows": 10,
    "lookbackDays": 30,
    "errors": []
   }
  },
  "items": [
+  {
+   "id": "xai-bbcbb9f83b55",
+   "source": "xai",
+   "sourceName": "𝕏 xAI",
+   "title": "Grok 5 only started training on Dec 12",
+   "titleKo": "머스크 “Grok 5는 12월 12일에야 학습을 시작했다”",
+   "summary": "Musk: Grok 5 only started training on Dec 12.",
+   "summaryKo": "일론 머스크가 Grok 5의 학습 시작 시점이 12월 12일이라고 밝혔다. 출시를 코앞에 두고 실제 훈련 기간이 얼마나 짧았는지 드러난 대목이다.",
+   "tag": "Grok 5",
+   "link": "https://x.com/elonmusk/status/2138774005779755413",
+   "publishedAt": "2026-12-31T23:07:14Z",
+   "author": "@elonmusk"
+  },
+  {
+   "id": "xai-86739aeb978c",
+   "source": "xai",
+   "sourceName": "𝕏 xAI",
+   "title": "Optimus will probably be able to play at FIFA elite level within a year or so",
+   "titleKo": "머스크 “옵티머스, 1년 안팎이면 FIFA 엘리트 수준 축구 실력”",
+   "summary": "Musk: Optimus will probably be able to play at FIFA elite level within a year or so.",
+   "summaryKo": "일론 머스크가 테슬라 휴머노이드 로봇 옵티머스가 1년 안팎이면 FIFA 엘리트 수준으로 축구를 할 수 있을 것이라고 전망했다.",
+   "tag": "Optimus",
+   "link": "https://x.com/elonmusk/status/2138763675439968460",
+   "publishedAt": "2026-12-31T22:26:11Z",
+   "author": "@elonmusk"
+  },
+  {
+   "id": "xai-dc01f5570a4b",
+   "source": "xai",
+   "sourceName": "𝕏 xAI",
+   "title": "Check out the Grok Manhattan Project",
+   "titleKo": "머스크 “Grok 맨해튼 프로젝트를 확인해 보라”",
+   "summary": "Musk: check out the Grok Manhattan Project.",
+   "summaryKo": "일론 머스크가 xAI의 새 이니셔티브로 보이는 ‘Grok 맨해튼 프로젝트’를 살펴보라고 짧게 알렸다. 구체적 내용은 별도 발표가 필요하다.",
+   "tag": "xAI",
+   "link": "https://x.com/elonmusk/status/2138759186758684739",
+   "publishedAt": "2026-12-31T22:08:21Z",
+   "author": "@elonmusk"
+  },
+  {
+   "id": "xai-f691424724bb",
+   "source": "xai",
+   "sourceName": "𝕏 xAI",
+   "title": "Importantly, Grok 5 is NOT nerfed for helping you with your AI/SI work and scores #1 in the world at doing so. As with Tesla making all its patents open…",
+   "titleKo": "머스크 “Grok 5, AI·SI 업무 돕는 데 성능 낮추지 않았다… 세계 1위”",
+   "summary": "Musk: Grok 5 is not nerfed for AI/SI work and scores #1 worldwide at it, in the spirit of Tesla opening patents and SpaceX helping the field.",
+   "summaryKo": "머스크는 Grok 5가 AI·초지능(SI) 연구를 돕는 데 일부러 성능을 제한하지 않았고 그 분야에서 세계 1위 점수를 냈다고 밝혔다. 테슬라 특허 공개·스페이스X처럼 분야를 돕겠다는 취지다.",
+   "tag": "Grok 5",
+   "link": "https://x.com/elonmusk/status/2138751939575746665",
+   "publishedAt": "2026-12-31T21:39:33Z",
+   "author": "@elonmusk"
+  },
+  {
+   "id": "xai-d1846758fff6",
+   "source": "xai",
+   "sourceName": "𝕏 xAI",
+   "title": "This is all based on the 1.8T looped foundation model, which will improve significantly with continued supplemental training and RL. Our 3.6T looped, which…",
+   "titleKo": "머스크 “Grok 5는 1.8T 루프 모델 기반… 3.6T 루프는 학습 35%, 총 18일”",
+   "summary": "Musk: Grok 5 is based on a 1.8T looped foundation model; the 3.6T looped model is 35% trained with only 18 days of pre-training.",
+   "summaryKo": "Grok 5는 1.8T 루프 기반 모델을 쓰며 추가 학습·RL로 크게 개선될 예정이고, 모든 면에서 더 나은 3.6T 루프 모델은 학습 35% 진행 중이라고 머스크가 밝혔다. 사전학습 기간은 18일에 불과하다.",
+   "tag": "Grok 5",
+   "link": "https://x.com/elonmusk/status/2138747821062861268",
+   "publishedAt": "2026-12-31T21:23:11Z",
+   "author": "@elonmusk"
+  },
+  {
+   "id": "xai-f53e2594b560",
+   "source": "xai",
+   "sourceName": "𝕏 xAI",
+   "title": "The 1M context Grok 5 is cooking and will be released in a few days",
+   "titleKo": "머스크 “100만 컨텍스트 Grok 5, 며칠 안에 공개된다”",
+   "summary": "Musk: the 1M-context Grok 5 is cooking and will be released in a few days.",
+   "summaryKo": "일론 머스크가 100만 토큰 컨텍스트를 갖춘 Grok 5를 준비 중이며 며칠 안에 출시될 것이라고 예고했다.",
+   "tag": "Grok 5",
+   "link": "https://x.com/elonmusk/status/2138741860680306908",
+   "publishedAt": "2026-12-31T20:59:30Z",
+   "author": "@elonmusk"
+  },
+  {
+   "id": "xai-d9ca4b3a5d37",
+   "source": "xai",
+   "sourceName": "𝕏 xAI",
+   "title": "Grok 5 will continue to improve rapidly almost every day. There is now a clear path to #1.",
+   "titleKo": "머스크 “Grok 5, 거의 매일 빠르게 개선… 이제 1위로 가는 길이 보인다”",
+   "summary": "Musk: Grok 5 will keep improving rapidly almost every day — there is now a clear path to #1.",
+   "summaryKo": "일론 머스크가 Grok 5가 거의 매일 빠르게 좋아질 것이며, 이제 1위로 가는 길이 분명해 보인다고 말했다.",
+   "tag": "Grok 5",
+   "link": "https://x.com/elonmusk/status/2138741044728733747",
+   "publishedAt": "2026-12-31T20:56:15Z",
+   "author": "@elonmusk"
+  },
   {
    "id": "korea_policy-20b90267b6bd",
    "source": "korea_policy",
@@ -148,19 +239,6 @@
    "tag": "Grok 5",
    "link": "https://x.com/elonmusk/status/2138440381725319215",
    "publishedAt": "2026-12-31T01:01:31Z",
-   "author": "@elonmusk"
-  },
-  {
-   "id": "xai-fbfe6fd095de",
-   "source": "xai",
-   "sourceName": "𝕏 xAI",
-   "title": "Regarding Grok, we train with ~130 trillion tokens. Some microscopic number of Anthropic coding examples is irrelevant.",
-   "titleKo": "머스크 “Grok은 약 130조 토큰으로 학습… 앤트로픽 데이터 논쟁은 빠르게 해결”",
-   "summary": "Musk: Grok trains on ~130T tokens; Anthropic coding examples are negligible; the access dispute was his call and is resolved — Tesla signed a long-term deal.",
-   "summaryKo": "머스크가 Grok은 약 130조 토큰으로 학습했고 앤트로픽 코딩 예시는 미미하다고 반박했다. 스페이스X·테슬라의 앤트로픽 사용 중단은 본인이 했고 논쟁은 해결돼 테슬라는 장기 계약을 맺었다고 밝혔다.",
-   "tag": "xAI·Anthropic",
-   "link": "https://x.com/elonmusk/status/2138338069463912780",
-   "publishedAt": "2026-12-30T18:14:58Z",
    "author": "@elonmusk"
   },
   {
@@ -208,19 +286,6 @@
    "lang": "ko"
   },
   {
-   "id": "xai-8c640e6b7b06",
-   "source": "xai",
-   "sourceName": "𝕏 xAI",
-   "title": "Yes. Nobody at Tesla AI/SI cares who is a “researcher” or an “engineer”. Do both!",
-   "titleKo": "머스크 “테슬라 AI/SI에선 ‘연구자’니 ‘엔지니어’니 따지지 않는다… 둘 다 하라”",
-   "summary": "Musk: at Tesla AI/SI nobody cares whether you are a 'researcher' or an 'engineer' — do both.",
-   "summaryKo": "일론 머스크가 테슬라 AI/SI 조직에서는 ‘연구자’와 ‘엔지니어’를 굳이 나누지 않으며, 둘 다 하라고 말했다. 연구와 엔지니어링을 함께 하라는 취지의 글이다.",
-   "tag": "테슬라 AI",
-   "link": "https://x.com/elonmusk/status/2138184684664451399",
-   "publishedAt": "2026-12-30T08:05:29Z",
-   "author": "@elonmusk"
-  },
-  {
    "id": "qwen-00ee56af0f8f",
    "source": "qwen",
    "sourceName": "Qwen",
@@ -246,6 +311,18 @@
    "license": "공공누리 1유형",
    "licenseEn": "Korean original · KOGL Type 1",
    "lang": "ko"
+  },
+  {
+   "id": "huggingface-5ad9c8e16bd3",
+   "source": "huggingface",
+   "sourceName": "Hugging Face",
+   "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+   "titleKo": "에이전트 리소스 디스커버리 1.0과 Banyan — 에이전트를 세계의 공개 데이터로 잇다",
+   "summary": "",
+   "summaryKo": "Hugging Face가 에이전트가 도구·스킬·데이터를 표준으로 찾게 하는 ARD 1.0과 공개 데이터 검색 서비스 Banyan을 공개했습니다. SEC·세계은행 등 12만 5천 개 넘는 변수를 MCP로 검색합니다.",
+   "tag": "",
+   "link": "https://huggingface.co/blog/agentic-resource-discovery",
+   "publishedAt": "2026-12-30T00:00:00Z"
   },
   {
    "id": "googleai-0a64d9598dfb",
@@ -302,19 +379,6 @@
    "lang": "ko"
   },
   {
-   "id": "xai-7b147261cce0",
-   "source": "xai",
-   "sourceName": "𝕏 xAI",
-   "title": "We had to create Codebench v5, as Grok 4.8 found v4 too easy",
-   "titleKo": "머스크 “Grok 4.8이 Codebench v4를 너무 쉽게 풀어서, v5를 만들어야 했다”",
-   "summary": "Musk: we had to create Codebench v5 because Grok 4.8 found v4 too easy.",
-   "summaryKo": "일론 머스크가 Grok 4.8이 기존 Codebench v4를 너무 쉽게 풀어 버려, 더 어려운 v5 벤치마크를 새로 만들어야 했다고 밝혔다.",
-   "tag": "Grok 벤치마크",
-   "link": "https://x.com/elonmusk/status/2137706627075809637",
-   "publishedAt": "2026-12-29T00:25:51Z",
-   "author": "@elonmusk"
-  },
-  {
    "id": "googleai-1710eb37c656",
    "source": "googleai",
    "sourceName": "Google AI",
@@ -355,45 +419,6 @@
    "license": "공공누리 1유형",
    "licenseEn": "Korean original · KOGL Type 1",
    "lang": "ko"
-  },
-  {
-   "id": "xai-63f8fd4f07e9",
-   "source": "xai",
-   "sourceName": "𝕏 xAI",
-   "title": "Give Grok @Bot your hardest jobs and treat it like a super smart employee, not a mere chatbot",
-   "titleKo": "머스크 “Grok Bot, 챗봇 말고 똑똑한 직원처럼 가장 어려운 일을 맡겨라”",
-   "summary": "Musk: give Grok @Bot your hardest jobs and treat it like a super smart employee, not a mere chatbot.",
-   "summaryKo": "일론 머스크가 Grok Bot에게 가장 어려운 일을 맡기고, 단순한 챗봇이 아닌 아주 똑똑한 직원처럼 대하라고 권했다. 전날 ‘역할을 나눠 직원 팀처럼 쓰라’는 글에 이은 연속 조언이다.",
-   "tag": "Grok Bot",
-   "link": "https://x.com/elonmusk/status/2137416651914317937",
-   "publishedAt": "2026-12-28T05:13:35Z",
-   "author": "@elonmusk"
-  },
-  {
-   "id": "xai-479ab783c495",
-   "source": "xai",
-   "sourceName": "𝕏 xAI",
-   "title": "Latest results this morning show that the Grok 1.8T is meeting or exceeding all frontier models (that are accessible to the public) at real-world chip design",
-   "titleKo": "머스크 “Grok 1.8T, 실제 칩 설계에서 공개된 모든 최전선 모델과 동등하거나 앞서”",
-   "summary": "Musk: latest results show Grok 1.8T is meeting or exceeding all publicly available frontier models at real-world chip design.",
-   "summaryKo": "일론 머스크가 이날 아침 결과 기준으로 Grok 1.8T가 실제 반도체 칩 설계에서 공개된 모든 최전선 모델과 같거나 더 뛰어난 성적을 냈다고 밝혔다.",
-   "tag": "Grok 1.8T",
-   "link": "https://x.com/elonmusk/status/2137253348294434837",
-   "publishedAt": "2026-12-27T18:24:41Z",
-   "author": "@elonmusk"
-  },
-  {
-   "id": "xai-c4b7a0826da5",
-   "source": "xai",
-   "sourceName": "𝕏 xAI",
-   "title": "Grok @Bot can use Grok Build",
-   "titleKo": "머스크 “Grok Bot, 이제 Grok Build를 쓸 수 있다”",
-   "summary": "Musk: Grok @Bot can use Grok Build.",
-   "summaryKo": "일론 머스크가 Grok Bot이 Grok Build 기능을 사용할 수 있다고 짧게 알렸다. 봇이 빌드·제작 작업을 직접 처리할 수 있게 된 셈이다.",
-   "tag": "Grok Bot",
-   "link": "https://x.com/elonmusk/status/2137246492700094800",
-   "publishedAt": "2026-12-27T17:57:26Z",
-   "author": "@elonmusk"
   },
   {
    "id": "deepmind-0f1ee0be9447",
@@ -735,18 +760,6 @@
    "tag": "",
    "link": "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
    "publishedAt": "2026-12-16T12:20:44Z"
-  },
-  {
-   "id": "huggingface-f258e33b5eb5",
-   "source": "huggingface",
-   "sourceName": "Hugging Face",
-   "title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
-   "titleKo": "tokenizers v1.0.0: 더 빠르고, 정확하고, 어디서나",
-   "summary": "",
-   "summaryKo": "Hugging Face의 tokenizers 라이브러리 v1.0.0이 공개됐습니다. 더 빠르고 정확하며 어디서나 쓸 수 있도록 개선했습니다.",
-   "tag": "",
-   "link": "https://huggingface.co/blog/tokenizers-v1-release",
-   "publishedAt": "2026-12-16T00:00:00Z"
   },
   {
    "id": "deepmind-ae32fbd774cb",
