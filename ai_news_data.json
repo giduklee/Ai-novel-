@@ -1,6 +1,6 @@
 {
- "generatedAt": "2027-01-01T11:20:32Z",
- "generatedAtKst": "2027-01-01 20:20 KST",
+ "generatedAt": "2027-01-02T11:09:07Z",
+ "generatedAtKst": "2027-01-02 20:09 KST",
  "attribution": "공식 발표 RSS·대한민국 정책브리핑 정책뉴스(공공누리 1유형)·NIST(US Gov Public Domain)·Qwen 공식 연구 피드·xAI·일론 머스크(X 공개 발표) 기반 요약·원문 링크 제공 (전문 미게재)",
  "copyright": "Summaries are short excerpts (<=160 chars) from official public RSS feeds, the Korea Policy Briefing OpenAPI (KOGL Type 1, attribution required), the U.S. NIST news feed (US Gov Public Domain), the official Alibaba Qwen research feed and public posts by xAI and Elon Musk on X; all rights belong to the original publishers (OpenAI, Google, Google DeepMind, Hugging Face, Ministry of Culture, Sports and Tourism of Korea, NIST, Alibaba Qwen, xAI, Elon Musk).",
  "sourceCount": 8,
@@ -96,19 +96,45 @@
   },
   "xai": {
    "ok": true,
-   "count": 9,
+   "count": 7,
    "file": "ai_news_x_posts.json"
   },
   "korea_policy": {
    "ok": true,
-   "scanned": 225,
-   "matched": 32,
+   "scanned": 214,
+   "matched": 26,
    "windows": 10,
    "lookbackDays": 30,
    "errors": []
   }
  },
  "items": [
+  {
+   "id": "xai-d648c549a694",
+   "source": "xai",
+   "sourceName": "𝕏 xAI",
+   "title": "Grok Max now offers major intelligence gains, but they only show up in very complex tasks, like big games and simulations",
+   "titleKo": "머스크 “Grok Max, 복잡한 과제에서 지능 크게 향상… 게임·시뮬레이션처럼요”",
+   "summary": "Musk: Grok Max now offers major intelligence gains, but they only show up in very complex tasks, like big games and simulations.",
+   "summaryKo": "일론 머스크가 Grok Max가 큰 지능 향상을 제공하지만, 그것은 대형 게임·시뮬레이션처럼 매우 복잡한 과제에서만 드러난다고 밝혔다.",
+   "tag": "Grok Max",
+   "link": "https://x.com/elonmusk/status/2139238624369451462",
+   "publishedAt": "2027-01-02T05:53:27Z",
+   "author": "@elonmusk"
+  },
+  {
+   "id": "xai-909a75f31352",
+   "source": "xai",
+   "sourceName": "𝕏 xAI",
+   "title": "Grok 5 Beta now expanding from 1k to 10k users. We appreciate all the critical feedback! Bug fixes are landing many times per day. Improvements are in work…",
+   "titleKo": "머스크 “Grok 5 베타 1천→1만 명 확대… 버그 수정 하루 여러 번, 그래픽·사운드도 곧 개선”",
+   "summary": "Musk: the Grok 5 Beta is expanding from 1k to 10k users, with bug fixes several times a day and better game graphics and sound landing later this week.",
+   "summaryKo": "일론 머스크가 Grok 5 베타 사용자를 1천 명에서 1만 명으로 늘린다고 밝혔다. 하루에도 여러 번 버그 수정이 올라오고, 더 나은 게임 그래픽과 사운드는 이번 주 말께 적용될 예정이다.",
+   "tag": "Grok 5",
+   "link": "https://x.com/elonmusk/status/2139127433043341772",
+   "publishedAt": "2027-01-01T22:31:37Z",
+   "author": "@elonmusk"
+  },
   {
    "id": "xai-bbcbb9f83b55",
    "source": "xai",
@@ -175,32 +201,6 @@
    "author": "@elonmusk"
   },
   {
-   "id": "xai-f53e2594b560",
-   "source": "xai",
-   "sourceName": "𝕏 xAI",
-   "title": "The 1M context Grok 5 is cooking and will be released in a few days",
-   "titleKo": "머스크 “100만 컨텍스트 Grok 5, 며칠 안에 공개된다”",
-   "summary": "Musk: the 1M-context Grok 5 is cooking and will be released in a few days.",
-   "summaryKo": "일론 머스크가 100만 토큰 컨텍스트를 갖춘 Grok 5를 준비 중이며 며칠 안에 출시될 것이라고 예고했다.",
-   "tag": "Grok 5",
-   "link": "https://x.com/elonmusk/status/2138741860680306908",
-   "publishedAt": "2026-12-31T20:59:30Z",
-   "author": "@elonmusk"
-  },
-  {
-   "id": "xai-d9ca4b3a5d37",
-   "source": "xai",
-   "sourceName": "𝕏 xAI",
-   "title": "Grok 5 will continue to improve rapidly almost every day. There is now a clear path to #1.",
-   "titleKo": "머스크 “Grok 5, 거의 매일 빠르게 개선… 이제 1위로 가는 길이 보인다”",
-   "summary": "Musk: Grok 5 will keep improving rapidly almost every day — there is now a clear path to #1.",
-   "summaryKo": "일론 머스크가 Grok 5가 거의 매일 빠르게 좋아질 것이며, 이제 1위로 가는 길이 분명해 보인다고 말했다.",
-   "tag": "Grok 5",
-   "link": "https://x.com/elonmusk/status/2138741044728733747",
-   "publishedAt": "2026-12-31T20:56:15Z",
-   "author": "@elonmusk"
-  },
-  {
    "id": "korea_policy-20b90267b6bd",
    "source": "korea_policy",
    "sourceName": "대한민국 정책브리핑",
@@ -216,30 +216,16 @@
    "lang": "ko"
   },
   {
-   "id": "xai-17c677e518cd",
-   "source": "xai",
-   "sourceName": "𝕏 xAI",
-   "title": "Most people still don’t realize that Grok @Bot can both save and earn you money. A friend of mine had Bot call him to cancel a gym membership",
-   "titleKo": "머스크 “Grok Bot으로 돈도 아끼고 벌 수도… 헬스장 해지 전화까지 대신”",
-   "summary": "Musk: Grok @Bot can both save and earn you money — a friend had Bot call to cancel a gym membership and it was relentless.",
-   "summaryKo": "일론 머스크가 Grok Bot이 돈을 아끼고 벌게도 해 준다며, 지인이 헬스장 해지를 부탁하자 Bot이 끝까지 물고 늘어졌다는 일화를 전했다.",
-   "tag": "Grok Bot",
-   "link": "https://x.com/elonmusk/status/2138475914967330927",
-   "publishedAt": "2026-12-31T03:22:43Z",
-   "author": "@elonmusk"
-  },
-  {
-   "id": "xai-1403df864762",
-   "source": "xai",
-   "sourceName": "𝕏 xAI",
-   "title": "The new Grok model is now exceeding all publicly released frontier models on some real-world Tesla/SpaceX engineering benchmarks. Makes sense to call it Grok 5.",
-   "titleKo": "머스크 “새 Grok 모델, 테슬라·스페이스X 엔지니어링 벤치서 공개 최전선 모델 능가… Grok 5라 부르자”",
-   "summary": "Musk: the new Grok model beats all public frontier models on real-world Tesla/SpaceX engineering benchmarks — call it Grok 5; beta opened to select users.",
-   "summaryKo": "일론 머스크가 새 Grok 모델이 테슬라·스페이스X의 실제 엔지니어링 벤치마크에서 공개된 모든 최전선 모델을 넘어선다며 Grok 5로 부르기로 했다고 밝혔다. Grok 5 베타는 일부 사용자에게 먼저 개방했다.",
-   "tag": "Grok 5",
-   "link": "https://x.com/elonmusk/status/2138440381725319215",
-   "publishedAt": "2026-12-31T01:01:31Z",
-   "author": "@elonmusk"
+   "id": "huggingface-5ad9c8e16bd3",
+   "source": "huggingface",
+   "sourceName": "Hugging Face",
+   "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+   "titleKo": "에이전트 리소스 디스커버리 1.0과 Banyan — 에이전트를 세계의 공개 데이터로 잇다",
+   "summary": "",
+   "summaryKo": "Hugging Face가 에이전트가 도구·스킬·데이터를 표준으로 찾게 하는 ARD 1.0과 공개 데이터 검색 서비스 Banyan을 공개했습니다. SEC·세계은행 등 12만 5천 개 넘는 변수를 MCP로 검색합니다.",
+   "tag": "",
+   "link": "https://huggingface.co/blog/agentic-resource-discovery",
+   "publishedAt": "2026-12-31T00:00:00Z"
   },
   {
    "id": "nist-a4896682ee90",
@@ -311,18 +297,6 @@
    "license": "공공누리 1유형",
    "licenseEn": "Korean original · KOGL Type 1",
    "lang": "ko"
-  },
-  {
-   "id": "huggingface-5ad9c8e16bd3",
-   "source": "huggingface",
-   "sourceName": "Hugging Face",
-   "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
-   "titleKo": "에이전트 리소스 디스커버리 1.0과 Banyan — 에이전트를 세계의 공개 데이터로 잇다",
-   "summary": "",
-   "summaryKo": "Hugging Face가 에이전트가 도구·스킬·데이터를 표준으로 찾게 하는 ARD 1.0과 공개 데이터 검색 서비스 Banyan을 공개했습니다. SEC·세계은행 등 12만 5천 개 넘는 변수를 MCP로 검색합니다.",
-   "tag": "",
-   "link": "https://huggingface.co/blog/agentic-resource-discovery",
-   "publishedAt": "2026-12-30T00:00:00Z"
   },
   {
    "id": "googleai-0a64d9598dfb",
